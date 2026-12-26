@@ -6,7 +6,7 @@ import {mountLab} from './lab.mjs'
 const root=document.querySelector('main')
 const header=document.querySelector('header')
 const search=document.querySelector('#search')
-const index=catalog(await fetch('/syllabus.md').then(r=>r.text()))
+const index=catalog(await fetch('./syllabus.md').then(r=>r.text()))
 const nav={home:'首页',book:'知识手册',cases:'工程案例',lab:'交互实验室',map:'知识地图'}
 const pages={normal:'book',doc:'book'}
 const routes=[

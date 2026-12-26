@@ -116,6 +116,7 @@ export async function readDoc(n){
    const i=files.indexOf(path)
    if(i>=0)el.href='#doc/'+(i+1)
    else if(/^(matlab|images)\//.test(path))el.setAttribute(attr,'resources/'+path)
+   if(path.startsWith('matlab/') && el.matches('a'))el.setAttribute('download','')
  }
  return `<article class="wrap single doc"><div class="pager"><a href="#normal/${[3,5,7,6,8,9][n-1]}">← 返回正态分布</a><a download href="resources/${file}">下载 Markdown ↓</a></div>
  ${holder.innerHTML}<div class="pager">${n>1?`<a href="#doc/${n-1}">上一篇</a>`:''}<a href="#book">全部资料</a>${n<6?`<a href="#doc/${n+1}">下一篇</a>`:''}</div></article>`
