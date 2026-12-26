@@ -1,0 +1,48 @@
+import {createServer} from 'node:http'
+import {readFile} from 'node:fs/promises'
+import {extname,join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {spawn} from 'node:child_process'
+
+const root=fileURLToPath(new URL('.',import.meta.url))
+const materials=join(root,'../docs/第 02 章 随机变量及其分布/2.2 常见概率分布计算/正态分布')
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.m':'text/plain','.md':'text/plain'}
+const files=new Set('index.html mark.svg style.css app.mjs lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs'.split(' '))
+function resolvePath(key){
+  if(key==='syllabus.md') return join(root,'../概率统计知识目录.md')
+  if(files.has(key)||/^vendor\/(fonts\/)?[\w.-]+\.(js|css|woff2)$/.test(key)) return join(root,key)
+  if(/^resources\/(0[1-6]_[^/\\:]+\.md|matlab\/\w+\.m|images\/\w+\.svg)$/.test(key))
+    return join(materials,key.slice(10))
+}
+const port=Number(process.env.PORT||4173)
+const url='http://127.0.0.1:'+port
+export const server=createServer(async(req,res)=>{
+  try {
+    const key=decodeURIComponent(new URL(req.url,url).pathname.slice(1))||'index.html'
+    const path=resolvePath(key)
+    if(!path || !['GET','HEAD'].includes(req.method))return res.writeHead(404).end()
+    const bytes=await readFile(path)
+    const ext=extname(key)
+    res.setHeader('Content-Type',types[ext]+(ext==='.woff2'?'':';charset=utf-8'))
+    if(ext==='.m') res.setHeader('Content-Disposition','attachment; filename="'+key.split('/').pop()+'"')
+    res.setHeader('X-Content-Type-Options','nosniff')
+    res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+    res.setHeader('Cache-Control','no-cache')
+    res.end(bytes)
+  } catch { res.writeHead(404).end() }
+})
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const open=()=>spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,detached:true,stdio:'ignore'}).unref()
+  server.on('error',async err=>{
+    if(err.code==='EADDRINUSE' && process.argv.includes('--open')){
+      const r=await fetch(url).catch(()=>null)
+      if(r?.ok && (await r.text()).includes('概率手册 · 概率论与数理统计')) return open()
+    }
+    console.error(err.message)
+    process.exitCode=1
+  })
+  server.listen(port,'127.0.0.1',()=>{
+    console.log('概率手册  '+url+'  ·  Ctrl+C 停止服务')
+    if(process.argv.includes('--open'))open()
+  })
+}
