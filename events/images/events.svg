@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">20 件等可能抽取的产品与两种缺陷</title>
+  <desc id="desc">左圈外观缺陷包括 01 到 08，右圈尺寸超差包括 07 到 11。共有 6 件仅外观异常，2 件同时异常，3 件仅尺寸异常，9 件两项均无。</desc>
+  <defs><clipPath id="left"><circle cx="340" cy="248" r="186"/></clipPath></defs>
+  <rect x="2" y="2" width="896" height="556" rx="22" fill="#f5f8fc" stroke="#a2b2c3" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" fill="#18324a">
+    <text x="31" y="44" text-anchor="start" font-size="25" font-weight="bold">Ω</text>
+    <text x="303" y="44" font-size="24" font-weight="bold" fill="#165b90">A　外观缺陷</text>
+    <text x="597" y="44" font-size="24" font-weight="bold" fill="#92520c">B　尺寸超差</text>
+    <circle cx="340" cy="248" r="186" fill="#dceefd"/>
+    <circle cx="560" cy="248" r="186" fill="#ffebc8"/>
+    <circle cx="560" cy="248" r="186" fill="#beeae2" clip-path="url(#left)"/>
+    <circle cx="340" cy="248" r="186" fill="none" stroke="#206aa5" stroke-width="3"/>
+    <circle cx="560" cy="248" r="186" fill="none" stroke="#ac610e" stroke-width="3"/>
+    <g font-size="21" font-weight="bold">
+      <text x="279" y="167">仅 A · 6 件</text>
+      <text x="450" y="167">交集 · 2 件</text>
+      <text x="621" y="167">仅 B · 3 件</text>
+      <text x="450" y="470">两项均无 · 9 件</text>
+    </g>
+    <g fill="white" font-family="Consolas,monospace" font-weight="bold" font-size="21">
+    <g transform="translate(216 222)"><circle r="24" fill="#206aa5"/><text y="7">01</text></g>
+    <g transform="translate(279 222)"><circle r="24" fill="#206aa5"/><text y="7">02</text></g>
+    <g transform="translate(342 222)"><circle r="24" fill="#206aa5"/><text y="7">03</text></g>
+    <g transform="translate(216 281)"><circle r="24" fill="#206aa5"/><text y="7">04</text></g>
+    <g transform="translate(279 281)"><circle r="24" fill="#206aa5"/><text y="7">05</text></g>
+    <g transform="translate(342 281)"><circle r="24" fill="#206aa5"/><text y="7">06</text></g>
+    <g transform="translate(450 222)"><circle r="24" fill="#116f65"/><text y="7">07</text></g>
+    <g transform="translate(450 281)"><circle r="24" fill="#116f65"/><text y="7">08</text></g>
+    <g transform="translate(558 251)"><circle r="24" fill="#a3560b"/><text y="7">09</text></g>
+    <g transform="translate(621 251)"><circle r="24" fill="#a3560b"/><text y="7">10</text></g>
+    <g transform="translate(684 251)"><circle r="24" fill="#a3560b"/><text y="7">11</text></g>
+    <g transform="translate(198 515)"><circle r="24" fill="#4e657b"/><text y="7">12</text></g>
+    <g transform="translate(261 515)"><circle r="24" fill="#4e657b"/><text y="7">13</text></g>
+    <g transform="translate(324 515)"><circle r="24" fill="#4e657b"/><text y="7">14</text></g>
+    <g transform="translate(387 515)"><circle r="24" fill="#4e657b"/><text y="7">15</text></g>
+    <g transform="translate(450 515)"><circle r="24" fill="#4e657b"/><text y="7">16</text></g>
+    <g transform="translate(513 515)"><circle r="24" fill="#4e657b"/><text y="7">17</text></g>
+    <g transform="translate(576 515)"><circle r="24" fill="#4e657b"/><text y="7">18</text></g>
+    <g transform="translate(639 515)"><circle r="24" fill="#4e657b"/><text y="7">19</text></g>
+    <g transform="translate(702 515)"><circle r="24" fill="#4e657b"/><text y="7">20</text></g>
+    </g>
+  </g>
+</svg>
