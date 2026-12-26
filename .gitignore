@@ -1,5 +1,6 @@
 node_modules/
 website/dist/
+website/preview/
 .env
 .env.*
 !.env.example

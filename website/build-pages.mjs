@@ -1,10 +1,10 @@
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {files,scripts} from './catalog.mjs'
+import {files,scripts,eventScripts} from './catalog.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
-const out=join(root,'dist')
+const out=join(root,process.argv.includes('--preview')?'preview':'dist')
 const course='../docs/第 02 章 随机变量及其分布/2.2 常见概率分布计算/正态分布'
 const bundle=new Map([['.nojekyll','']])
 async function include(path,dest=path){
@@ -17,6 +17,12 @@ for(const file of ['index.html','style.css','mark.svg','app.mjs','lesson.mjs','a
   await include(file)
 }
 await include('../概率统计知识目录.md','syllabus.md')
+await include('events.mjs')
+await include('event-model.mjs')
+const events='../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件与事件关系'
+for(const file of [...files,...eventScripts.map(s=>'matlab/'+s),'images/events.svg']){
+  await include(events+'/'+file,'events/'+file)
+}
 for(const file of files)await include(course+'/'+file,'resources/'+file)
 for(const file of scripts)await include(course+'/matlab/'+file,'resources/matlab/'+file)
 for(const name of ['density','error','probability','sampling']){

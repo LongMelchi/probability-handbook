@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build-pages.mjs",
     "start": "node server.mjs",
-    "test": "node --test test/core.test.mjs",
+    "test": "node --test test/core.test.mjs test/events.test.mjs",
     "browser": "node test/browser.mjs",
     "vendor": "node vendor.mjs"
   },
@@ -17,3 +17,4 @@
     "playwright-core": "1.55.0"
   }
 }
+

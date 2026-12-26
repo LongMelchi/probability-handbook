@@ -59,13 +59,13 @@ export function lesson(){
  <div class="reading"><article><h1>正态分布</h1>
  <details class="toc"><summary>本节目录 · 09</summary>${sections.map(([t],i)=>`<a href="#normal/${i+1}">${num(i+1)}　${t}</a>`).join('')}</details>
  ${sections.map(([t,n,body],i)=>`<section id="part${i+1}" data-lab="${n}"><h2><b>${num(i+1)}</b>${t}</h2>${body}</section>`).join('')}
- <div class="pager"><span>上一篇 · 待建设</span><a href="#book">返回目录</a><span>下一篇 · 待建设</span></div>
+ <div class="pager"><a href="#events">← 随机事件与事件关系</a><a href="#book/2">返回目录</a><span>下一篇 · 待建设</span></div>
  </article><aside></aside></div></div>`
 }
-export function bindLesson(id){
+export function bindLesson(id,mount=mountLab,start=7){
  const parts=[...document.querySelectorAll('article section')]
  const anchors=[...document.querySelectorAll('article [data-lab]')]
- const lab=mountLab(document.querySelector('aside'),7,true)
+ const lab=mount(document.querySelector('aside'),start,true)
  const follow=()=>{
    const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2
    const readLine=Math.min(innerHeight*.35,270)
@@ -81,7 +81,7 @@ export function bindLesson(id){
    const a=e.target.closest('a')
    if(a){e.preventDefault();history.replaceState(null,'',a.hash);jump(+a.hash.split('/')[1])}
  }
- document.querySelector('[data-switch]').onclick=()=>lab.choose(4)
+ document.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>lab.choose(+btn.dataset.switch))
  if(id)jump(id)
  window.addEventListener('scroll',follow)
  document.fonts.ready.then(()=>{if(parts[0].isConnected){if(id)jump(id);else follow()}})
@@ -100,10 +100,14 @@ export function casePage(key){
  return `<article class="wrap single"><a href="#cases">← 工程案例</a><h1>${noise?'高斯噪声的幅值':'温度传感器的测量误差'}</h1>
  <small>仿真模型 · 正态分布</small>${copy}<a class="primary" href="#lab/${noise?6:7}">进入实验 ${arrow}</a>　<a href="#normal/${noise?5:6}">回到数学讲解 ↗</a></article>`
 }
-export async function readDoc(n){
+export async function readDoc(n,events=false){
+ const folder=events?'events/':'resources/'
+ const page=events?'#eventdoc/':'#doc/'
+ const back=events?'#events/':'#normal/'
+ const name=events?'随机事件与事件关系':'正态分布'
  const file=files[n-1]
  if(!file)return '<a href="#book">返回手册</a>'
- const res=await fetch('resources/'+file)
+ const res=await fetch(folder+file)
  if(!res.ok)return '<p class="wrap">资料未找到。<a href="#book">返回手册</a></p>'
  // Protect TeX delimiters from Markdown escapes and emphasis.
  const math=[]
@@ -114,10 +118,10 @@ export async function readDoc(n){
    const attr=el.matches('img')?'src':'href'
    const path=decodeURIComponent(el.getAttribute(attr)).replace(/^\.\//,'')
    const i=files.indexOf(path)
-   if(i>=0)el.href='#doc/'+(i+1)
-   else if(/^(matlab|images)\//.test(path))el.setAttribute(attr,'resources/'+path)
+   if(i>=0)el.href=page+(i+1)
+   else if(/^(matlab|images)\//.test(path))el.setAttribute(attr,folder+path)
    if(path.startsWith('matlab/') && el.matches('a'))el.setAttribute('download','')
  }
- return `<article class="wrap single doc"><div class="pager"><a href="#normal/${[3,5,7,6,8,9][n-1]}">← 返回正态分布</a><a download href="resources/${file}">下载 Markdown ↓</a></div>
- ${holder.innerHTML}<div class="pager">${n>1?`<a href="#doc/${n-1}">上一篇</a>`:''}<a href="#book">全部资料</a>${n<6?`<a href="#doc/${n+1}">下一篇</a>`:''}</div></article>`
+ return `<article class="wrap single doc"><div class="pager"><a href="${back}${[3,5,7,6,8,9][n-1]}">← 返回${name}</a><a download href="${folder}${file}">下载 Markdown ↓</a></div>
+ ${holder.innerHTML}<div class="pager">${n>1?`<a href="${page}${n-1}">上一篇</a>`:''}<a href="#book/${events?1:2}">全部资料</a>${n<6?`<a href="${page}${n+1}">下一篇</a>`:''}</div></article>`
 }

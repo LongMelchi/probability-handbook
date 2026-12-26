@@ -6,10 +6,13 @@ import {spawn} from 'node:child_process'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const materials=join(root,'../docs/第 02 章 随机变量及其分布/2.2 常见概率分布计算/正态分布')
+const events=join(root,'../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件与事件关系')
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.m':'text/plain','.md':'text/plain'}
-const files=new Set('index.html mark.svg style.css app.mjs lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs'.split(' '))
+const files=new Set('index.html mark.svg style.css app.mjs lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs events.mjs event-model.mjs'.split(' '))
 function resolvePath(key){
   if(key==='syllabus.md') return join(root,'../概率统计知识目录.md')
+  if(/^events\/(0[1-6]_[^/\\:]+\.md|matlab\/event_(sampling|sets)\.m|images\/events\.svg)$/.test(key))
+    return join(events,key.slice(7))
   if(files.has(key)||/^vendor\/(fonts\/)?[\w.-]+\.(js|css|woff2)$/.test(key)) return join(root,key)
   if(/^resources\/(0[1-6]_[^/\\:]+\.md|matlab\/\w+\.m|images\/\w+\.svg)$/.test(key))
     return join(materials,key.slice(10))

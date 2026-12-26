@@ -1,4 +1,5 @@
-import {catalog,num,labs,cases,topics,readingLinks} from './catalog.mjs'
+import {catalog,num,labs,eventLabs,cases,topics,readingLinks} from './catalog.mjs'
+import {eventLesson,inspection,mountEvents} from './events.mjs'
 import {arrow,up,close,lens,surface,diagram} from './art.mjs'
 import {lesson,readDoc,casePage,renderMath,bindLesson} from './lesson.mjs'
 import {mountLab} from './lab.mjs'
@@ -8,10 +9,10 @@ const header=document.querySelector('header')
 const search=document.querySelector('#search')
 const index=catalog(await fetch('./syllabus.md').then(r=>r.text()))
 const nav={home:'首页',book:'知识手册',cases:'工程案例',lab:'交互实验室',map:'知识地图'}
-const pages={normal:'book',doc:'book'}
+const pages={normal:'book',doc:'book',events:'book',eventdoc:'book',eventlab:'lab'}
 const routes=[
  ['book','沿章节梳理概念、公式与推导。'],
- ['cases','用测量误差与噪声理解概率模型。'],
+ ['cases','从产品质检、测温与噪声中发现规律。'],
  ['lab','调节参数，观察图形与概率的变化。']
 ]
 function mast(active){
@@ -43,8 +44,8 @@ function home(){
   return `<div class="wrap home"><section class="hero"><div class="pitch">
     <div class="eyebrow">Probability &amp; Statistics</div>
     <h1>概率论与数理统计</h1>
-    <p>从一次测量的误差出发，通过交互实验与数学推导，<br class="wide">理解随机现象背后的规律。</p>
-    <a class="primary" href="#normal">开始学习 ${arrow}</a>
+    <p>从一次抽检出发，通过交互实验与数学推导，<br class="wide">理解随机现象背后的规律。</p>
+    <a class="primary" href="#events">开始学习 ${arrow}</a>
   </div><figure>${surface()}</figure></section>
   <section class="paths" aria-label="学习路径">${routes.map(([key,desc],i)=>`<a href="#${key}">
     <div class="routeArt"><span>${num(i+1)}</span>${diagram(i)}</div>
@@ -58,16 +59,19 @@ function item(x,tag){
   const label=`<small>${tag}</small><span>${x.title}${x.desc?`<em>${x.desc}</em>`:''}</span>`
   return x.url?`<a class="entry" href="${x.url}">${label}${arrow}</a>`:`<div class="entry muted">${label}<small>待建设</small></div>`
 }
-function book(id='2'){
-  return `<div class="wrap page">${title('Handbook','知识手册','8 章 · 28 节　从第 2 章「正态分布」开始学习。')}
+function book(id='1'){
+  return `<div class="wrap page">${title('Handbook','知识手册','8 章 · 28 节　从第 1 章「随机事件与事件关系」开始学习。')}
     <div class="chapters">${index.chapters.map(c=>`<details ${c.id===id?'open':''}><summary><b>${num(c.id)}</b>${c.title}<small>${c.parts.length} 节</small></summary>
       ${c.parts.map(p=>p.topics.length?`<section class="part"><small>${p.id}</small>${p.title}${p.topics.map(t=>item(t,'知识点')).join('')}</section>`:item(p,p.id)).join('')}</details>`).join('')}</div>
     ${topics.map(topic=>`<div class="resources"><h2>${topic.title} · 阅读资料</h2>${readingLinks(topic).map((link,i)=>item(link,num(i+1))).join('')}</div>`).join('')}</div>`
 }
 function map(){
- return `<div class="wrap page">${title('Knowledge map','知识地图','选择章节查看目录，沿着正态分布的前置与后续关系阅读。')}
+ return `<div class="wrap page">${title('Knowledge map','知识地图','从随机事件出发，看看区间概率如何连接到正态分布。')}
  <div class="mapGrid"><div class="tree">${index.chapters.map(c=>`<a href="#book/${c.id}"><b>${num(c.id)}</b>${c.title}${up}</a>`).join('')}</div>
- <section class="network"><small>前置知识 · 待建设</small>
+ <section class="network"><small>第 1 章 · 概率基础</small>
+ <a class="primary" href="#events">随机事件与事件关系 ${arrow}</a>
+ <p>相关实验　<a href="#eventlab/2">事件运算</a> · <a href="#eventlab/3">加法公式</a></p>
+ <i>↓</i><small>正态分布的前置知识 · 待建设</small>
  <div>随机变量　 /　概率密度　 /　分布函数</div>
  <i>↓</i><a class="primary" href="#normal">正态分布 ${arrow}</a>
  <p>相关知识　<a href="#normal/5">标准化变换</a> · <a href="#lab/6">3σ 原则</a></p>
@@ -83,13 +87,18 @@ async function route(){
   if(key==='book') html=book(id)
   else if(key==='map')html=map()
   else if(key==='cases'){
-    if(cases.some(c=>c.url===location.hash))html=casePage(id)
-    else html=`<div class="wrap page">${title('Case studies','工程案例','同一个正态模型，可以描述哪些不同的随机现象？')}
-      ${cases.map((c,i)=>item({...c,desc:i?'已知电压噪声的标准差，如何求幅值超过阈值的概率？':'同一杯水反复测量，读数偏离真值的概率有多大？'},num(i+1))).join('')}</div>`
-  }else if(key==='lab'){
-    html=`<div class="wrap page labPage">${title('Experiments','交互实验室','正态分布　/　七个可独立操作的仿真实验')}
-    <div class="labGrid"><div class="labList">${labs.map((l,i)=>item(l,num(i+1))).join('')}</div><aside></aside></div></div>`
-  }else if(key==='normal')html=lesson()
+    if(id==='inspection')html=inspection()
+    else if(cases.some(c=>c.url===location.hash))html=casePage(id)
+    else html=`<div class="wrap page">${title('Case studies','工程案例','从一个具体问题出发，找到合适的概率模型。')}
+      ${cases.map((c,i)=>item(c,num(i+1))).join('')}</div>`
+  }else if(key==='lab'||key==='eventlab'){
+    const group=key==='lab'?labs:eventLabs
+    html=`<div class="wrap page labPage">${title('Experiments','交互实验室','')}
+    <div class="labTabs"><a href="#eventlab" class="${key==='eventlab'?'active':''}">01　随机事件与事件关系</a><a href="#lab" class="${key==='lab'?'active':''}">02　正态分布</a></div>
+    <div class="labGrid"><div class="labList">${group.map((l,i)=>item(l,num(i+1))).join('')}</div><aside></aside></div></div>`
+  }else if(key==='events')html=eventLesson()
+  else if(key==='eventdoc')html=await readDoc(+id,true)
+  else if(key==='normal')html=lesson()
   else if(key==='doc')html=await readDoc(+id)
   else html=home()
   if(version!==current)return
@@ -97,13 +106,15 @@ async function route(){
   renderMath(root)
   document.title=(root.querySelector('h1')?.innerText||'概率论与数理统计')+' · 概率手册'
   window.scrollTo(0,0)
-  if(key==='lab'){
-    const n=labs[+id-1]?+id:1
+  if(key==='lab'||key==='eventlab'){
+    const [group,mount]=key==='lab'?[labs,mountLab]:[eventLabs,mountEvents]
+    const n=group[+id-1]?+id:1
     root.querySelectorAll('.entry')[n-1].classList.add('chosen')
-    cleanup=mountLab(root.querySelector('aside'),n,false).destroy
+    cleanup=mount(root.querySelector('aside'),n,false).destroy
     if(innerWidth<900&&id)root.querySelector('aside').scrollIntoView()
   }
   if(key==='normal')cleanup=bindLesson(+id)
+  if(key==='events')cleanup=bindLesson(+id,mountEvents,1)
   if(key==='book'&&id)root.querySelector('details[open]')?.scrollIntoView()
 }
 window.addEventListener('hashchange',route)
@@ -111,7 +122,7 @@ document.addEventListener('click',event=>{
   const a=event.target.closest('a')
   if(a?.hash && a.hash===location.hash && !event.ctrlKey && !event.metaKey){
     event.preventDefault()
-    if(a.hash.startsWith('#normal/'))document.getElementById('part'+a.hash.split('/')[1])?.scrollIntoView()
+    if(/^#(normal|events)\//.test(a.hash))document.getElementById('part'+a.hash.split('/')[1])?.scrollIntoView()
     else scrollTo(0,0)
   }
 })
