@@ -1,4 +1,23 @@
-import {catalog,topics,num,labs,trialLabs,spaceLabs,eventLabs,modelLabs,cases} from './catalog.mjs'
+import {catalog,topics,num,labs,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,eventLabs,modelLabs,cases} from './catalog.mjs'
+import {relationParts,thresholdCase} from './relation.mjs'
+import {operationParts,inspectionCase} from './operation.mjs'
+import {mountRelation} from './relation-lab.mjs'
+import {lawsParts,alarmCase as alarmRuleCase} from './laws.mjs'
+import {mountLaws} from './laws-lab.mjs'
+import {frequencyParts,frequencyCase} from './frequency.mjs'
+import {axiomsParts,axiomsCase} from './axioms.mjs'
+import {propertiesParts,propertiesCase} from './properties.mjs'
+import {inclusionParts,inclusionCase} from './inclusion.mjs'
+import {continuityParts,continuityCase} from './continuity.mjs'
+import {qualityParts,qualityCase} from './quality.mjs'
+import {countingParts,countingCase} from './counting.mjs'
+import {arrangeParts,arrangeCase} from './arrange.mjs'
+import {classicalParts,classicalCase} from './classical.mjs'
+import {eventLab} from './event-series.mjs'
+import {mountFrequency,mountAxioms} from './foundation-lab.mjs'
+import {mountOperation} from './operation-lab.mjs'
+import {subsetParts,alarmCase} from './subset.mjs'
+import {mountSubset} from './subset-lab.mjs'
 import {spaceParts,clockCase} from './space.mjs'
 import {mountSpace} from './space-lab.mjs'
 import {trialParts,recheckCase} from './trial.mjs'
@@ -22,6 +41,19 @@ const nav={home:'首页',book:'知识手册',cases:'工程案例',lab:'交互实
 const courses=new Map([
   ['trial',{parts:trialParts,labs:trialLabs,mount:mountTrial}],
   ['space',{parts:spaceParts,labs:spaceLabs,mount:mountSpace}],
+  ['subset',{parts:subsetParts,labs:subsetLabs,mount:mountSubset}],
+  ['relation',{parts:relationParts,labs:relationLabs,mount:mountRelation}],
+  ['operation',{parts:operationParts,labs:operationLabs,mount:mountOperation}],
+  ['laws',{parts:lawsParts,labs:lawsLabs,mount:mountLaws}],
+  ['frequency',{parts:frequencyParts,labs:frequencyLabs,mount:mountFrequency}],
+  ['axioms',{parts:axiomsParts,labs:axiomsLabs,mount:mountAxioms}],
+  ['properties',{parts:propertiesParts,labs:propertiesLabs,mount:eventLab('properties')}],
+  ['inclusion',{parts:inclusionParts,labs:inclusionLabs,mount:eventLab('inclusion')}],
+  ['continuity',{parts:continuityParts,labs:continuityLabs,mount:eventLab('continuity')}],
+  ['quality',{parts:qualityParts,labs:qualityLabs,mount:eventLab('quality')}],
+  ['counting',{parts:countingParts,labs:countingLabs,mount:eventLab('counting')}],
+  ['arrange',{parts:arrangeParts,labs:arrangeLabs,mount:eventLab('arrange')}],
+  ['classical',{parts:classicalParts,labs:classicalLabs,mount:eventLab('classical')}],
   ['events',{parts:eventParts,labs:eventLabs,mount:mountEvents}],
   ['models',{parts:modelParts,labs:modelLabs,mount:mountModels}],
   ['normal',{parts:normalParts,labs,mount:mountLab}]
@@ -95,9 +127,35 @@ function map(){
  <p>相关实验　<a href="#triallab/1">候选编号</a> · <a href="#triallab/3">重复频率</a></p>
  <i>↓</i><a class="primary" href="#space">样本空间与样本点 ${arrow}</a>
  <p>相关实验　<a href="#spacelab/1">编号与状态</a> · <a href="#spacelab/2">有序与无序</a></p>
+ <i>↓</i><a class="primary" href="#subset">随机事件的概念 ${arrow}</a>
+ <p>相关实验　<a href="#subsetlab/1">圈选事件</a> · <a href="#subsetlab/2">判断发生</a></p>
+ <i>↓</i><a class="primary" href="#relation">事件之间的关系 ${arrow}</a>
+ <p>相关实验　<a href="#relationlab/1">维恩图</a> · <a href="#relationlab/3">寻找反例</a></p>
+ <i>↓</i><a class="primary" href="#operation">事件的运算 ${arrow}</a>
+ <p>相关实验　<a href="#operationlab/1">圈选事件</a> · <a href="#operationlab/3">语句翻译</a></p>
+ <i>↓</i><a class="primary" href="#laws">事件的运算律 ${arrow}</a>
+ <p>相关实验　<a href="#lawslab/1">取补对照</a> · <a href="#lawslab/3">化简练习</a></p>
+ <i>↓</i><a class="primary" href="#frequency">频率与概率 ${arrow}</a>
+ <p>相关实验　<a href="#frequencylab/1">逐次抽检</a> · <a href="#frequencylab/3">条件改变之后</a></p>
+ <i>↓</i><a class="primary" href="#axioms">概率的公理化定义 ${arrow}</a>
+ <p>相关实验　<a href="#axiomslab/1">概率分配</a> · <a href="#axiomslab/3">无限次等待</a></p>
+ <i>↓</i><a class="primary" href="#properties">概率的基本性质 ${arrow}</a>
+ <p>相关实验　<a href="#propertieslab/1">事件与补集</a> · <a href="#propertieslab/3">差集的方向</a></p>
+ <i>↓</i><a class="primary" href="#inclusion">概率加法公式与容斥原理 ${arrow}</a>
+ <p>相关实验　<a href="#inclusionlab/1">两次计入</a> · <a href="#inclusionlab/3">交集可行域</a></p>
+ <i>↓</i><a class="primary" href="#continuity">事件列与概率连续性 ${arrow}</a>
+ <p>相关实验　<a href="#continuitylab/1">延长观察期</a> · <a href="#continuitylab/3">交替的事件</a></p>
+ <i>↓</i><a class="primary" href="#quality">多项质检中的计数 ${arrow}</a>
+ <p>相关实验　<a href="#qualitylab/1">逐件核对</a> · <a href="#qualitylab/3">同概率对照</a></p>
  <i>↓</i>
  <a class="primary" href="#events">随机事件与事件关系 ${arrow}</a>
  <p>相关实验　<a href="#eventlab/2">事件运算</a> · <a href="#eventlab/3">加法公式</a></p>
+ <i>↓</i><a class="primary" href="#counting">分类与分步计数原理 ${arrow}</a>
+ <p>相关实验　<a href="#countinglab/1">加法与乘法</a> · <a href="#countinglab/3">重计与漏计</a></p>
+ <i>↓</i><a class="primary" href="#arrange">排列与组合 ${arrow}</a>
+ <p>相关实验　<a href="#arrangelab/1">顺序与选组</a> · <a href="#arrangelab/3">能否重复</a></p>
+ <i>↓</i><a class="primary" href="#classical">古典概型 ${arrow}</a>
+ <p>相关实验　<a href="#classicallab/1">等可能的编号</a> · <a href="#classicallab/3">改变抽样权重</a></p>
  <i>↓</i><a class="primary" href="#models">古典概型与几何概型 ${arrow}</a>
  <p>相关实验　<a href="#modellab/1">枚举组合</a> · <a href="#modellab/3">时间差与面积</a></p>
  <i>↓</i><small>正态分布的前置知识</small>
@@ -119,6 +177,19 @@ async function route(){
   else if(key==='cases'){
     if(id==='recheck')html=recheckCase()
     else if(id==='clock')html=clockCase()
+    else if(id==='alarm')html=alarmCase()
+    else if(id==='threshold')html=thresholdCase()
+    else if(id==='rework')html=inspectionCase()
+    else if(id==='alarmrule')html=alarmRuleCase()
+    else if(id==='samplingrate')html=frequencyCase()
+    else if(id==='faultcodes')html=axiomsCase()
+    else if(id==='thresholdband')html=propertiesCase()
+    else if(id==='multialert')html=inclusionCase()
+    else if(id==='retrywindow')html=continuityCase()
+    else if(id==='repairledger')html=qualityCase()
+    else if(id==='compatibility')html=countingCase()
+    else if(id==='roles')html=arrangeCase()
+    else if(id==='biascheck')html=classicalCase()
     else if(id==='inspection')html=inspection()
     else if(id==='pairing')html=pairingCase()
     else if(cases.some(c=>c.url===location.hash))html=casePage(id)

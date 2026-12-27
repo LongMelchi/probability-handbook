@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 255" role="img" aria-label="二十个编号，前五个属于事件 A，03 为本次结果">
+<rect x="2" y="2" width="636" height="251" rx="16" fill="#f1efe6"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="18" fill="#10634e">
+<text x="27" y="38">Ω　20 个编号</text><text x="614" y="38" text-anchor="end">A　抽中不合格品</text>
+<g transform="translate(50,90)"><circle r="23" fill="#10634e" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="white">01</text></g>
+<g transform="translate(110,90)"><circle r="23" fill="#10634e" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="white">02</text></g>
+<g transform="translate(170,90)"><circle r="23" fill="#10634e" stroke="#bc541b" stroke-width="5"/><text text-anchor="middle" y="6" fill="white">03</text></g>
+<g transform="translate(230,90)"><circle r="23" fill="#10634e" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="white">04</text></g>
+<g transform="translate(290,90)"><circle r="23" fill="#10634e" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="white">05</text></g>
+<g transform="translate(350,90)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">06</text></g>
+<g transform="translate(410,90)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">07</text></g>
+<g transform="translate(470,90)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">08</text></g>
+<g transform="translate(530,90)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">09</text></g>
+<g transform="translate(590,90)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">10</text></g>
+<g transform="translate(50,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">11</text></g>
+<g transform="translate(110,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">12</text></g>
+<g transform="translate(170,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">13</text></g>
+<g transform="translate(230,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">14</text></g>
+<g transform="translate(290,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">15</text></g>
+<g transform="translate(350,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">16</text></g>
+<g transform="translate(410,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">17</text></g>
+<g transform="translate(470,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">18</text></g>
+<g transform="translate(530,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">19</text></g>
+<g transform="translate(590,152)"><circle r="23" fill="#faf8f2" stroke="#bfcabc" stroke-width="1"/><text text-anchor="middle" y="6" fill="#10634e">20</text></g>
+<text x="27" y="222">绿色为事件 A 的全部结果</text><text x="614" y="222" fill="#a54517" text-anchor="end">本次抽到 03，事件发生</text></g></svg>

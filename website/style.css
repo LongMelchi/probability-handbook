@@ -146,6 +146,37 @@ article .katex{font-size:1.13em}
 .spaceView button.match{background:#c8e2d5;border-color:#88b6a6;color:#154d3e}
 .spaceView button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 .spaceView button:hover{box-shadow:inset 0 0 0 2px var(--orange)}
+.subsetView .spaceIds button:disabled{cursor:default;opacity:1}
+.subsetView .spaceIds button.observed{outline:3px solid var(--orange);outline-offset:1px}
+.subsetView .spaceIds button[aria-pressed=true]{background:var(--green);color:white}
+.subsetView .spaceSet{font-size:16px}
+.subsetView .actions{gap:7px}
+.subsetView .actions button{padding-inline:10px}
+.subsetView .actions button.on:disabled{opacity:1}
+.hitStrip{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:10px}
+.hitStrip i{height:18px;background:#d6dacd;border-radius:3px}
+.hitStrip .yes{background:var(--green)}
+.relVenn{display:block;margin:10px auto;width:100%;max-height:32vh;font:15px var(--mono)}
+.countRows{container-type:inline-size;margin-block:16px}
+.countRows>div{display:grid;grid-template-columns:5em repeat(6,minmax(0,1fr));gap:5px;align-items:center;margin-block:8px;font-size:14px}
+.countRows span,.countRows button,.countRows b{border-radius:6px;padding:7px 0;text-align:center}
+.countRows span,.countRows button.on{color:white;background:var(--green)}
+.countRows button{background:#faf8f2;border:1px solid #bac7bc;color:#53645b}
+.countRows button:hover{border-color:var(--green)}
+@container (max-width:390px){
+ .countRows>div{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;font-size:13px}
+ .countRows strong{grid-column:1/-1}
+ .countRows b{grid-column:span 2}
+}
+.relRows>div{display:grid;grid-template-columns:20px repeat(8,1fr);align-items:center;gap:5px;margin-bottom:6px}
+.relRows button{background:var(--bg);border:1px solid var(--rule);border-radius:5px;min-height:34px}
+.relRows button[aria-pressed=true]{background:var(--green);color:white}
+.relRows>div+div button[aria-pressed=true]{background:#a94816}
+.relRows button:hover{box-shadow:inset 0 0 0 2px #718478}
+.relVerdict{color:var(--green);font-weight:600;margin-top:12px}
+.relationView .actions{gap:6px}
+.relationView .actions button{padding-inline:12px}
+@media(max-width:500px){.relRows>div{gap:3px;grid-template-columns:14px repeat(8,1fr)}.relationView .actions button{padding-inline:8px}}
 .spaceTrack{height:9px;background:#95bfae;border-radius:6px;overflow:hidden}
 .spaceTrack span{display:block;height:100%;background:var(--orange)}
 .spaceLabels{display:flex;justify-content:space-between;color:var(--green);font-size:13px;padding-top:4px}

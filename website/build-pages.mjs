@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {files,trialScripts,spaceScripts,scripts,eventScripts,modelScripts} from './catalog.mjs'
+import {files,trialScripts,spaceScripts,subsetScripts,relationScripts,operationScripts,lawsScripts,frequencyScripts,axiomsScripts,propertiesScripts,inclusionScripts,continuityScripts,qualityScripts,countingScripts,arrangeScripts,classicalScripts,scripts,eventScripts,modelScripts} from './catalog.mjs'
 import {outlineJSON} from './outline.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
@@ -19,6 +19,65 @@ for(const file of ['index.html','style.css','mark.svg','app.mjs','lesson.mjs','a
 }
 await include('../概率统计知识目录.md','syllabus.md')
 await include('handbook.mjs')
+await include('relation.mjs')
+await include('relation-lab.mjs')
+await include('operation.mjs')
+await include('operation-lab.mjs')
+await include('laws.mjs')
+await include('laws-lab.mjs')
+await include('foundation-lab.mjs')
+await include('event-series.mjs')
+await include('frequency.mjs')
+await include('axioms.mjs')
+await include('properties.mjs')
+await include('inclusion.mjs')
+await include('continuity.mjs')
+await include('quality.mjs')
+await include('counting.mjs')
+await include('arrange.mjs')
+await include('classical.mjs')
+await include('selection-lab.mjs')
+for(const file of [...files,...relationScripts.map(s=>'matlab/'+s),'images/relation.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件之间的关系/'+file,'relation/'+file)
+}
+for(const file of [...files,...operationScripts.map(s=>'matlab/'+s),'images/operation.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件的运算/'+file,'operation/'+file)
+}
+for(const file of [...files,...lawsScripts.map(s=>'matlab/'+s),'images/laws.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件的运算律/'+file,'laws/'+file)
+}
+for(const file of [...files,...frequencyScripts.map(s=>'matlab/'+s),'images/frequency.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/频率与概率/'+file,'frequency/'+file)
+}
+for(const file of [...files,...axiomsScripts.map(s=>'matlab/'+s),'images/axioms.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/概率的公理化定义/'+file,'axioms/'+file)
+}
+for(const file of [...files,...propertiesScripts.map(s=>'matlab/'+s),'images/properties.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/概率的基本性质/'+file,'properties/'+file)
+}
+for(const file of [...files,...inclusionScripts.map(s=>'matlab/'+s),'images/inclusion.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/概率加法公式与容斥原理/'+file,'inclusion/'+file)
+}
+for(const file of [...files,...continuityScripts.map(s=>'matlab/'+s),'images/continuity.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件列与概率连续性/'+file,'continuity/'+file)
+}
+for(const file of [...files,...qualityScripts.map(s=>'matlab/'+s),'images/quality.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/多项质检中的计数/'+file,'quality/'+file)
+}
+for(const file of [...files,...countingScripts.map(s=>'matlab/'+s),'images/counting.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/分类与分步计数原理/'+file,'counting/'+file)
+}
+for(const file of [...files,...arrangeScripts.map(s=>'matlab/'+s),'images/arrange.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/排列与组合/'+file,'arrange/'+file)
+}
+for(const file of [...files,...classicalScripts.map(s=>'matlab/'+s),'images/classical.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/古典概型/'+file,'classical/'+file)
+}
+await include('subset.mjs')
+await include('subset-lab.mjs')
+for(const file of [...files,...subsetScripts.map(s=>'matlab/'+s),'images/subset.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件的概念/'+file,'subset/'+file)
+}
 for(const name of ['space.mjs','space-math.mjs','space-lab.mjs'])await include(name)
 const space='../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/样本空间与样本点/'
 for(const file of [...files,...spaceScripts.map(s=>'matlab/'+s),'images/space.svg']){
