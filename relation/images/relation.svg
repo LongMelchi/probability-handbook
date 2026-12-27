@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" role="img" aria-label="左图互斥但编号8遗漏，右图对立且全部覆盖">
+<rect width="660" height="260" rx="16" fill="#f1efe6"/>
+<g text-anchor="middle" font-size="17" font-family="Microsoft YaHei,sans-serif" fill="#10634e">
+<text x="165" y="35">互斥，仍有遗漏</text><text x="495" y="35">对立，恰好覆盖</text>
+<rect x="15" y="55" width="300" height="155" rx="10" fill="#faf8f2" stroke="#b8c6b8"/>
+<circle cx="93" cy="127" r="61" fill="#c6e3d6"/><circle cx="235" cy="127" r="61" fill="#f2c7a5"/>
+<text x="93" y="115">A</text><text x="93" y="146">1 2 3</text><text x="235" y="115">B</text><text x="235" y="146">4 5 6 7</text>
+<text x="165" y="195" fill="#a94816">8</text>
+<rect x="345" y="55" width="150" height="155" fill="#c6e3d6"/><rect x="495" y="55" width="150" height="155" fill="#f2c7a5"/>
+<text x="420" y="115">A</text><text x="420" y="146">1 2 3</text><text x="570" y="115">B</text><text x="570" y="146">4 5 6 7 8</text>
+<text x="165" y="240">8 不属于任一边</text><text x="495" y="240">8 归入 B</text></g></svg>
