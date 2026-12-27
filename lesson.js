@@ -1,13 +1,12 @@
-import {num,files,scripts} from './catalog.js'
+import {num,files,scripts,topics} from './catalog.js'
 import {arrow} from './art.js'
-import {mountLab} from './lab.js'
 
 export function renderMath(node){
   renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})
 }
 const docsLink=n=>`<a class="textlink" href="#doc/${n}">阅读《${files[n-1].slice(3,-3)}》 ↗</a>`
 const downloads=()=>scripts.map(s=>`<a class="download" href="resources/matlab/${s}" download>↓　${s}</a>`).join('')
-const sections=[
+export const normalParts=[
  ['同一杯水，为什么读数不同？',7,String.raw`<p>设水温恒定在 25 ℃。传感器第一次显示 25.3 ℃，第二次却显示 24.8 ℃。如果允许读数上下偏离 0.5 ℃，下一次读数合格的机会有多大？</p>
  <p>先把不变的真值和随机的误差分开。用 $E$ 表示误差，$X$ 表示读数。一次读数是随机变量的一个观测值。</p>
  $$X=25+E$$
@@ -53,16 +52,33 @@ const sections=[
  <p>大数定律解释样本频率为何趋于概率。中心极限定理研究适当条件下标准化的和如何趋近正态分布。参数估计进一步追问，当 $\mu$ 和 $\sigma$ 未知时，如何从观测中估计它们？</p>
  ${docsLink(6)}　<a href="#map">打开知识地图 ↗</a>`]
 ]
-export function lesson(){
+export const modules=['问题引入','实验观察','数学建模','交互探索','原理推导','应用分析','考研专题','MATLAB 实验','知识关联']
+
+export function lessonPage(topic,parts,index){
+ const section=index.parts.find(p=>p.id===topic.section)
+ const point=topic.point?index.byId.get(topic.point):topic
+ const back='#book/'+(topic.point||topic.section)
+ const pos=topics.indexOf(topic),prev=topics[pos-1],next=topics[pos+1]
+ const prerequisites=point.pre.map(id=>{
+   const p=index.byId.get(id)
+   return `<a href="${p.url}">${p.title}</a>`
+ })
+ const toc=parts.map(([title],i)=>`<a href="${topic.url}/${i+1}"><small>${num(i+1)}　${modules[i]}</small><span>${title}</span></a>`).join('')
+ const body=parts.map(([title,lab,html],i)=>`<section id="part${i+1}" data-lab="${lab}"><h2><b>${num(i+1)}</b>${title}</h2>${html}</section>`).join('')
  return `<div class="wrap lesson">
- <div class="trail"><a href="#book/2">知识手册</a>　/　2.2 常见概率分布计算</div>
- <div class="reading"><article><h1>正态分布</h1>
- <details class="toc"><summary>本节目录 · 09</summary>${sections.map(([t],i)=>`<a href="#normal/${i+1}">${num(i+1)}　${t}</a>`).join('')}</details>
- ${sections.map(([t,n,body],i)=>`<section id="part${i+1}" data-lab="${n}"><h2><b>${num(i+1)}</b>${t}</h2>${body}</section>`).join('')}
- <div class="pager"><a href="#events">← 随机事件与事件关系</a><a href="#book/2">返回目录</a><span>下一篇 · 待建设</span></div>
- </article><aside></aside></div></div>`
+ <div class="trail"><a href="${back}">知识手册</a>　/　${section.id} ${section.title}</div>
+ <div class="reading"><article><h1 class="${topic.title.length>6?'longHeading':''}">${topic.title}</h1>
+ <div class="lessonGuide"><p>${point.goal}</p>
+ ${prerequisites.length?`<div>前置知识　${prerequisites.join(' · ')}</div>`:''}</div>
+ <details class="toc"><summary>本节目录 · ${num(parts.length)}</summary>${toc}</details>
+ ${body}
+ <div class="pager">
+ ${prev?`<a href="${prev.url}">← ${prev.title}</a>`:''}
+ <a href="${back}">返回目录</a>
+ ${next?`<a href="${next.url}">${next.title} →</a>`:`<a href="#map">知识地图 →</a>`}
+ </div></article><aside></aside></div></div>`
 }
-export function bindLesson(id,mount=mountLab,start=7){
+export function bindLesson(id,mount,start){
  const parts=[...document.querySelectorAll('article section')]
  const anchors=[...document.querySelectorAll('article [data-lab]')]
  const lab=mount(document.querySelector('aside'),start,true)
@@ -100,11 +116,10 @@ export function casePage(key){
  return `<article class="wrap single"><a href="#cases">← 工程案例</a><h1>${noise?'高斯噪声的幅值':'温度传感器的测量误差'}</h1>
  <small>仿真模型 · 正态分布</small>${copy}<a class="primary" href="#lab/${noise?6:7}">进入实验 ${arrow}</a>　<a href="#normal/${noise?5:6}">回到数学讲解 ↗</a></article>`
 }
-export async function readDoc(n,events=false){
- const folder=events?'events/':'resources/'
- const page=events?'#eventdoc/':'#doc/'
- const back=events?'#events/':'#normal/'
- const name=events?'随机事件与事件关系':'正态分布'
+export async function readDoc(n,topic,parts){
+ const {folder,url,title:name,doc:page}=topic
+ const origin=parts.findIndex(([,,body])=>body.includes(`href="${page}${n}"`))
+ const back=origin<0?url:url+'/'+(origin+1)
  const file=files[n-1]
  if(!file)return '<a href="#book">返回手册</a>'
  const res=await fetch(folder+file)
@@ -122,6 +137,6 @@ export async function readDoc(n,events=false){
    else if(/^(matlab|images)\//.test(path))el.setAttribute(attr,folder+path)
    if(path.startsWith('matlab/') && el.matches('a'))el.setAttribute('download','')
  }
- return `<article class="wrap single doc"><div class="pager"><a href="${back}${[3,5,7,6,8,9][n-1]}">← 返回${name}</a><a download href="${folder}${file}">下载 Markdown ↓</a></div>
- ${holder.innerHTML}<div class="pager">${n>1?`<a href="${page}${n-1}">上一篇</a>`:''}<a href="#book/${events?1:2}">全部资料</a>${n<6?`<a href="${page}${n+1}">下一篇</a>`:''}</div></article>`
+ return `<article class="wrap single doc"><div class="pager"><a href="${back}">← 返回${name}</a><a download href="${folder}${file}">下载 Markdown ↓</a></div>
+ ${holder.innerHTML}<div class="pager">${n>1?`<a href="${page}${n-1}">上一篇</a>`:''}<a href="#book/resources-${url.slice(1)}">全部资料</a>${n<files.length?`<a href="${page}${n+1}">下一篇</a>`:''}</div></article>`
 }

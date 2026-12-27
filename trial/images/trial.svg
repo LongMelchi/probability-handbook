@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 358" role="img" aria-label="放回后 20 个候选都可抽，不放回后 07 被移出">
+<rect width="690" height="358" rx="14" fill="#f1efe6"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="19" fill="#10634e">
+<text x="26" y="37">放回 · 20 个候选</text><text x="664" y="37" text-anchor="end">再抽到 07 的概率为 5%</text>
+<path d="M26 177H664" stroke="#c0cabb"/>
+<text x="26" y="218">不放回 · 19 个候选</text><text x="664" y="218" text-anchor="end">再抽到 07 的概率为 0</text></g>
+<g text-anchor="middle" font-family="monospace" font-size="17">
+<g transform="translate(49,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">01</text></g>
+<g transform="translate(115,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">02</text></g>
+<g transform="translate(181,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">03</text></g>
+<g transform="translate(247,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">04</text></g>
+<g transform="translate(313,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">05</text></g>
+<g transform="translate(379,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">06</text></g>
+<g transform="translate(445,81)"><circle r="21" fill="#bc541b" stroke="#bc541b"/><text y="6" fill="white">07</text></g>
+<g transform="translate(511,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">08</text></g>
+<g transform="translate(577,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">09</text></g>
+<g transform="translate(643,81)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">10</text></g>
+<g transform="translate(49,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">11</text></g>
+<g transform="translate(115,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">12</text></g>
+<g transform="translate(181,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">13</text></g>
+<g transform="translate(247,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">14</text></g>
+<g transform="translate(313,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">15</text></g>
+<g transform="translate(379,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">16</text></g>
+<g transform="translate(445,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">17</text></g>
+<g transform="translate(511,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">18</text></g>
+<g transform="translate(577,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">19</text></g>
+<g transform="translate(643,133)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">20</text></g>
+<g transform="translate(49,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">01</text></g>
+<g transform="translate(115,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">02</text></g>
+<g transform="translate(181,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">03</text></g>
+<g transform="translate(247,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">04</text></g>
+<g transform="translate(313,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">05</text></g>
+<g transform="translate(379,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">06</text></g>
+<g transform="translate(445,261)"><circle r="21" fill="#faf8f2" stroke="#bc541b"/><text y="6" fill="#10634e">07</text><path d="M-16 16L16 -16" stroke="#bc541b" stroke-width="3"/></g>
+<g transform="translate(511,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">08</text></g>
+<g transform="translate(577,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">09</text></g>
+<g transform="translate(643,261)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">10</text></g>
+<g transform="translate(49,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">11</text></g>
+<g transform="translate(115,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">12</text></g>
+<g transform="translate(181,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">13</text></g>
+<g transform="translate(247,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">14</text></g>
+<g transform="translate(313,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">15</text></g>
+<g transform="translate(379,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">16</text></g>
+<g transform="translate(445,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">17</text></g>
+<g transform="translate(511,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">18</text></g>
+<g transform="translate(577,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">19</text></g>
+<g transform="translate(643,313)"><circle r="21" fill="#faf8f2" stroke="#10634e"/><text y="6" fill="#10634e">20</text></g>
+</g></svg>

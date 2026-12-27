@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 314" role="img" aria-label="20 个等可能编号分别映到不合格和合格两个记录，概率为四分之一和四分之三">
+<rect width="665" height="314" rx="16" fill="#f1efe6"/>
+<g fill="#10634e" font-family="Microsoft YaHei,sans-serif" text-anchor="middle">
+<text x="332" y="34" font-size="19">按编号记录 · 每个编号的概率为 1/20</text>
+<g fill="none" stroke-opacity="0.55" stroke-width="1.5"><path d="M57 98 C57 188 163 185 163 232" stroke="#bc541b"/>
+<path d="M118 98 C118 188 163 185 163 232" stroke="#bc541b"/>
+<path d="M179 98 C179 188 163 185 163 232" stroke="#bc541b"/>
+<path d="M240 98 C240 188 163 185 163 232" stroke="#bc541b"/>
+<path d="M301 98 C301 188 163 185 163 232" stroke="#bc541b"/>
+<path d="M362 98 C362 188 470 185 470 232" stroke="#10634e"/>
+<path d="M423 98 C423 188 470 185 470 232" stroke="#10634e"/>
+<path d="M484 98 C484 188 470 185 470 232" stroke="#10634e"/>
+<path d="M545 98 C545 188 470 185 470 232" stroke="#10634e"/>
+<path d="M606 98 C606 188 470 185 470 232" stroke="#10634e"/>
+<path d="M57 154 C57 188 470 185 470 232" stroke="#10634e"/>
+<path d="M118 154 C118 188 470 185 470 232" stroke="#10634e"/>
+<path d="M179 154 C179 188 470 185 470 232" stroke="#10634e"/>
+<path d="M240 154 C240 188 470 185 470 232" stroke="#10634e"/>
+<path d="M301 154 C301 188 470 185 470 232" stroke="#10634e"/>
+<path d="M362 154 C362 188 470 185 470 232" stroke="#10634e"/>
+<path d="M423 154 C423 188 470 185 470 232" stroke="#10634e"/>
+<path d="M484 154 C484 188 470 185 470 232" stroke="#10634e"/>
+<path d="M545 154 C545 188 470 185 470 232" stroke="#10634e"/>
+<path d="M606 154 C606 188 470 185 470 232" stroke="#10634e"/></g>
+<g font-size="17" font-family="monospace"><circle cx="57" cy="80" r="21" fill="#f7ddc8"/><text x="57" y="86">01</text>
+<circle cx="118" cy="80" r="21" fill="#f7ddc8"/><text x="118" y="86">02</text>
+<circle cx="179" cy="80" r="21" fill="#f7ddc8"/><text x="179" y="86">03</text>
+<circle cx="240" cy="80" r="21" fill="#f7ddc8"/><text x="240" y="86">04</text>
+<circle cx="301" cy="80" r="21" fill="#f7ddc8"/><text x="301" y="86">05</text>
+<circle cx="362" cy="80" r="21" fill="#d4e6da"/><text x="362" y="86">06</text>
+<circle cx="423" cy="80" r="21" fill="#d4e6da"/><text x="423" y="86">07</text>
+<circle cx="484" cy="80" r="21" fill="#d4e6da"/><text x="484" y="86">08</text>
+<circle cx="545" cy="80" r="21" fill="#d4e6da"/><text x="545" y="86">09</text>
+<circle cx="606" cy="80" r="21" fill="#d4e6da"/><text x="606" y="86">10</text>
+<circle cx="57" cy="136" r="21" fill="#d4e6da"/><text x="57" y="142">11</text>
+<circle cx="118" cy="136" r="21" fill="#d4e6da"/><text x="118" y="142">12</text>
+<circle cx="179" cy="136" r="21" fill="#d4e6da"/><text x="179" y="142">13</text>
+<circle cx="240" cy="136" r="21" fill="#d4e6da"/><text x="240" y="142">14</text>
+<circle cx="301" cy="136" r="21" fill="#d4e6da"/><text x="301" y="142">15</text>
+<circle cx="362" cy="136" r="21" fill="#d4e6da"/><text x="362" y="142">16</text>
+<circle cx="423" cy="136" r="21" fill="#d4e6da"/><text x="423" y="142">17</text>
+<circle cx="484" cy="136" r="21" fill="#d4e6da"/><text x="484" y="142">18</text>
+<circle cx="545" cy="136" r="21" fill="#d4e6da"/><text x="545" y="142">19</text>
+<circle cx="606" cy="136" r="21" fill="#d4e6da"/><text x="606" y="142">20</text></g>
+<rect x="47" y="232" width="232" height="55" rx="8" fill="#f7ddc8"/>
+<rect x="354" y="232" width="232" height="55" rx="8" fill="#d4e6da"/>
+<text x="163" y="266" font-size="18" fill="#8b380d">不合格　5/20 = 25%</text>
+<text x="470" y="266" font-size="18">合格　15/20 = 75%</text></g></svg>
