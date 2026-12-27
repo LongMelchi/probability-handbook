@@ -3,7 +3,7 @@ import {expand,close,arrow} from './art.mjs'
 import {products,count,regionNames,ops,frequencies} from './event-model.mjs'
 
 const doc=n=>`<a href="#eventdoc/${n}">阅读《${files[n-1].slice(3,-3)}》 ↗</a>`
-const parts=[
+export const eventParts=[
  ['两张清单，一批产品',1,String.raw`<p>一批 20 件产品做完质检，8 件有外观缺陷，5 件尺寸超差。要把至少一项不合格的产品挑出来返工，需要准备 13 个位置吗？</p>
  <p>先点选 <strong>07 号</strong>，再看 01 号和 12 号。07 号同时出现在两张清单中，返工时却只占一个位置。08 号也一样。</p>
  <blockquote>现在从这批产品中等可能抽出一件。抽到需要返工的产品，概率是多少？</blockquote>
@@ -53,14 +53,6 @@ const parts=[
  <p>下一次遇到“温度读数超限”，也可以先把它拆成“低于下限”和“高于上限”两个互斥事件。那时就要用密度曲线下的面积来算概率了。</p>
  ${doc(6)}　<a href="#normal/6">对照正态分布案例 ↗</a>`]
 ]
-export function eventLesson(){
- return `<div class="wrap lesson"><div class="trail"><a href="#book/1">知识手册</a>　/　1.1 事件关系概率计算</div>
- <div class="reading"><article><h1 class="eventsHeading">随机事件与事件关系</h1>
- <details class="toc"><summary>本节目录 · 09</summary>${parts.map(([t],i)=>`<a href="#events/${i+1}">${num(i+1)}　${t}</a>`).join('')}</details>
- ${parts.map(([t,l,html],i)=>`<section id="part${i+1}" data-lab="${l}"><h2><b>${num(i+1)}</b>${t}</h2>${html}</section>`).join('')}
- <div class="pager"><a href="#book/1">返回第 1 章</a><a href="#normal">下一个已开放知识点 · 正态分布 →</a></div>
- </article><aside></aside></div></div>`
-}
 export function inspection(){
  return String.raw`<article class="wrap single"><a href="#cases">← 工程案例</a><h1>两项质检中的重复计数</h1>
  <small>模拟清单 · 事件的并与交</small>

@@ -1,7 +1,8 @@
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {files,scripts,eventScripts} from './catalog.mjs'
+import {files,trialScripts,spaceScripts,scripts,eventScripts,modelScripts} from './catalog.mjs'
+import {outlineJSON} from './outline.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const out=join(root,process.argv.includes('--preview')?'preview':'dist')
@@ -17,7 +18,24 @@ for(const file of ['index.html','style.css','mark.svg','app.mjs','lesson.mjs','a
   await include(file)
 }
 await include('../概率统计知识目录.md','syllabus.md')
+await include('handbook.mjs')
+for(const name of ['space.mjs','space-math.mjs','space-lab.mjs'])await include(name)
+const space='../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/样本空间与样本点/'
+for(const file of [...files,...spaceScripts.map(s=>'matlab/'+s),'images/space.svg']){
+  await include(space+file,'space/'+file)
+}
+for(const name of ['trial.mjs','trial-math.mjs','trial-lab.mjs'])await include(name)
+const trial='../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机试验/'
+for(const file of [...files,...trialScripts.map(s=>'matlab/'+s),'images/trial.svg']){
+  await include(trial+file,'trial/'+file)
+}
+bundle.set('points.json',await outlineJSON())
 await include('events.mjs')
+for(const name of ['models.mjs','model-math.mjs','model-lab.mjs'])await include(name)
+const models='../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/古典概型与几何概型'
+for(const file of [...files,...modelScripts.map(s=>'matlab/'+s),'images/models.svg']){
+  await include(models+'/'+file,'models/'+file)
+}
 await include('event-model.mjs')
 const events='../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件与事件关系'
 for(const file of [...files,...eventScripts.map(s=>'matlab/'+s),'images/events.svg']){
