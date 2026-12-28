@@ -4,18 +4,24 @@ import {extname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawn} from 'node:child_process'
 import {outlineJSON} from './outline.mjs'
+import {files as readings} from './catalog.mjs'
+import {series,materialsFor} from './inference.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const materials=join(root,'../docs/第 02 章 随机变量及其分布/2.2 常见概率分布计算/正态分布')
 const events=join(root,'../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件与事件关系')
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.m':'text/plain','.md':'text/plain'}
 const files=new Set('index.html mark.svg style.css app.mjs handbook.mjs lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs events.mjs event-model.mjs'.split(' '))
+const inferenceFiles=new Map(series.flatMap(lesson=>materialsFor(lesson,readings).map(file=>
+  [lesson.key+'/'+file,join(root,'../docs/',lesson.directory,lesson.title,file)])))
 function resolvePath(key){
+  if(inferenceFiles.has(key))return inferenceFiles.get(key)
+  if(['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs'].includes(key))return join(root,key)
   if(['relation.mjs','relation-lab.mjs'].includes(key))return join(root,key)
   if(['operation.mjs','operation-lab.mjs'].includes(key))return join(root,key)
   if(['laws.mjs','laws-lab.mjs'].includes(key))return join(root,key)
   if(['foundation-lab.mjs','frequency.mjs','axioms.mjs'].includes(key))return join(root,key)
-  if(['event-series.mjs','properties.mjs','inclusion.mjs','continuity.mjs','quality.mjs','counting.mjs','arrange.mjs','classical.mjs','selection-lab.mjs'].includes(key))return join(root,key)
+  if(['event-series.mjs','properties.mjs','inclusion.mjs','continuity.mjs','quality.mjs','counting.mjs','arrange.mjs','classical.mjs','replacement.mjs','geometry.mjs','montecarlo.mjs','area-lab.mjs','time-lab.mjs','boundary.mjs','sync.mjs','conditional.mjs','conditional-lab.mjs','selection-lab.mjs'].includes(key))return join(root,key)
   if(/^relation\/(0[1-6]_[^/\\:]+\.md|matlab\/relation_(sets|coverage)\.m|images\/relation\.svg)$/.test(key))
     return join(root,'../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件之间的关系/',key.slice(9))
   if(/^operation\/(0[1-6]_[^/\\:]+\.md|matlab\/operation_(sets|overlap)\.m|images\/operation\.svg)$/.test(key))
@@ -40,6 +46,18 @@ function resolvePath(key){
     return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/排列与组合/',key.slice(8))
   if(/^classical\/(0[1-6]_[^/\\:]+\.md|matlab\/classical_(events|weights)\.m|images\/classical\.svg)$/.test(key))
     return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/古典概型/',key.slice(10))
+  if(/^replacement\/(0[1-6]_[^/\\:]+\.md|matlab\/replacement_(pairs|detection)\.m|images\/replacement\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/放回与不放回抽样/',key.slice(12))
+  if(/^geometry\/(0[1-6]_[^/\\:]+\.md|matlab\/geometry_(landing|pasta)\.m|images\/geometry\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/几何概型/',key.slice(9))
+  if(/^montecarlo\/(0[1-6]_[^/\\:]+\.md|matlab\/montecarlo_(regions|meteor)\.m|images\/montecarlo\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/蒙特卡洛方法/',key.slice(11))
+  if(/^boundary\/(0[1-6]_[^/\\:]+\.md|matlab\/boundary_(clock|circle)\.m|images\/boundary\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/零概率事件与边界/',key.slice(9))
+  if(/^sync\/(0[1-6]_[^/\\:]+\.md|matlab\/sync_(band|ticks)\.m|images\/sync\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/两路信号的时间配对/',key.slice(5))
+  if(/^conditional\/(0[1-6]_[^/\\:]+\.md|matlab\/conditional_(wifi|washer)\.m|images\/conditional\.svg)$/.test(key))
+    return join(root,'../docs/第 01 章 随机事件与概率/1.3 全概率与贝叶斯法/条件概率/',key.slice(12))
   if(['subset.mjs','subset-lab.mjs'].includes(key))return join(root,key)
   if(/^subset\/(0[1-6]_[^/\\:]+\.md|matlab\/event_(membership|hits)\.m|images\/subset\.svg)$/.test(key))
     return join(root,'../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件的概念/',key.slice(7))

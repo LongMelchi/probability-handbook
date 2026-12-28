@@ -1,5 +1,9 @@
 import {num,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs} from './catalog.mjs'
 import {selectionCourses} from './selection-lab.mjs'
+import {areaCourses} from './area-lab.mjs'
+import {timeCourses} from './time-lab.mjs'
+import {conditionalCourse} from './conditional-lab.mjs'
+import {inferenceCourses} from './inference-lab.mjs'
 import {expand,close} from './art.mjs'
 import {products} from './event-model.mjs'
 
@@ -174,6 +178,10 @@ function counting(q,n){
 }
 
 const courses={
+ ...areaCourses({toggle,plot,actions,button}),
+ ...timeCourses({toggle,plot}),
+ conditional:conditionalCourse({toggle,plot}),
+ ...inferenceCourses({toggle,plot}),
  ...selectionCourses({toggle,plot,actions,button}),
  counting:['分类与分步计数原理',countingLabs,counting,[{m:3,p:2,task:0},{a:15,b:7,c:3},{x:7,y:50}],
   [[['m','模块数',1,3],['p','探头数',1,4]],[],[]]],

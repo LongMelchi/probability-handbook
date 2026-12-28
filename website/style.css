@@ -123,7 +123,9 @@ article .katex{font-size:1.13em}
 .labGrid{grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:4%}
 .labList .entry{padding:14px;gap:14px}
 .labList small:first-child{min-width:24px}
-.labTabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+.labTabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px;max-height:146px;overflow-y:auto;padding:3px 8px 3px 3px;scrollbar-color:var(--green) transparent}
+.labTabs a{line-height:28px}
+@media(max-height:750px){.labTabs{max-height:96px}}
 .labTabs a{border-radius:30px;padding:5px 16px;border:1px solid #bacaba;font-size:15px}
 .labTabs a.active{background:var(--green);color:var(--bg)}
 .longHeading{font-size:clamp(26px,3.1vw,44px)}

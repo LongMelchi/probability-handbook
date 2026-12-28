@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="累计概率 · 在码 2 处跳升 0.4">
+<title>累计概率 · 在码 2 处跳升 0.4</title>
+<rect width="720" height="384" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">累计概率 · 在码 2 处跳升 0.4</text>
+<path d="M80 70V290H640" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="52" y="296" fill="#10634e">0</text>
+<text x="52" y="96" fill="#10634e">1</text>
+<text x="360" y="360" fill="#10634e">码值</text>
+<text x="150" y="322" fill="#10634e">0</text>
+<path d="M150 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="290" y="322" fill="#10634e">1</text>
+<path d="M290 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="430" y="322" fill="#10634e">2</text>
+<path d="M430 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="570" y="322" fill="#10634e">3</text>
+<path d="M570 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<path d="M80 290H150" fill="none" stroke="#10634e" stroke-width="3"/>
+<circle cx="150" cy="290" r="5" stroke="#10634e" stroke-width="2" fill="#faf8f2"/>
+<path d="M150 250H290" fill="none" stroke="#10634e" stroke-width="3"/>
+<circle cx="150" cy="250" r="5" stroke="#10634e" stroke-width="2" fill="#10634e"/>
+<circle cx="290" cy="250" r="5" stroke="#10634e" stroke-width="2" fill="#faf8f2"/>
+<text x="220" y="237" fill="#10634e">0.2</text>
+<path d="M290 190H430" fill="none" stroke="#10634e" stroke-width="3"/>
+<circle cx="290" cy="190" r="5" stroke="#10634e" stroke-width="2" fill="#10634e"/>
+<circle cx="430" cy="190" r="5" stroke="#10634e" stroke-width="2" fill="#faf8f2"/>
+<text x="360" y="177" fill="#10634e">0.5</text>
+<path d="M430 110H570" fill="none" stroke="#10634e" stroke-width="3"/>
+<circle cx="430" cy="110" r="5" stroke="#10634e" stroke-width="2" fill="#10634e"/>
+<circle cx="570" cy="110" r="5" stroke="#10634e" stroke-width="2" fill="#faf8f2"/>
+<text x="500" y="97" fill="#10634e">0.9</text>
+<path d="M570 90H640" fill="none" stroke="#10634e" stroke-width="3"/>
+<circle cx="570" cy="90" r="5" stroke="#10634e" stroke-width="2" fill="#10634e"/>
+<text x="605" y="77" fill="#10634e">1</text>
+</g></svg>

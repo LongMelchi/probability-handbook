@@ -1,7 +1,8 @@
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {files,trialScripts,spaceScripts,subsetScripts,relationScripts,operationScripts,lawsScripts,frequencyScripts,axiomsScripts,propertiesScripts,inclusionScripts,continuityScripts,qualityScripts,countingScripts,arrangeScripts,classicalScripts,scripts,eventScripts,modelScripts} from './catalog.mjs'
+import {files,trialScripts,spaceScripts,subsetScripts,relationScripts,operationScripts,lawsScripts,frequencyScripts,axiomsScripts,propertiesScripts,inclusionScripts,continuityScripts,qualityScripts,countingScripts,arrangeScripts,classicalScripts,replacementScripts,geometryScripts,montecarloScripts,boundaryScripts,syncScripts,conditionalScripts,scripts,eventScripts,modelScripts} from './catalog.mjs'
+import {series,materialsFor} from './inference.mjs'
 import {outlineJSON} from './outline.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
@@ -36,6 +37,21 @@ await include('quality.mjs')
 await include('counting.mjs')
 await include('arrange.mjs')
 await include('classical.mjs')
+await include('replacement.mjs')
+await include('geometry.mjs')
+await include('montecarlo.mjs')
+await include('area-lab.mjs')
+await include('time-lab.mjs')
+await include('boundary.mjs')
+await include('sync.mjs')
+await include('conditional.mjs')
+for(const name of ['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs'])await include(name)
+for(const lesson of series){
+  for(const file of materialsFor(lesson,files)){
+    await include('../docs/'+lesson.directory+'/'+lesson.title+'/'+file,lesson.key+'/'+file)
+  }
+}
+await include('conditional-lab.mjs')
 await include('selection-lab.mjs')
 for(const file of [...files,...relationScripts.map(s=>'matlab/'+s),'images/relation.svg']){
   await include('../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/事件之间的关系/'+file,'relation/'+file)
@@ -72,6 +88,24 @@ for(const file of [...files,...arrangeScripts.map(s=>'matlab/'+s),'images/arrang
 }
 for(const file of [...files,...classicalScripts.map(s=>'matlab/'+s),'images/classical.svg']){
   await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/古典概型/'+file,'classical/'+file)
+}
+for(const file of [...files,...replacementScripts.map(s=>'matlab/'+s),'images/replacement.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/放回与不放回抽样/'+file,'replacement/'+file)
+}
+for(const file of [...files,...geometryScripts.map(s=>'matlab/'+s),'images/geometry.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/几何概型/'+file,'geometry/'+file)
+}
+for(const file of [...files,...montecarloScripts.map(s=>'matlab/'+s),'images/montecarlo.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/蒙特卡洛方法/'+file,'montecarlo/'+file)
+}
+for(const file of [...files,...boundaryScripts.map(s=>'matlab/'+s),'images/boundary.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/零概率事件与边界/'+file,'boundary/'+file)
+}
+for(const file of [...files,...syncScripts.map(s=>'matlab/'+s),'images/sync.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.2 古典与几何概型法/两路信号的时间配对/'+file,'sync/'+file)
+}
+for(const file of [...files,...conditionalScripts.map(s=>'matlab/'+s),'images/conditional.svg']){
+  await include('../docs/第 01 章 随机事件与概率/1.3 全概率与贝叶斯法/条件概率/'+file,'conditional/'+file)
 }
 await include('subset.mjs')
 await include('subset-lab.mjs')

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="整毫秒记录 · 橙色为交接处的读数">
+<title>整毫秒记录 · 橙色为交接处的读数</title>
+<rect width="720" height="384" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">整毫秒记录 · 橙色为交接处的读数</text>
+<path d="M80 70V290H640" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="52" y="296" fill="#10634e">0</text>
+<text x="52" y="96" fill="#10634e">0.5</text>
+<text x="360" y="360" fill="#10634e">时间戳 (ms)</text>
+<text x="150" y="322" fill="#10634e">0</text>
+<path d="M150 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="290" y="322" fill="#10634e">1</text>
+<path d="M290 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="430" y="322" fill="#10634e">2</text>
+<path d="M430 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<text x="570" y="322" fill="#10634e">3</text>
+<path d="M570 290v7" fill="none" stroke="#99b5a5" stroke-width="2"/>
+<rect x="109" y="265" width="82" height="25" fill="#10634e" rx="3"/>
+<text x="150" y="253" fill="#10634e">6.25%</text>
+<rect x="249" y="215" width="82" height="75" fill="#10634e" rx="3"/>
+<text x="290" y="203" fill="#10634e">18.75%</text>
+<rect x="389" y="165" width="82" height="125" fill="#b94c19" rx="3"/>
+<text x="430" y="153" fill="#b94c19">31.25%</text>
+<rect x="529" y="115" width="82" height="175" fill="#10634e" rx="3"/>
+<text x="570" y="103" fill="#10634e">43.75%</text>
+</g></svg>

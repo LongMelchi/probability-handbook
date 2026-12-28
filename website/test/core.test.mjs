@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pdf,cdf,prob,samples,stats,bins} from '../math.mjs'
-import {catalog,topics,readingLinks,files,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,labs,eventLabs,modelLabs} from '../catalog.mjs'
+import {catalog,topics,readingLinks,files,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,replacementLabs,geometryLabs,montecarloLabs,boundaryLabs,syncLabs,conditionalLabs,labs,eventLabs,modelLabs} from '../catalog.mjs'
 import {relationParts} from '../relation.mjs'
 import {operationParts} from '../operation.mjs'
 import {lawsParts} from '../laws.mjs'
@@ -15,6 +15,321 @@ import {qualityParts} from '../quality.mjs'
 import {countingParts} from '../counting.mjs'
 import {arrangeParts} from '../arrange.mjs'
 import {classicalParts} from '../classical.mjs'
+import {replacementParts} from '../replacement.mjs'
+import {geometryParts} from '../geometry.mjs'
+import {montecarloParts} from '../montecarlo.mjs'
+import {boundaryParts} from '../boundary.mjs'
+import {syncParts} from '../sync.mjs'
+import {conditionalParts} from '../conditional.mjs'
+import {series} from '../inference.mjs'
+import * as dist from '../distribution-lab.mjs'
+import * as common from '../common-lab.mjs'
+
+test('2.2 固定成功数与固定轮数相互校验',()=>{
+ const {bin,finish,atLeast}=common
+ for(const p of [.1,.6,1]){
+  for(let n=1;n<=12;n++){
+   near(atLeast(n,p,0),1)
+   near(bin(n,p,0),(1-p)**n)
+   for(let r=1;r<=5;r++){
+    let total=0
+    for(let j=1;j<=n;j++)total+=finish(r,p,j)
+    near(total,atLeast(n,p,r))
+   }
+  }
+ }
+ near(bin(5,.6,3),.3456)
+ near(atLeast(5,.6,3),.68256)
+ near(finish(3,.6,5),.20736)
+ near(finish(1,.6,3),.096)
+})
+test('2.2 超几何分布边界、归一化和放回对照',()=>{
+ for(let n=1;n<=20;n++){
+  let s=0
+  for(let k=0;k<=4;k++){
+   const v=common.hyper(20,4,n,k)
+   if(k>n||n-k>16)near(v,0)
+   s+=v
+  }
+  near(s,1)
+ }
+ near(common.hyper(20,4,5,0),4368/15504)
+ near(common.hyper(20,4,5,1),7280/15504)
+})
+test('2.2 泊松窗口与第 r 个脉冲的等待时间',()=>{
+ const {gammaCDF,gammaPDF,pois,survival}=common
+ near(gammaCDF(3,2,2),1-13*Math.exp(-4))
+ near(gammaCDF(6,2,2),.21486961297)
+ for(const rate of [1,2,4]){
+  near(pois(rate,0),survival(rate,1))
+  near(gammaCDF(1,rate,2),1-survival(rate,2))
+  near(survival(rate,1.5)/survival(rate,1),survival(rate,.5))
+  for(let r=1;r<=5;r++){
+   let integral=0
+   for(let i=0;i<5000;i++)integral+=gammaPDF(r,rate,(i+.5)/2500)/2500
+   near(integral,gammaCDF(r,rate,2),2e-7)
+  }
+ }
+})
+test('2.2 相位边界与威布尔失效率',()=>{
+ const {phase,hazard,life}=common
+ near(phase(-1,0,10),0)
+ near(phase(2,.4,8.4),.2)
+ near(phase(6,.4,8.4),.7)
+ near(phase(11,0,10),1)
+ for(const b of [.5,1,2]){
+  near(life(1000,b),Math.exp(-1))
+  assert.equal(Math.sign(hazard(1000,b)-hazard(100,b)),Math.sign(b-1))
+ }
+ near(life(1200,2)/life(1000,2),Math.exp(-.44))
+})
+
+test('2.1 量化边界、分布律与阶梯跳跃量',()=>{
+  assert.deepEqual([0,.99,1.99,2,2.99,3,3.99].map(dist.code),[0,0,1,2,2,3,3])
+  assert.deepEqual(dist.masses,[.2,.3,.4,.1])
+  const F=(x,left)=>dist.cumulative(dist.masses,x,left)
+  near(F(-1),0)
+  near(F(1.9),.5)
+  near(F(3),1)
+  dist.masses.forEach((p,i)=>near(F(i)-F(i,true),p))
+})
+test('2.1 三角形密度、区间面积与限幅端点',()=>{
+  for(const a of [.5,1,2]){
+    near(dist.noisePDF(0,a),1/a)
+    near(dist.noisePDF(a+1,a),0)
+    for(const d of [0,.25,.5,1,2]){
+      const u=Math.min(d,a)
+      near(dist.noiseCDF(d,a)-dist.noiseCDF(-d,a),u*(dist.noisePDF(0,a)+dist.noisePDF(u,a)))
+    }
+  }
+  for(let i=1;i<=10;i++){
+    const c=i/10,F=(x,left)=>dist.clippedCDF(x,c,left),q=(1-c)**2/2
+    for(const x of [-c,c])near(F(x)-F(x,true),q)
+    near(dist.interval(F,-c,c,2),1-2*q)
+    near(dist.interval(F,c,c,1),q)
+    near(dist.interval(F,c,c,2),0)
+  }
+})
+test('2.1 四种端点约定适用于离散、连续和混合分布',()=>{
+  assert.deepEqual(dist.stamp,[1,3,5,7].map(n=>n/16))
+  const check=(F,a,b,expected)=>expected.forEach((p,i)=>near(dist.interval(F,a,b,i),p))
+  check((x,l)=>dist.cumulative(dist.masses,x,l),1,2,[.4,.7,0,.3])
+  check(dist.timeCDF,1,3,[.5,.5,.5,.5])
+  check((x,l)=>dist.cumulative(dist.stamp,x,l),1,3,[.75,.9375,.3125,.5])
+  check((x,l)=>dist.clippedCDF(x,.5,l),-.5,.5,[.875,1,.75,.875])
+})
+import {lessons} from '../inference-lessons.mjs'
+import * as inferenceMath from '../inference-lab.mjs'
+import {lampRows,handshake,binomial,gateway,backup,independenceModels} from '../independence-lab.mjs'
+
+test('独立和互斥的重叠段数、零概率例外',()=>{
+ const models=independenceModels({plot:()=>'',table:()=>'',toggle:()=>'',outcome:x=>x,pc:()=>{},pct:p=>p==null?'未定义':p})
+ const render=models.independent[0],exclusive=models.exclusive[0]
+ for(let both=0;both<=20;both++){
+   assert.equal(render({both},2),both===6?'满足独立等式':'不满足独立等式')
+   assert.equal(exclusive({both},2).startsWith('互斥'),both===0)
+ }
+ assert.match(render({a:0},3),/未定义/)
+ assert.match(exclusive({a:0},3),/互斥且独立/)
+})
+test('两两独立不保证三重交等式',()=>{
+ for(const mode of [0,1,2]){
+   const rows=lampRows(mode)
+   const joint=ids=>rows.filter(row=>ids.every(i=>row[i])).length/rows.length
+   for(const pair of [[0,1],[0,2],[1,2]])near(joint(pair),.25)
+   near(joint([0,1,2]),[0,.25,.125][mode])
+ }
+})
+test('握手时限的边界与二项概率归一化',()=>{
+ assert.equal(handshake.filter(t=>t<=300).length,7)
+ assert.equal(handshake.filter(t=>t<300).length,6)
+ const sum=values=>values.reduce((s,x)=>s+x,0)
+ for(let n=1;n<=12;n++)for(const p of [0,.01,.3,.8,1]){
+   const mass=binomial(n,p)
+   near(sum(mass),1)
+   near(sum(mass.map((v,i)=>i*v)),n*p)
+ }
+ near(sum(binomial(5,.8).slice(4)),.73728)
+ near(sum(binomial(5,.8).slice(0,5)),.67232)
+})
+test('独立事件取补与混合网关负载的偏差',()=>{
+ for(let i=0;i<=100;i++){
+   const w=i/100,{a,b,joint}=gateway(w)
+   near(joint-a*b,w*(1-w)*.4*.35)
+   near(1-a-b+joint-(1-a)*(1-b),joint-a*b)
+ }
+ near(gateway(.2).joint,.044)
+})
+test('独立支路串并联和供电约束',()=>{
+ const r=backup(.9,.8,.95)
+ near(r.serial,.72);near(r.parallel,.98);near(r.shared,.931);near(r.separate,.9652)
+ for(const s of [0,.25,.95,1]){
+   const {shared,separate}=backup(.9,.8,s)
+   assert.ok(shared<=s)
+   near(separate-shared,s*(1-s)*.9*.8)
+ }
+})
+
+test('多阶段首次失败与成功的路径构成完备分布',()=>{
+ const {paths}=inferenceMath
+ paths(.9,.8,.95).forEach((p,i)=>near(p,[.1,.18,.036,.684][i]))
+ for(const p of [0,.5,1])for(const q of [0,.8,1])for(const r of [0,.95,1]){
+   near(paths(p,q,r).reduce((a,b)=>a+b),1)
+ }
+})
+test('清单同时发现重计与遗漏，三种有效分类均逐件覆盖',()=>{
+ const {groups}=inferenceMath
+ assert.deepEqual(groups(0).missing,[11])
+ assert.deepEqual(groups(0).duplicates,[2,4,6,8])
+ for(let i=1;i<=3;i++)assert.deepEqual(groups(i).lists.flat().sort((a,b)=>a-b),Array.from({length:12},(_,j)=>j+1))
+})
+test('全概率的权重与线别占比一致',()=>{
+ const {source}=inferenceMath
+ for(let i=0;i<=100;i++)near(source(i/100,.01,.06).total,.01+.05*i/100)
+ near(source(.2,.01,.06).total,.02)
+})
+test('两个观测结果的后验还原先验，零证据不更新',()=>{
+ const {source}=inferenceMath
+ const d=source(.2,.01,.06),g=source(.2,.99,.94)
+ near(d.posterior,.6);near(g.posterior,1880/9800)
+ near(d.total*d.posterior+g.total*g.posterior,.2)
+ near(source(1/7,.01,.06).posterior,.5)
+ assert.equal(source(.2,0,0).posterior,null)
+})
+test('故障告警混淆矩阵与零分母',()=>{
+ const {alerts}=inferenceMath
+ const {tp,fp,miss,tn,posterior}=alerts(.01,.9,.02)
+ near(tp,90);near(fp,198);near(miss,10);near(tn,9702);near(posterior,.3125)
+ assert.equal(alerts(0,.9,0).posterior,null)
+})
+test('逐步更新区分重复、条件独立及相关结果',()=>{
+ const {history}=inferenceMath
+ const a=[.8,.2],b=[.2,.8]
+ history(.1,[a,a,b]).forEach((p,i)=>near(p,[.1,4/13,.64,4/13][i]))
+ near(history(.1,[a,[.9,.6]]).at(-1),.4)
+ near(history(.1,[a,[1,1]]).at(-1),4/13)
+ near(history(.1,[a,b]).at(-1),history(.1,[b,a]).at(-1))
+ assert.deepEqual(history(.1,[[0,0],a]),[.1,null,null])
+})
+import {playback,washer} from '../conditional-lab.mjs'
+test('同一批播放日志，交换条件时使用对应的行列合计',()=>{
+ const data={both:8,weakOnly:12,stallOnly:2}
+ assert.deepEqual(playback(data),{weak:20,stalls:10,neither:78,stallGivenWeak:.4,weakGivenStall:.8})
+ const changed=playback({...data,stallOnly:12})
+ assert.equal(changed.stallGivenWeak,.4)
+ assert.equal(changed.weakGivenStall,.4)
+ assert.equal(playback({both:20,weakOnly:40,stallOnly:40}).neither,0)
+})
+test('条件组为空与条件概率为零分别处理',()=>{
+ const empty=playback({both:0,weakOnly:0,stallOnly:2})
+ assert.equal(empty.stallGivenWeak,null)
+ assert.equal(empty.weakGivenStall,0)
+ const reverse=playback({both:0,weakOnly:12,stallOnly:0})
+ assert.equal(reverse.stallGivenWeak,0)
+ assert.equal(reverse.weakGivenStall,null)
+})
+test('模拟脱水测试中检出率与报警后偏载比例的分母不同',()=>{
+ for(let rate=0;rate<=100;rate++){
+   const m=washer(rate)
+   assert.equal(m.detected+m.falseAlarm,m.alarms)
+   assert.equal(m.recall,rate ? .9 : null)
+   assert.equal(m.falseAlarm,(1000-m.imbalance)/10)
+   assert.equal(m.precision,m.detected/m.alarms)
+ }
+ assert.equal(washer(1).precision,1/12)
+ assert.equal(washer(10).precision,.5)
+ assert.equal(washer(50).precision,.9)
+})
+import {gate,band,sliceAt,tickPairs,lattice} from '../time-lab.mjs'
+test('严格和含等号的时间门槛、整米格点圆周',()=>{
+ for(let t=1;t<60;t++){
+   assert.deepEqual(gate(t,0),{strict:t/60,inclusive:t/60})
+   assert.deepEqual(gate(t,1),{strict:t/60,inclusive:(t+1)/60})
+ }
+ const {inside,edge,cells}=lattice(5)
+ assert.deepEqual([inside,edge,cells.length],[69,12,121])
+ assert.equal(lattice(0).edge,1)
+})
+test('所有整秒容差的对角带面积均等于分段线性切片积分',()=>{
+ for(let d=0;d<=60;d++){
+   let area=0
+   for(let a=0;a<60;a++){
+     const [l,h]=sliceAt(a+.5,d)
+     assert.ok(l>=0 && h<=60 && l<=h)
+     area+=h-l
+   }
+   assert.ok(Math.abs(area/3600-band(d))<1e-12)
+ }
+ assert.deepEqual(sliceAt(2,10),[0,12])
+ assert.deepEqual(sliceAt(58,10),[48,60])
+ assert.ok(band(17)<.5 && band(18)>=.5)
+})
+test('逐个时间差枚举整秒配对，零容差不重复计数',()=>{
+ const counts=Array(61).fill(0)
+ for(let i=0;i<60;i++)for(let j=0;j<60;j++)counts[Math.abs(i-j)]++
+ let strict=0
+ for(const [d,edge] of counts.entries()){
+   assert.deepEqual(tickPairs(d),{strict,edge,inclusive:strict+edge})
+   strict+=edge
+ }
+})
+import {landing,clearance,pieces,regions as areas,points,trace} from '../area-lab.mjs'
+test('月球接收区和边距的维度效应',()=>{
+ assert.equal(landing(0),0)
+ assert.equal(landing(25),Math.PI/16)
+ assert.equal(landing(50),Math.PI/4)
+ assert.ok(landing(39)<.5 && landing(40)>.5)
+ for(const k of [1,2,3]){
+   assert.equal(clearance(0,k),1)
+   assert.equal(clearance(50,k),0)
+   assert.ok(Math.abs(clearance(10,k)-[.8,.64,.512][k-1])<1e-12)
+ }
+})
+test('切点交换不改变三段长度，退化三角形不计入',()=>{
+ assert.deepEqual(pieces(30,65),{sides:[30,35,35],ok:true})
+ assert.deepEqual(pieces(65,30),pieces(30,65))
+ for(const [x,y] of [[25,75],[0,50],[38,38],[50,100]])assert.equal(pieces(x,y).ok,false)
+ assert.equal(areas[2].hit(.3,.65),true)
+ assert.equal(areas[2].hit(.25,.75),false)
+})
+test('复用随机点，核对 MATLAB 命中数和累计估计',()=>{
+ const sample=points(42,10000)
+ assert.deepEqual(sample.slice(0,100),points(42,100))
+ assert.notDeepEqual(sample[0],points(43,1)[0])
+ const paths=areas.map(a=>trace(sample,a.hit))
+ for(const [n,...counts] of [[100,80,53,25],[1000,784,494,245],[10000,7796,4910,2448]]){
+   assert.deepEqual(paths.map(s=>s[n-1]),counts.map(v=>v/n))
+ }
+ assert.equal(4*paths[0][999],3.136)
+ assert.equal(4*paths[0][9999],3.1184)
+ const radius=trace(sample,x=>x<=.5),area=trace(sample,x=>Math.sqrt(x)<=.5)
+ assert.deepEqual([radius[999],area[999],radius.at(-1),area.at(-1)],[.476,.226,.4973,.25])
+})
+import {drawsWithRule} from '../selection-lab.mjs'
+test('两次抽样的路径、分组权重与第二次边缘概率',()=>{
+ for(const replace of [false,true]){
+   const {groups,paths,total}=drawsWithRule(replace)
+   assert.equal(total,replace?16:12)
+   assert.equal(new Set(paths).size,total)
+   assert.equal(groups.length,replace?10:6)
+   for(const g of groups){
+     assert.equal(g.paths.length,g.key[0]===g.key[1]?1:2)
+     assert.ok(g.paths.every(p=>[...p].sort().join('')===g.key))
+   }
+   for(const id of 'ABCD'){
+     assert.equal(paths.includes(id+id),replace)
+     assert.equal(paths.filter(p=>p[1]===id).length/total,1/4)
+   }
+ }
+})
+test('五种缺陷件数的有序枚举与理论公式相符',()=>{
+ for(let d=0;d<=4;d++)for(const replace of [false,true]){
+   const {counts,total}=drawsWithRule(replace,d)
+   const g=4-d
+   assert.deepEqual(counts,[g*(replace?g:Math.max(0,g-1)),2*d*g,d*(replace?d:Math.max(0,d-1))])
+   assert.equal(counts.reduce((a,b)=>a+b),total)
+ }
+})
 import {selections,pairModel} from '../selection-lab.mjs'
 test('有序记录、无序分组及重复元素',()=>{
  const fact=n=>n?n*fact(n-1):1
@@ -185,9 +500,12 @@ test('目录、检索和扩充',()=>{
   const temp={section:'1.3',title:'试验条目',url:'#test',files:[files[2],files[0]]}
   const c=catalog(src,[...topics,temp])
   assert.equal(c.chapters.length,8);assert.equal(c.chapters.flatMap(x=>x.parts).length,28)
-  assert.deepEqual(c.chapters[0].parts[2].topics[0].files,temp.files)
-  assert.deepEqual(readingLinks(c.chapters[0].parts[2].topics[0]).map(x=>x.url),['#doc/3','#doc/1'])
-  assert.equal(c.search('几何概型')[0].url,'#models')
+  const added=c.chapters[0].parts[2].topics.find(t=>t.url===temp.url)
+  assert.deepEqual(added.files,temp.files)
+  assert.deepEqual(readingLinks(added).map(x=>x.url),['#doc/3','#doc/1'])
+  assert.equal(c.search('几何概型')[0].url,'#geometry')
+  assert.ok(c.search('几何概型').some(x=>x.url==='#models'))
+  assert.equal(c.search('蒙特卡洛方法')[0].url,'#montecarlo')
   const section12=c.chapters[0].parts[1].topics
   assert.equal(readingLinks(section12.find(t=>t.url==='#models'))[0].url,'#modeldoc/1')
   assert.equal(readingLinks(section12.find(t=>t.url==='#counting'))[0].url,'#countingdoc/1')
@@ -202,7 +520,7 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   const index=catalog(src,topics,points)
   assert.equal(index.byId.size,207)
   assert.deepEqual(['主线','原理','应用','拓展'].map(l=>points.filter(p=>p.level===l).length),[132,23,22,30])
-  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[16,18,173])
+  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[55,6,146])
   assert.equal(index.byId.get('1.1.4').course.url,'#relation')
   assert.equal(index.byId.get('1.1.3').course.url,'#subset')
   assert.equal(index.byId.get('1.1.2').course.url,'#space')
@@ -218,7 +536,15 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   assert.equal(index.byId.get('2.2.8').course.url,'#normal')
   assert.equal(index.byId.get('1.2.2').course.url,'#arrange')
   assert.equal(index.byId.get('1.2.3').course.url,'#classical')
-  assert.equal(index.byId.get('1.2.4').course.url,'#models/4')
+  assert.equal(index.byId.get('1.2.4').course.url,'#replacement')
+  assert.equal(index.byId.get('1.2.5').course.url,'#geometry')
+  assert.equal(index.byId.get('1.2.6').course.url,'#montecarlo')
+  assert.equal(index.byId.get('1.2.7').course.url,'#boundary')
+  assert.equal(index.byId.get('1.2.8').course.url,'#sync')
+  assert.equal(index.byId.get('1.3.1').course.url,'#conditional')
+  for(const {id,key} of series)assert.equal(index.byId.get(id).course.url,'#'+key)
+  assert.equal(index.search('条件概率')[0].url,'#conditional')
+  assert.equal(index.search('两路信号的时间配对')[0].url,'#sync')
   const source=readFileSync(new URL('../../docs/概率论与数理统计完整知识点拆分目录.md',import.meta.url),'utf8')
   assert.throws(()=>parsePoints(source.replace('| 主线 | — |','| 主线 | [1.1.1](#k1-1-1) |')),/前置/)
 })
@@ -302,7 +628,7 @@ test('事件关系、空集边界与四区计数',()=>{
 test('课程模板、章节锚点、跟随实验与六份配套讲义',async()=>{
   const source=readFileSync(new URL('../../概率统计知识目录.md',import.meta.url),'utf8')
   const index=catalog(source,topics,JSON.parse(await outlineJSON()))
-  const samples=new Map([['#arrange',[arrangeParts,arrangeLabs]],['#classical',[classicalParts,classicalLabs]],['#counting',[countingParts,countingLabs]],['#properties',[propertiesParts,propertiesLabs]],['#inclusion',[inclusionParts,inclusionLabs]],['#continuity',[continuityParts,continuityLabs]],['#quality',[qualityParts,qualityLabs]],['#frequency',[frequencyParts,frequencyLabs]],['#axioms',[axiomsParts,axiomsLabs]],['#laws',[lawsParts,lawsLabs]],['#operation',[operationParts,operationLabs]],['#relation',[relationParts,relationLabs]],['#subset',[subsetParts,subsetLabs]],['#space',[spaceParts,spaceLabs]],['#trial',[trialParts,trialLabs]],['#events',[eventParts,eventLabs]],['#models',[modelParts,modelLabs]],['#normal',[normalParts,labs]]])
+  const samples=new Map([...series.map(({key,labs})=>['#'+key,[lessons[key],labs]]),['#conditional',[conditionalParts,conditionalLabs]],['#boundary',[boundaryParts,boundaryLabs]],['#sync',[syncParts,syncLabs]],['#geometry',[geometryParts,geometryLabs]],['#montecarlo',[montecarloParts,montecarloLabs]],['#replacement',[replacementParts,replacementLabs]],['#arrange',[arrangeParts,arrangeLabs]],['#classical',[classicalParts,classicalLabs]],['#counting',[countingParts,countingLabs]],['#properties',[propertiesParts,propertiesLabs]],['#inclusion',[inclusionParts,inclusionLabs]],['#continuity',[continuityParts,continuityLabs]],['#quality',[qualityParts,qualityLabs]],['#frequency',[frequencyParts,frequencyLabs]],['#axioms',[axiomsParts,axiomsLabs]],['#laws',[lawsParts,lawsLabs]],['#operation',[operationParts,operationLabs]],['#relation',[relationParts,relationLabs]],['#subset',[subsetParts,subsetLabs]],['#space',[spaceParts,spaceLabs]],['#trial',[trialParts,trialLabs]],['#events',[eventParts,eventLabs]],['#models',[modelParts,modelLabs]],['#normal',[normalParts,labs]]])
   assert.equal(modules.length,9)
   for(const topic of topics){
     const [parts,experiments]=samples.get(topic.url)

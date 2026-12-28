@@ -47,7 +47,7 @@ function chapterList(index,level,id){
         return `<section class="part" data-id="${p.id}">
           <div class="partHead">
           <button class="partToggle" aria-expanded="${expanded}" aria-controls="part-${p.id}">${chevron}<span class="bookNo">${p.id}</span>${p.title}<small>${points.length} 项</small></button>
-          ${p.topics.filter(t=>points.some(row=>row.course?.url.split('/')[0]===t.url)).map(t=>
+          ${p.topics.filter(t=>(!level&&!t.point)||points.some(row=>row.course?.url.split('/')[0]===t.url)).map(t=>
             `<a href="${t.url}">${points.some(row=>row.status==='独立课'&&row.course?.url===t.url)?'独立课':'综合课'} · ${t.title} ${arrow}</a>`).join('')}
           </div>
           <div class="pointList" id="part-${p.id}" ${expanded?'':'hidden'}>

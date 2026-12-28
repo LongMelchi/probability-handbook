@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 256" fill="#214e41" font-family="sans-serif" font-size="16" text-anchor="middle">
+<rect width="520" height="256" fill="#f5f2e9" rx="12"/>
+<path d="M260 20V236" stroke="#d6dbce"/>
+<g transform="translate(10 0)">
+<text x="122" y="32" font-weight="bold">已知信号弱</text>
+<rect x="4" y="88" width="236" height="36" rx="5" fill="#c7e5d7"/>
+<rect x="83" y="88" width="53" height="36" rx="5" fill="#b94c19"/>
+<rect x="187" y="88" width="53" height="36" rx="5" fill="#10634e"/>
+<text x="42" y="76" fill="#214e41"></text><text x="109" y="76" fill="#214e41">卡顿</text><text x="161" y="76" fill="#214e41">流畅</text><text x="213" y="76" fill="#214e41">总计</text>
+<text x="42" y="112" fill="#214e41">弱信号</text><text x="109" y="112" fill="white">8</text><text x="161" y="112" fill="#214e41">12</text><text x="213" y="112" fill="white">20</text>
+<text x="42" y="148" fill="#214e41">非弱信号</text><text x="109" y="148" fill="#214e41">2</text><text x="161" y="148" fill="#214e41">78</text><text x="213" y="148" fill="#214e41">80</text>
+<text x="42" y="184" fill="#214e41">总计</text><text x="109" y="184" fill="#214e41">10</text><text x="161" y="184" fill="#214e41">90</text><text x="213" y="184" fill="#214e41">100</text>
+<text x="122" y="233" font-size="20" font-weight="bold">8 / 20 = 40%</text></g>
+<g transform="translate(266 0)">
+<text x="122" y="32" font-weight="bold">已知卡顿</text>
+<rect x="83" y="52" width="53" height="142" rx="5" fill="#c7e5d7"/>
+<rect x="83" y="88" width="53" height="36" rx="5" fill="#b94c19"/>
+<rect x="83" y="160" width="53" height="36" rx="5" fill="#10634e"/>
+<text x="42" y="76" fill="#214e41"></text><text x="109" y="76" fill="#214e41">卡顿</text><text x="161" y="76" fill="#214e41">流畅</text><text x="213" y="76" fill="#214e41">总计</text>
+<text x="42" y="112" fill="#214e41">弱信号</text><text x="109" y="112" fill="white">8</text><text x="161" y="112" fill="#214e41">12</text><text x="213" y="112" fill="#214e41">20</text>
+<text x="42" y="148" fill="#214e41">非弱信号</text><text x="109" y="148" fill="#214e41">2</text><text x="161" y="148" fill="#214e41">78</text><text x="213" y="148" fill="#214e41">80</text>
+<text x="42" y="184" fill="#214e41">总计</text><text x="109" y="184" fill="white">10</text><text x="161" y="184" fill="#214e41">90</text><text x="213" y="184" fill="#214e41">100</text>
+<text x="122" y="233" font-size="20" font-weight="bold">8 / 10 = 80%</text></g>
+</svg>
