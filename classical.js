@@ -37,7 +37,7 @@ export const classicalParts=[
  ${classicalScripts.map(s=>`<a class="download" href="classical/matlab/${s}" download>↓　${s}</a>`).join("")}${read(5)}`],
  ['先验证模型，再使用比例',1,String.raw`<p>先写出有限的基本结果，再证明它们等可能，最后统一分子和分母的计数口径。若结果权重不同，就把有利结果的概率逐个相加。</p>
  <p>下一节将改变抽样规则，讨论抽出的样品放回后，合并次序是否还保留等可能性。</p>
- <a href="#book/1.2.4">下一知识点 · 放回与不放回抽样 ↗</a>　${read(6)}`]
+ <a href="#replacement">下一知识点 · 放回与不放回抽样 ↗</a>　${read(6)}`]
 ]
 export function classicalCase(){
  return String.raw`<article class="wrap single"><a href="#cases">← 工程案例</a><h1>抽样权重怎样改变入选概率？</h1>

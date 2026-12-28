@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 280" font-family="sans-serif" font-size="16" fill="#214e41" text-anchor="middle">
+<rect width="490" height="280" fill="#f5f2e9" rx="12"/>
+<rect x="50" y="20" width="216" height="216" fill="#f3dccb" stroke="#987964"/>
+<path d="M50 236V200L230 20H266V56L86 236Z" fill="#cbe6d7" stroke="#10634e" stroke-width="2"/>
+<path d="M57.2 236V192.8 M158 164V92" stroke="#b94c19" stroke-width="5"/>
+<path d="M57.2 214.4H299 M158 128H299" stroke="#b94c19" stroke-dasharray="4 4"/>
+<text x="29" y="28">60</text><text x="33" y="248">0</text><text x="266" y="258">60</text>
+<text x="158" y="261">橘猫到达时刻</text><text x="26" y="128" transform="rotate(-90 26 128)">奶牛猫到达时刻</text>
+<text x="380" y="50" fill="#10634e">容差 10 秒</text>
+<text x="380" y="114">第 30 秒到达</text><text x="380" y="139">可用 20 秒</text>
+<text x="380" y="200">第 2 秒到达</text><text x="380" y="225">可用 12 秒</text>
+</svg>

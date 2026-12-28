@@ -1,4 +1,4 @@
-import {catalog,topics,num,labs,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,eventLabs,modelLabs,cases} from './catalog.js'
+import {catalog,topics,num,labs,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,replacementLabs,geometryLabs,montecarloLabs,boundaryLabs,syncLabs,conditionalLabs,eventLabs,modelLabs,cases} from './catalog.js'
 import {relationParts,thresholdCase} from './relation.js'
 import {operationParts,inspectionCase} from './operation.js'
 import {mountRelation} from './relation-lab.js'
@@ -13,6 +13,14 @@ import {qualityParts,qualityCase} from './quality.js'
 import {countingParts,countingCase} from './counting.js'
 import {arrangeParts,arrangeCase} from './arrange.js'
 import {classicalParts,classicalCase} from './classical.js'
+import {replacementParts,replacementCase} from './replacement.js'
+import {geometryParts,geometryCase} from './geometry.js'
+import {montecarloParts,montecarloCase} from './montecarlo.js'
+import {boundaryParts,boundaryCase} from './boundary.js'
+import {syncParts,syncCase} from './sync.js'
+import {conditionalParts,conditionalCase} from './conditional.js'
+import {series} from './inference.js'
+import {lessons,caseStudy} from './inference-lessons.js'
 import {eventLab} from './event-series.js'
 import {mountFrequency,mountAxioms} from './foundation-lab.js'
 import {mountOperation} from './operation-lab.js'
@@ -54,6 +62,13 @@ const courses=new Map([
   ['counting',{parts:countingParts,labs:countingLabs,mount:eventLab('counting')}],
   ['arrange',{parts:arrangeParts,labs:arrangeLabs,mount:eventLab('arrange')}],
   ['classical',{parts:classicalParts,labs:classicalLabs,mount:eventLab('classical')}],
+  ['replacement',{parts:replacementParts,labs:replacementLabs,mount:eventLab('replacement')}],
+  ['geometry',{parts:geometryParts,labs:geometryLabs,mount:eventLab('geometry')}],
+  ['montecarlo',{parts:montecarloParts,labs:montecarloLabs,mount:eventLab('montecarlo')}],
+  ['boundary',{parts:boundaryParts,labs:boundaryLabs,mount:eventLab('boundary')}],
+  ['sync',{parts:syncParts,labs:syncLabs,mount:eventLab('sync')}],
+  ['conditional',{parts:conditionalParts,labs:conditionalLabs,mount:eventLab('conditional')}],
+  ...series.map(({key,labs})=>[key,{parts:lessons[key],labs,mount:eventLab(key)}]),
   ['events',{parts:eventParts,labs:eventLabs,mount:mountEvents}],
   ['models',{parts:modelParts,labs:modelLabs,mount:mountModels}],
   ['normal',{parts:normalParts,labs,mount:mountLab}]
@@ -120,7 +135,7 @@ function item(x,tag){
   return x.url?`<a class="entry" href="${x.url}">${label}${arrow}</a>`:`<div class="entry muted">${label}<small>待建设</small></div>`
 }
 function map(){
- return `<div class="wrap page">${title('Knowledge map','知识地图','从随机事件出发，看看区间概率如何连接到正态分布。')}
+ return `<div class="wrap page">${title('Knowledge map','知识地图','从随机事件出发，从事件的概率走到计数、等待时间与寿命模型。')}
  <div class="mapGrid"><div class="tree">${index.chapters.map(c=>`<a href="#book/${c.id}"><b>${num(c.id)}</b>${c.title}${up}</a>`).join('')}</div>
  <section class="network"><small>第 1 章 · 概率基础</small>
  <a class="primary" href="#trial">随机试验 ${arrow}</a>
@@ -156,12 +171,27 @@ function map(){
  <p>相关实验　<a href="#arrangelab/1">顺序与选组</a> · <a href="#arrangelab/3">能否重复</a></p>
  <i>↓</i><a class="primary" href="#classical">古典概型 ${arrow}</a>
  <p>相关实验　<a href="#classicallab/1">等可能的编号</a> · <a href="#classicallab/3">改变抽样权重</a></p>
+ <i>↓</i><a class="primary" href="#replacement">放回与不放回抽样 ${arrow}</a>
+ <p>相关实验　<a href="#replacementlab/1">两次抽检</a> · <a href="#replacementlab/2">合并次序</a></p>
+ <i>↓</i><a class="primary" href="#geometry">几何概型 ${arrow}</a>
+ <p>相关实验　<a href="#geometrylab/1">月球空投</a> · <a href="#geometrylab/3">意面三角形</a></p>
+ <i>↓</i><a class="primary" href="#montecarlo">蒙特卡洛方法 ${arrow}</a>
+ <p>相关实验　<a href="#montecarlolab/1">同一片星空</a> · <a href="#montecarlolab/3">流星雨偏差</a></p>
+ <i>↓</i><a class="primary" href="#boundary">零概率事件与边界 ${arrow}</a>
+ <p>相关实验　<a href="#boundarylab/1">企鹅传送门</a> · <a href="#boundarylab/3">月面压线</a></p>
+ <i>↓</i><a class="primary" href="#sync">两路信号的时间配对 ${arrow}</a>
+ <p>相关实验　<a href="#synclab/1">猫咪合照机</a> · <a href="#synclab/3">整秒配对</a></p>
  <i>↓</i><a class="primary" href="#models">古典概型与几何概型 ${arrow}</a>
  <p>相关实验　<a href="#modellab/1">枚举组合</a> · <a href="#modellab/3">时间差与面积</a></p>
- <i>↓</i><small>正态分布的前置知识</small>
- <div><a href="#book/2.1.1">随机变量</a>　 /　<a href="#book/2.1.3">概率密度</a>　 /　<a href="#book/2.1.4">分布函数</a></div>
- <i>↓</i><a class="primary" href="#normal">正态分布 ${arrow}</a>
- <p>相关知识　<a href="#normal/5">标准化变换</a> · <a href="#lab/6">3σ 原则</a></p>
+ <i>↓</i><a class="primary" href="#conditional">条件概率 ${arrow}</a>
+ <p>相关实验　<a href="#conditionallab/1">播放记录筛选</a> · <a href="#conditionallab/3">洗衣机偏载报警</a></p>
+ ${topics.slice(topics.findIndex(t=>t.url==='#product')).map(({url,title,point,section})=>{
+   const group=point===section+'.1'?`<i>↓</i><small>${section} ${index.parts.find(p=>p.id===section).title}</small>`:''
+   const {labs}=courses.get(url.slice(1))
+   const links=url==='#normal'?`相关知识　<a href="#normal/5">标准化变换</a> · <a href="#lab/6">3σ 原则</a>`:
+     `相关实验　<a href="${labs[0].url}">${labs[0].title}</a> · <a href="${labs[2].url}">${labs[2].title}</a>`
+   return `${group}<i>↓</i><a class="primary" href="${url}">${title} ${arrow}</a><p>${links}</p>`
+ }).join('')}
  <i>↓</i><small>后续知识</small><div><a href="#book/4.2.2">中心极限定理</a>　 /　<a href="#book/5.1.3">抽样分布</a>　 /　<a href="#book/6">参数估计</a></div></section></div></div>`
 }
 let cleanup=()=>{},version=0
@@ -190,6 +220,13 @@ async function route(){
     else if(id==='compatibility')html=countingCase()
     else if(id==='roles')html=arrangeCase()
     else if(id==='biascheck')html=classicalCase()
+    else if(id==='reinspection')html=replacementCase()
+    else if(id==='moonbase')html=geometryCase()
+    else if(id==='stardust')html=montecarloCase()
+    else if(id==='portal')html=boundaryCase()
+    else if(id==='catcam')html=syncCase()
+    else if(id==='washer')html=conditionalCase()
+    else if(series.some(c=>c.key===id))html=caseStudy(id)
     else if(id==='inspection')html=inspection()
     else if(id==='pairing')html=pairingCase()
     else if(cases.some(c=>c.url===location.hash))html=casePage(id)
@@ -198,7 +235,7 @@ async function route(){
   }else if(labRoutes.has(key)){
     const [group]=labRoutes.get(key)
     html=`<div class="wrap page labPage">${title('Experiments','交互实验室','')}
-    <div class="labTabs">${[...labRoutes].map(([route,[,,label]],i)=>`<a href="#${route}" class="${key===route?'active':''}">${num(i+1)}　${label}</a>`).join('')}</div>
+    <div class="labTabs" role="navigation" aria-label="切换实验课程">${[...labRoutes].map(([route,[,,label]],i)=>`<a href="#${route}" ${key===route?'class="active" aria-current="page"':''}>${num(i+1)}　${label}</a>`).join('')}</div>
     <div class="labGrid"><div class="labList">${group.map((l,i)=>item(l,num(i+1))).join('')}</div><aside></aside></div></div>`
   }else if(course)html=lessonPage(course.topic,course.parts,index)
   else if(doc)html=await readDoc(+id,doc.topic,doc.parts)
@@ -210,6 +247,8 @@ async function route(){
   window.scrollTo(0,0)
   if(labRoutes.has(key)){
     const [group,mount]=labRoutes.get(key)
+    const tabs=root.querySelector('.labTabs'),active=tabs.querySelector('.active')
+    tabs.scrollTop=active.getBoundingClientRect().top-tabs.getBoundingClientRect().top-(tabs.clientHeight-active.offsetHeight)/2
     const n=group[+id-1]?+id:1
     root.querySelectorAll('.entry')[n-1].classList.add('chosen')
     cleanup=mount(root.querySelector('aside'),n,false).destroy

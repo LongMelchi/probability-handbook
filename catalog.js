@@ -1,3 +1,4 @@
+import {series} from './inference.js'
 export const num=n=>String(n).padStart(2,'0')
 export const files=['知识精讲','公式推导与证明','典型例题与解析','工程与生活实例','MATLAB实验指导','复习速查'].map((s,i)=>num(i+1)+'_'+s+'.md')
 export const scripts=['normal_sampling.m','normal_probability.m','normal_error.m']
@@ -33,6 +34,12 @@ export const qualityScripts=['quality_roster.m','quality_audit.m']
 export const countingScripts=['counting_pairs.m','counting_audit.m']
 export const arrangeScripts=['arrange_groups.m','arrange_repeat.m']
 export const classicalScripts=['classical_events.m','classical_weights.m']
+export const replacementScripts=['replacement_pairs.m','replacement_detection.m']
+export const geometryScripts=['geometry_landing.m','geometry_pasta.m']
+export const montecarloScripts=['montecarlo_regions.m','montecarlo_meteor.m']
+export const boundaryScripts=['boundary_clock.m','boundary_circle.m']
+export const syncScripts=['sync_band.m','sync_ticks.m']
+export const conditionalScripts=['conditional_wifi.m','conditional_washer.m']
 export const relationLabs=[
  ['维恩图与编号','切换预设或修改两个事件，观察四个区域。',2],
  ['重叠与遗漏','调节清单大小和共同件数，判断何时互为对立。',5],
@@ -96,6 +103,38 @@ export const classicalLabs=[
  ["三类结果","改变缺陷件数，比较各类包含的基本结果数。",4],
  ["改变抽样权重","改变首抽权重，观察等可能条件何时失效。",6]
 ].map(([title,desc,section],i)=>({title,desc,section,url:'#classicallab/'+(i+1),kind:'实验',words:'古典概型 '+desc}))
+export const replacementLabs=[
+ ['两次抽检','固定第一件的编号，比较第二次可抽的样品。',2],
+ ['合并次序','逐组检查有序路径的条数与无序对的概率。',4],
+ ['发现缺陷','改变缺陷件数，对照两种抽法的检出概率。',6]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#replacementlab/'+(i+1),kind:'实验',words:'放回与不放回抽样 '+desc}))
+
+export const geometryLabs=[
+ ["月球空投","移动补给舱落点，改变圆形接收区的半径。",2],
+ ["边界安全带","在一维、二维和三维中对比相同边距的影响。",4],
+ ["意面三角形","选择两处切点，检查三段能否围成三角形。",7]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#geometrylab/'+(i+1),kind:'实验',words:'几何概型 '+desc}))
+export const montecarloLabs=[
+ ["同一片星空","用同一批坐标比较圆、菱形和意面三角形。",2],
+ ["空投测 π","逐步增加落点，比较圆周率估计与真实值。",4],
+ ["流星雨偏差","比较均匀半径和均匀面积两种落点模型。",6]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#montecarlolab/'+(i+1),kind:'实验',words:'蒙特卡洛方法 '+desc}))
+export const boundaryLabs=[
+ ["企鹅传送门","切换真实时刻和整秒读数，比较两种关门规则。",2],
+ ["时间放大镜","改变计时器精度，观察一个读数对应的时间区间。",4],
+ ["月面压线","比较连续落点和整米格点落在圆周上的概率。",7]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#boundarylab/'+(i+1),kind:'实验',words:'零概率事件与边界 '+desc}))
+export const syncLabs=[
+ ["猫咪合照机","移动两只猫的到达时刻，观察对角带与补集。",2],
+ ["消失的等待时间","固定一路到达时刻，看看两端少了多少可配对时间。",4],
+ ["整秒配对","枚举两路时间戳，比较严格和含等号的配对规则。",7]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#synclab/'+(i+1),kind:'实验',words:'两路信号的时间配对 '+desc}))
+export const conditionalLabs=[
+ ['播放记录筛选','在 100 段模拟 Wi-Fi 记录里筛选弱信号时段，观察卡顿比例。',2],
+ ['交换已知条件','在同一张列联表中切换行与列，检查分母为零的情况。',4],
+ ['洗衣机偏载报警','改变偏载占比，区分检出率和报警后的偏载概率。',6]
+].map(([title,desc,section],i)=>({title,desc,section,url:'#conditionallab/'+(i+1),kind:'实验',words:'条件概率 '+desc}))
+const courseTopic=({id,key,title,desc,section})=>({section,title,url:'#'+key,words:desc,files,doc:'#'+key+'doc/',folder:key+'/',point:id})
 export const topics=[
  {section:'1.1',title:'随机试验',url:'#trial',words:'试验条件 可能结果 单次观测 重复 放回 抽样 07 随机实验',files,doc:'#trialdoc/',folder:'trial/',point:'1.1.1'},
  {section:'1.1',title:'样本空间与样本点',url:'#space',words:'样本点 基本结果 Ω 样本空间 等可能 记录规则 量化 时间戳',files,doc:'#spacedoc/',folder:'space/',point:'1.1.2'},
@@ -114,9 +153,17 @@ export const topics=[
  {section:'1.2',title:'分类与分步计数原理',url:'#counting',words:'分类计数 分步计数 加法原理 乘法原理 树状图 分支 重计 漏计',files,doc:'#countingdoc/',folder:'counting/',point:'1.2.1'},
  {section:'1.2',title:'排列与组合',url:'#arrange',words:'排列数 组合数 阶乘 顺序 重复 选组',files,doc:'#arrangedoc/',folder:'arrange/',point:'1.2.2'},
  {section:'1.2',title:'古典概型',url:'#classical',words:'等可能 有利结果 样本点 有限样本空间 古典概率',files,doc:'#classicaldoc/',folder:'classical/',point:'1.2.3'},
+ {section:'1.2',title:'放回与不放回抽样',url:'#replacement',words:'有放回 无放回 不放回 抽检 有序对 无序对 等可能 重复抽样',files,doc:'#replacementdoc/',folder:'replacement/',point:'1.2.4'},
+ {section:'1.2',title:'几何概型',url:'#geometry',words:'均匀分布 面积比 长度比 体积比 折棒 意面 月球',files,doc:'#geometrydoc/',folder:'geometry/',point:'1.2.5'},
+ {section:'1.2',title:'蒙特卡洛方法',url:'#montecarlo',words:'蒙特卡罗 随机模拟 蒙特卡洛 抽样误差 圆周率 π 流星雨',files,doc:'#montecarlodoc/',folder:'montecarlo/',point:'1.2.6'},
+ {section:'1.2',title:'零概率事件与边界',url:'#boundary',words:'零概率 几乎必然 连续 离散 整数秒 等号 企鹅 量化 圆周',files,doc:'#boundarydoc/',folder:'boundary/',point:'1.2.7'},
+ {section:'1.2',title:'两路信号的时间配对',url:'#sync',words:'会面问题 对角带 时间差 滞后 同框 猫咪 配对 窗口 截断',files,doc:'#syncdoc/',folder:'sync/',point:'1.2.8'},
  {section:'1.2',title:'古典概型与几何概型',url:'#models',words:'古典与几何概型法 等可能 不放回 有放回 组合 排列 计数 等概率 均匀分布 会面 相遇 信号配对 面积比 零概率',files,doc:'#modeldoc/',folder:'models/',
   goal:'判断样本点能否等可能计数，比较有序与无序抽样，用面积比计算两次到达的配对概率。',pre:['1.1.2','1.1.5','1.1.9']},
- {section:'2.2',title:'正态分布',url:'#normal',words:'高斯 normal 期望 方差 误差 传感器',files,doc:'#doc/',folder:'resources/',point:'2.2.8'}
+ {section:'1.3',title:'条件概率',url:'#conditional',words:'已知条件 缩小样本空间 交集 分母 列联表 条件频率 Wi-Fi 卡顿 弱信号 偏载 报警',files,doc:'#conditionaldoc/',folder:'conditional/',point:'1.3.1'},
+ ...[...series.map(courseTopic),
+  {section:'2.2',title:'正态分布',url:'#normal',words:'高斯 normal 期望 方差 误差 传感器',files,doc:'#doc/',folder:'resources/',point:'2.2.8'}
+ ].sort((a,b)=>a.point.localeCompare(b.point,'en',{numeric:true}))
 ]
 export function readingLinks(topic){
   return (topic.files||[]).map(file=>{
@@ -161,6 +208,13 @@ export const cases=[
  {title:'三种模块能组成多少套设备？',url:'#cases/compatibility',words:'计数 兼容 配对',desc:'按模块和按探头分别清点可用配对。'},
  {title:'两台样机如何分配任务？',url:'#cases/roles',words:'排列与组合',desc:'比较有序记录、无序选组和重复选择。'},
  {title:'抽样权重怎样改变入选概率？',url:'#cases/biascheck',words:'古典概型',desc:'检验基本结果的等可能性，再计算有利结果占比。'},
+ {title:'两次抽检，能发现多少缺陷？',url:'#cases/reinspection',words:'抽检 放回 检出概率',desc:'比较两次抽检中至少发现一次缺陷的概率。'},
+ {title:'月球基地要铺多大的接收垫？',url:'#cases/moonbase',words:'几何概型',desc:'把事件画成区域，比较长度、面积与体积的比例。'},
+ {title:'流星雨为何扎堆在中心？',url:'#cases/stardust',words:'蒙特卡洛方法',desc:'复用同一批落点估计不同区域，并检验抽样偏差。'},
+ {title:'屏幕显示 30 秒，企鹅迟到了吗？',url:'#cases/portal',words:'零概率事件与边界',desc:'比较真实时刻和整秒读数，检查等号如何改变通行率。'},
+ {title:'猫咪合照机要等多久？',url:'#cases/catcam',words:'两路信号的时间配对',desc:'用时间差画出对角带，解释观察窗两端的截断。'},
+ {title:'洗衣机报警，衣物真的偏载了吗？',url:'#cases/washer',words:'条件概率 家电 脱水 误报 检出率',desc:'从模拟台架测试中拆分真实报警和误报，计算报警后确有偏载的比例。'},
+ ...series.map(({key,title,caseTitle,desc})=>({title:caseTitle,url:'#cases/'+key,words:title,desc})),
  {title:'两项质检中的重复计数',url:'#cases/inspection',words:'随机事件 交集 并集 容斥',desc:'同一件产品可能有两类缺陷。至少一项不合格的概率是多少？'},
  {title:'两路信号的时间配对',url:'#cases/pairing',words:'几何概型 信号 容差 会面问题',desc:'两路信号在一分钟内独立到达，相差不超过 10 秒的概率是多少？'},
  {title:'温度传感器的测量误差',url:'#cases/temperature',words:'温度计 正态分布 超限概率',desc:'同一杯水反复测量，读数偏离真值的概率有多大？'},
@@ -171,13 +225,13 @@ export const levels=['主线','原理','应用','拓展']
 const coverage={
   '#events':{
     // 独立课直接由知识点编号关联。
-    '1.4.1':6,'1.4.2':6,'4.1.4':8
+    '4.1.4':8
   },
   '#models':{
-    '1.2.4':4,'1.2.5':5,'1.2.6':8,'1.2.7':7,'1.2.8':6,'3.1.6':5
+    '3.1.6':5
   },
   '#normal':{
-    '2.1.3':3,'2.1.4':4,'2.1.5':4,'2.1.6':4,'2.2.13':9,
+
     '2.3.1':3,'2.3.3':3,'2.3.6':3,'5.1.4':2
   }
 }
@@ -206,7 +260,7 @@ export function catalog(source,entries=topics,points=[]){
     part.points.push(entry)
     byId.set(point.id,entry)
   }
-  rows.push(...cases.map(x=>({...x,kind:'案例'})),...trialLabs,...spaceLabs,...subsetLabs,...relationLabs,...operationLabs,...lawsLabs,...frequencyLabs,...axiomsLabs,...propertiesLabs,...inclusionLabs,...continuityLabs,...qualityLabs,...eventLabs,...countingLabs,...arrangeLabs,...classicalLabs,...modelLabs,...labs)
+  rows.push(...cases.map(x=>({...x,kind:'案例'})),...trialLabs,...spaceLabs,...subsetLabs,...relationLabs,...operationLabs,...lawsLabs,...frequencyLabs,...axiomsLabs,...propertiesLabs,...inclusionLabs,...continuityLabs,...qualityLabs,...eventLabs,...countingLabs,...arrangeLabs,...classicalLabs,...replacementLabs,...geometryLabs,...montecarloLabs,...boundaryLabs,...syncLabs,...conditionalLabs,...series.flatMap(c=>c.labs),...modelLabs,...labs)
   for(const c of chapters){
     rows.push({...c,kind:'章节',url:'#book/'+c.id})
     for(const p of c.parts)rows.push({...p,kind:p.id,url:'#book/'+p.id},...p.points)

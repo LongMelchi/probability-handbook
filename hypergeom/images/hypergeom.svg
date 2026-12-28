@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="五件中含有的次品数 · 20 件中有 4 件次品">
+<title>五件中含有的次品数 · 20 件中有 4 件次品</title>
+<rect width="720" height="384" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">五件中含有的次品数 · 20 件中有 4 件次品</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="44" y="296" fill="#10634e">0</text>
+<text x="44" y="96" fill="#10634e">0.5</text>
+<text x="360" y="360" fill="#10634e">次品数</text>
+<rect x="102.03999999999999" y="177.307" width="71.92" height="112.69300000000001" rx="2" fill="#10634e"/>
+<text x="138" y="320" fill="#10634e">0</text>
+<text x="138" y="167.307" fill="#10634e">28.17%</text>
+<rect x="218.04" y="102.178" width="71.92" height="187.822" rx="2" fill="#b94c19"/>
+<text x="254" y="320" fill="#b94c19">1</text>
+<text x="254" y="92.178" fill="#b94c19">46.96%</text>
+<rect x="334.04" y="203.313" width="71.92" height="86.68700000000001" rx="2" fill="#b94c19"/>
+<text x="370" y="320" fill="#b94c19">2</text>
+<text x="370" y="193.313" fill="#b94c19">21.67%</text>
+<rect x="450.04" y="277.616" width="71.92" height="12.384000000000015" rx="2" fill="#b94c19"/>
+<text x="486" y="320" fill="#b94c19">3</text>
+<text x="486" y="267.616" fill="#b94c19">3.1%</text>
+<rect x="566.04" y="289.587" width="71.92" height="0.4130000000000109" rx="2" fill="#b94c19"/>
+<text x="602" y="320" fill="#b94c19">4</text>
+<text x="602" y="279.587" fill="#b94c19">0.1%</text>
+</g></svg>

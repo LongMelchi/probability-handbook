@@ -1,4 +1,4 @@
-import {arrangeLabs,classicalLabs} from './catalog.js'
+import {arrangeLabs,classicalLabs,replacementLabs} from './catalog.js'
 
 const alphabet='ABCDEFGH'
 const percent=p=>Number((p*100).toFixed(2))+'%'
@@ -22,6 +22,17 @@ export function pairModel(bad=2,w=1){
    const mass=paths.reduce((s,path)=>s+(path[0]==='A'?w:1),0)
    return {key,paths,defects,mass,p:mass/(3*(w+3))}
  })
+}
+// Count ordered draws, keeping the multiplicity when order is discarded.
+export function drawsWithRule(replace,bad=2){
+ const groups=selections(4,2,replace)
+ const paths=groups.flatMap(g=>g.paths)
+ const counts=[0,0,0]
+ for(const path of paths){
+   const hits=[...path].filter(id=>alphabet.indexOf(id)<bad).length
+   counts[hits]++
+ }
+ return {groups,paths,counts,total:paths.length}
 }
 const factorial=n=>n<2?1:n*factorial(n-1)
 const tags=(items,highlight=()=>true)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">${items.map(id=>`<span style="font:15px var(--mono);padding:7px 10px;border-radius:6px;${highlight(id)?'background:#10634e;color:white':'background:#faf8f2;color:#59685e'}">${id||'空序列'}</span>`).join('')}</div>`
@@ -86,7 +97,53 @@ export function selectionCourses({toggle,plot,actions,button}){
    <p>${q.w===1?'六组等可能，3/6 可以直接用。':'六组不再等可能。含 A 的三组须按概率相加。'}</p>
    <small>AB 对应 A→B 和 B→A 两条路径，概率相加为 (${q.w} + 1) / ${3*(q.w+3)}。</small>`
  }
+ function replacement(q,n){
+   const {groups,paths,total}=drawsWithRule(q.rule===1,q.bad)
+   const rules=toggle(q,'rule',['不放回','放回'])
+   if(n===1){
+     const ids=[...'ABCD'],first=ids[q.first]
+     const allowed=paths.filter(path=>path[0]===first)
+     return `${rules}<p>第一次抽到哪一件？</p>${toggle(q,'first',ids)}
+     <small>行表示第一次，列表示第二次。绿色为当前可选路径。</small>
+     <div style="display:grid;grid-template-columns:2em repeat(4,1fr);gap:5px;text-align:center;align-items:center;font:15px var(--mono);margin:12px 0">
+     <span></span>${ids.map(id=>`<b>${id}</b>`).join('')}
+     ${ids.map(a=>`<b>${a}</b>`+ids.map(b=>{
+       const id=a+b,valid=paths.includes(id)
+       const color=!valid?'color:#9d592e;background:#f3e1d2':a===first?'background:#10634e;color:white':'background:#faf8f2'
+       return `<span style="border-radius:6px;padding:9px 0;${color}">${valid?id:'×'}</span>`
+     }).join('')).join('')}</div>
+     <strong>共 ${total} 条等可能路径，每条概率 1/${total}</strong>
+     <p>已知首抽为 ${first}，第二次可选 ${allowed.map(x=>x[1]).join('、')}，各占 1/${allowed.length}。</p>
+     <small>${q.rule?'对角线表示两次抽到同一件。':'对角线上的 × 表示不能重复抽到同一件。'}</small>`
+   }
+   if(n===2){
+     const all=selections(4,2,true)
+     const group=groups.find(g=>g.key===all[q.pick].key)||groups[0]
+     return `${rules}<p>忽略先后，保留重复编号。点击一组查看它包含的路径。</p>
+     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0">
+     ${groups.map(g=>{
+       const selected=g.key===group.key
+       return `<button data-series="pick:${all.findIndex(x=>x.key===g.key)}" aria-pressed="${selected}" style="padding:7px 0;border-radius:7px;${selected?'background:#10634e;color:white':'background:#faf8f2'}"><strong>${g.key}</strong><br>${g.paths.length}/${total}</button>`
+     }).join('')}</div>
+     <strong>${group.key} 来自 ${group.paths.join('、')}，概率为 ${percent(group.paths.length/total)}</strong>
+     <p>${q.rule?'10 组中，4 组同号各有 1 条路径，6 组异号各有 2 条。不能按 10 组平分。':'6 组各有 2 条路径，每组概率都是 2/12。'}</p>`
+   }
+   const result=rule=>{
+     const {total,counts}=drawsWithRule(rule,q.bad)
+     const hit=[total-counts[0],counts[1],counts[2]][q.target]
+     return {hit,total,p:hit/total}
+   }
+   const a=result(false),b=result(true)
+   return `<p>缺陷编号　${alphabet.slice(0,q.bad)||'无'}　·　两次都检测，按命中次数统计。</p>
+   ${toggle(q,'target',['至少一次','恰好一次','两次都中'])}
+   ${plot('不放回',a.p)}${plot('放回',b.p,true)}
+   <p>不放回　${a.hit} / ${a.total}　　放回　${b.hit} / ${b.total}</p>
+   <strong>${a.p===b.p?'两种规则概率相同。':(a.p>b.p?'不放回':'放回')+'高 '+Number((100*Math.abs(a.p-b.p)).toFixed(2))+' 个百分点。'}</strong>
+   <p>${['不放回能覆盖两件不同的样品。','只统计一好一坏的两种次序。','放回时，同一件缺陷品可被抽中两次。'][q.target]}</p>`
+ }
  return {
+   replacement:['放回与不放回抽样',replacementLabs,replacement,[{rule:0,first:0},{rule:1,pick:1},{bad:2,target:0}],
+    [[],[],[['bad','缺陷件数',0,4]]]],
    arrange:['排列与组合',arrangeLabs,arrange,[{mode:0,index:0},{n:5,r:3,index:0},{repeat:0}],
     [[],[['n','总数 n',4,8],['r','选取 r',0,4]],[]]],
    classical:['古典概型',classicalLabs,classical,[{mode:0,target:0},{bad:2},{w:3}],

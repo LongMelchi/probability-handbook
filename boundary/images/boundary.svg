@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 222" font-family="sans-serif" font-size="16" fill="#214e41" text-anchor="middle">
+<rect width="520" height="222" rx="12" fill="#f5f2e9"/>
+<g stroke="#cbd7cd" stroke-width="5"><path d="M50 65H470 M50 157H470"/></g>
+<g stroke="#879d93" stroke-dasharray="4 4"><path d="M190 55V180 M330 55V180"/></g>
+<text x="260" y="35">真实时刻恰为 30 秒</text>
+<circle cx="190" cy="65" r="6" fill="#bf531d"/>
+<text x="260" y="127">整秒读数为 30</text>
+<path d="M190 157H330" stroke="#10634e" stroke-width="6"/>
+<circle cx="190" cy="157" r="6" fill="#10634e"/><circle cx="330" cy="157" r="5" fill="white" stroke="#10634e" stroke-width="2"/>
+<text x="50" y="197">29</text><text x="190" y="197">30</text><text x="330" y="197">31</text><text x="470" y="197">32</text>
+</svg>

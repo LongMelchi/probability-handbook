@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-label="首次成功的轮次 · 前十轮">
+<title>首次成功的轮次 · 前十轮</title>
+<rect width="720" height="384" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">首次成功的轮次 · 前十轮</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="44" y="296" fill="#10634e">0</text>
+<text x="44" y="96" fill="#10634e">0.6</text>
+<text x="360" y="360" fill="#10634e">轮次</text>
+<rect x="91.02" y="90" width="35.96" height="200" rx="2" fill="#10634e"/>
+<text x="109" y="320" fill="#10634e">1</text>
+<rect x="149.02" y="210" width="35.96" height="80" rx="2" fill="#10634e"/>
+<text x="167" y="320" fill="#10634e">2</text>
+<rect x="207.02" y="258" width="35.96" height="32" rx="2" fill="#b94c19"/>
+<text x="225" y="320" fill="#b94c19">3</text>
+<rect x="265.02" y="277.2" width="35.96" height="12.800000000000011" rx="2" fill="#10634e"/>
+<text x="283" y="320" fill="#10634e">4</text>
+<rect x="323.02" y="284.88" width="35.96" height="5.1200000000000045" rx="2" fill="#10634e"/>
+<text x="341" y="320" fill="#10634e">5</text>
+<rect x="381.02" y="287.952" width="35.96" height="2.048000000000002" rx="2" fill="#10634e"/>
+<text x="399" y="320" fill="#10634e">6</text>
+<rect x="439.02" y="289.181" width="35.96" height="0.8190000000000168" rx="2" fill="#10634e"/>
+<text x="457" y="320" fill="#10634e">7</text>
+<rect x="497.02" y="289.672" width="35.96" height="0.32799999999997453" rx="2" fill="#10634e"/>
+<text x="515" y="320" fill="#10634e">8</text>
+<rect x="555.02" y="289.869" width="35.96" height="0.1309999999999718" rx="2" fill="#10634e"/>
+<text x="573" y="320" fill="#10634e">9</text>
+<rect x="613.02" y="289.948" width="35.96" height="0.05200000000002092" rx="2" fill="#10634e"/>
+<text x="631" y="320" fill="#10634e">10</text>
+</g></svg>
