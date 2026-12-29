@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="一个窗口的电流 · 橙线为时间平均">
+<title>一个窗口的电流 · 橙线为时间平均</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">一个窗口的电流 · 橙线为时间平均</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="296" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">9</text>
+<text x="360" y="370" fill="#10634e">时间（ms）</text>
+<path d="M80 270H518V110H664" fill="none" stroke="#10634e" stroke-width="3"/>
+<path d="M80 230H664" fill="none" stroke="#b94c19" stroke-width="3"/>
+<text x="267" y="217" fill="#b94c19">平均 3 mA</text>
+<text x="49" y="273" fill="#10634e">1</text>
+<text x="80" y="323" fill="#10634e">0</text>
+<text x="226" y="323" fill="#10634e">250</text>
+<text x="372" y="323" fill="#10634e">500</text>
+<text x="518" y="323" fill="#10634e">750</text>
+<text x="664" y="323" fill="#10634e">1000</text>
+</g></svg>

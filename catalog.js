@@ -223,16 +223,8 @@ export const cases=[
 export const levels=['主线','原理','应用','拓展']
 // Section numbers inside existing lessons where the individual concepts appear.
 const coverage={
-  '#events':{
-    // 独立课直接由知识点编号关联。
-    '4.1.4':8
-  },
-  '#models':{
-    '3.1.6':5
-  },
   '#normal':{
-
-    '2.3.1':3,'2.3.3':3,'2.3.6':3,'5.1.4':2
+    '5.1.4':2
   }
 }
 export function catalog(source,entries=topics,points=[]){

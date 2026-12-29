@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 218" role="img" aria-label="左右轮误差 · cm" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="18" text-anchor="middle" fill="#10634e">左右轮误差 · cm</text>
+<path d="M60 186L310 186" stroke="#89a697" stroke-width="2"/>
+<path d="M60 186L60 46" stroke="#89a697" stroke-width="2"/>
+<text x="60" y="207" text-anchor="middle" fill="#10634e">-4</text>
+<text x="310" y="207" text-anchor="middle" fill="#10634e">4</text>
+<text x="31" y="191" text-anchor="middle" fill="#10634e">-4</text>
+<text x="31" y="51" text-anchor="middle" fill="#10634e">4</text>
+<path d="M185 186L185 46" stroke="#cad5ca" stroke-width="2"/>
+<path d="M60 116L310 116" stroke="#cad5ca" stroke-width="2"/>
+<path d="M185 186L185 46" stroke="#89a697" stroke-width="2"/>
+<path d="M60 116L310 116" stroke="#89a697" stroke-width="2"/>
+<circle cx="91.25" cy="168.5" r="4" fill="#10634e"/>
+<circle cx="91.25" cy="133.5" r="4" fill="#10634e"/>
+<circle cx="153.75" cy="168.5" r="4" fill="#10634e"/>
+<circle cx="153.75" cy="133.5" r="4" fill="#10634e"/>
+<circle cx="216.25" cy="98.5" r="4" fill="#10634e"/>
+<circle cx="216.25" cy="63.5" r="4" fill="#10634e"/>
+<circle cx="278.75" cy="98.5" r="4" fill="#10634e"/>
+<circle cx="278.75" cy="63.5" r="4" fill="#10634e"/>
+</svg>

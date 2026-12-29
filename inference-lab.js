@@ -1,5 +1,12 @@
 import {series} from './inference.js'
 import {independenceModels} from './independence-lab.js'
+import {jointModels} from './joint-lab.js'
+import {givenModels} from './given-lab.js'
+import {bivariateModels} from './bivariate-lab.js'
+import {robotModels} from './robot-lab.js'
+import {convergenceModels} from './convergence-lab.js'
+import {transformModels} from './transform-lab.js'
+import {featureModels} from './features-lab.js'
 import {commonModels} from './common-lab.js'
 import {distributionModels} from './distribution-lab.js'
 
@@ -78,6 +85,13 @@ export function inferenceCourses({toggle,plot}){
  const steps=[pc('scan','识码'),pc('auth','验证'),pc('door','开门')]
  const model={
   ...independenceModels({toggle,plot,pc,pct,table,outcome,svg,line,label,green,orange}),
+  ...jointModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...givenModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...bivariateModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...robotModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...convergenceModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...transformModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...featureModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...commonModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...distributionModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   product:[(q,n)=>{

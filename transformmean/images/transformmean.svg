@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="平均功率 · 两种运算顺序">
+<title>平均功率 · 两种运算顺序</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">平均功率 · 两种运算顺序</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="296" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">2.5</text>
+<text x="360" y="370" fill="#10634e">电阻 100 Ω</text>
+<rect x="138" y="134.6" width="174" height="155.4" rx="3" fill="#10634e"/>
+<text x="225" y="326" fill="#10634e">先平方</text>
+<text x="225" y="122.6" fill="#10634e">2.1 mW</text>
+<rect x="428" y="223.4" width="174" height="66.6" rx="3" fill="#b94c19"/>
+<text x="515" y="326" fill="#b94c19">先平均</text>
+<text x="515" y="211.4" fill="#b94c19">0.9 mW</text>
+</g></svg>

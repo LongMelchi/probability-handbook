@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="三阶中心矩 · 立方偏差的加权贡献">
+<title>三阶中心矩 · 立方偏差的加权贡献</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">三阶中心矩 · 立方偏差的加权贡献</text>
+<path d="M80 90V250H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="256" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">60</text>
+<text x="360" y="370" fill="#10634e">工作占比 25%</text>
+<rect x="118.66666666666669" y="250" width="116" height="14.5" rx="3" fill="#10634e"/>
+<text x="176.66666666666669" y="326" fill="#10634e">休眠</text>
+<text x="176.66666666666669" y="288.5" fill="#10634e">-6 mA³</text>
+<rect x="312" y="119.5" width="116" height="130.5" rx="3" fill="#10634e"/>
+<text x="370" y="326" fill="#10634e">工作</text>
+<text x="370" y="107.5" fill="#10634e">54 mA³</text>
+<rect x="505.33333333333337" y="134" width="116" height="116" rx="3" fill="#b94c19"/>
+<text x="563.3333333333334" y="326" fill="#b94c19">合计</text>
+<text x="563.3333333333334" y="122" fill="#b94c19">48 mA³</text>
+</g></svg>

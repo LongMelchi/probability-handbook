@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="校准与独立平均 · 均方误差">
+<title>校准与独立平均 · 均方误差</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">校准与独立平均 · 均方误差</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="296" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">30</text>
+<text x="360" y="370" fill="#10634e">偏差 4 mV，标准差 3 mV</text>
+<rect x="109" y="135.83333333333334" width="87" height="154.16666666666666" rx="3" fill="#10634e"/>
+<text x="152.5" y="326" fill="#10634e">单次原始</text>
+<text x="152.5" y="123.83333333333334" fill="#10634e">25 mV²</text>
+<rect x="254" y="177.45833333333331" width="87" height="112.54166666666667" rx="3" fill="#10634e"/>
+<text x="297.5" y="326" fill="#10634e">四次平均</text>
+<text x="297.5" y="165.45833333333331" fill="#10634e">18.25 mV²</text>
+<rect x="399" y="234.5" width="87" height="55.5" rx="3" fill="#10634e"/>
+<text x="442.5" y="326" fill="#10634e">校准一次</text>
+<text x="442.5" y="222.5" fill="#10634e">9 mV²</text>
+<rect x="544" y="276.125" width="87" height="13.875" rx="3" fill="#b94c19"/>
+<text x="587.5" y="326" fill="#b94c19">校准后平均</text>
+<text x="587.5" y="264.125" fill="#b94c19">2.25 mV²</text>
+</g></svg>

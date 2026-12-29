@@ -2,6 +2,13 @@ import {files,topics} from './catalog.js'
 import {arrow} from './art.js'
 import {series} from './inference.js'
 import {independenceChapters} from './independence-lessons.js'
+import {jointChapters} from './joint-lessons.js'
+import {givenChapters} from './given-lessons.js'
+import {bivariateChapters} from './bivariate-lessons.js'
+import {robotChapters} from './robot-lessons.js'
+import {convergenceChapters} from './convergence-lessons.js'
+import {transformChapters} from './transform-lessons.js'
+import {featureChapters} from './features-lessons.js'
 import {commonChapters} from './common-lessons.js'
 import {distributionChapters} from './distribution-lessons.js'
 
@@ -9,6 +16,13 @@ const chapters={
  ...independenceChapters,
  ...distributionChapters,
  ...commonChapters,
+ ...featureChapters,
+ ...transformChapters,
+ ...jointChapters,
+ ...givenChapters,
+ ...bivariateChapters,
+ ...robotChapters,
+ ...convergenceChapters,
  product:[
   ['快递柜取件要过几关？',1,String.raw`<p>小区快递柜一次取件依次经历读码、身份验证和柜门打开。任何一步失败，本次请求就结束。重新扫码算另一次请求。</p>
   <p>模拟日志中，90% 的请求能读出取件码。读码成功的请求中有 80% 通过验证，验证通过的请求中有 95% 能打开柜门。</p>
@@ -177,7 +191,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
    let extra=''
    if(j===5)extra=`<a href="#cases/${key}">查看工程案例 ↗</a>　`
    if(j===7)extra=scripts.map(s=>`<a class="download" href="${key}/matlab/${s}" download>↓　${s}</a>`).join('')
-   if(j===8)extra=`<a href="${next?.url||'#book/2.3.1'}">下一知识点 · ${next?.title||'数学期望'} ↗</a>　`
+   if(j===8)extra=`<a href="${next?.url||'#book/4.2.1'}">下一知识点 · ${next?.title||'和与均值的标准化'} ↗</a>　`
    if(n)extra+=`<a href="#${key}doc/${n}">阅读《${files[n-1].slice(3,-3)}》 ↗</a>`
    return [heading,lab,body+extra]
  })
@@ -187,7 +201,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
 export function caseStudy(key){
  const {caseTitle,title}=series.find(c=>c.key===key)
  const [name,lab,analysis]=chapters[key][9]
- const sections=(distributionChapters[key]||commonChapters[key])?[1,3,5]:[5]
+ const sections=(distributionChapters[key]||commonChapters[key]||featureChapters[key]||transformChapters[key]||jointChapters[key]||givenChapters[key]||bivariateChapters[key]||robotChapters[key]||convergenceChapters[key])?[1,3,5]:[5]
  return `<article class="wrap single"><a href="#cases">← 工程案例</a>
  <h1>${caseTitle}</h1><small>模拟数据 · ${title}</small>
  ${chapters[key][0][2]}

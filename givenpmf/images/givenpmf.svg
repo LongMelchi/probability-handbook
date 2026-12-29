@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 190" role="img" aria-label="模拟记录次数，列 X 为脉冲数，行 Y 为实际行程厘米数" style="font:14px monospace;background:#faf8f2">
+<text x="58" y="21" text-anchor="middle" fill="#10634e">Y / X</text>
+<text x="305" y="21" text-anchor="middle" fill="#10634e">合计</text>
+<text x="58" y="175" text-anchor="middle" fill="#10634e">合计</text>
+<text x="122" y="21" text-anchor="middle" fill="#10634e">9</text>
+<text x="58" y="59" text-anchor="middle" fill="#10634e">9</text>
+<text x="122" y="175" text-anchor="middle" fill="#10634e">8</text>
+<text x="305" y="59" text-anchor="middle" fill="#10634e">8</text>
+<rect x="95" y="36" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="122" y="59" text-anchor="middle" fill="#10634e">6</text>
+<rect x="155" y="36" width="54" height="34" rx="4" fill="#f6d5b8"/>
+<text x="182" y="59" text-anchor="middle" fill="#b94c19">2</text>
+<rect x="215" y="36" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="242" y="59" text-anchor="middle" fill="#10634e">0</text>
+<text x="182" y="21" text-anchor="middle" fill="#b94c19">10</text>
+<text x="58" y="97" text-anchor="middle" fill="#10634e">10</text>
+<text x="182" y="175" text-anchor="middle" fill="#b94c19">14</text>
+<text x="305" y="97" text-anchor="middle" fill="#10634e">12</text>
+<rect x="95" y="74" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="122" y="97" text-anchor="middle" fill="#10634e">2</text>
+<rect x="155" y="74" width="54" height="34" rx="4" fill="#f6d5b8"/>
+<text x="182" y="97" text-anchor="middle" fill="#b94c19">8</text>
+<rect x="215" y="74" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="242" y="97" text-anchor="middle" fill="#10634e">2</text>
+<text x="242" y="21" text-anchor="middle" fill="#10634e">11</text>
+<text x="58" y="135" text-anchor="middle" fill="#10634e">11</text>
+<text x="242" y="175" text-anchor="middle" fill="#10634e">10</text>
+<text x="305" y="135" text-anchor="middle" fill="#10634e">12</text>
+<rect x="95" y="112" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="122" y="135" text-anchor="middle" fill="#10634e">0</text>
+<rect x="155" y="112" width="54" height="34" rx="4" fill="#f6d5b8"/>
+<text x="182" y="135" text-anchor="middle" fill="#b94c19">4</text>
+<rect x="215" y="112" width="54" height="34" rx="4" fill="#d7e8df"/>
+<text x="242" y="135" text-anchor="middle" fill="#10634e">8</text>
+<text x="305" y="175" text-anchor="middle" fill="#10634e">32</text>
+</svg>

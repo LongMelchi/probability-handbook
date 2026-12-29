@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="均值都是 2 · 计数方差">
+<title>均值都是 2 · 计数方差</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">均值都是 2 · 计数方差</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="296" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">2.5</text>
+<text x="360" y="370" fill="#10634e">二项参数 n = 10，p = 0.2</text>
+<rect x="138" y="171.6" width="174" height="118.4" rx="3" fill="#10634e"/>
+<text x="225" y="326" fill="#10634e">二项计数</text>
+<text x="225" y="159.6" fill="#10634e">1.6</text>
+<rect x="428" y="142" width="174" height="148" rx="3" fill="#b94c19"/>
+<text x="515" y="326" fill="#b94c19">泊松计数</text>
+<text x="515" y="130" fill="#b94c19">2</text>
+</g></svg>

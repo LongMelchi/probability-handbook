@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 190" role="img" aria-label="合并计数的前十三项概率，右尾未画出" style="font:14px monospace;background:#faf8f2">
+<rect x="17" y="152.29412915050298" width="19" height="3.705870849497007" fill="#10634e"/>
+<text x="26" y="179" text-anchor="middle" fill="#10634e">0</text>
+<rect x="43" y="137.47064575251497" width="19" height="18.529354247485035" fill="#10634e"/>
+<text x="52" y="179" text-anchor="middle" fill="#10634e">1</text>
+<rect x="69" y="109.67661438128741" width="19" height="46.323385618712585" fill="#10634e"/>
+<text x="78" y="179" text-anchor="middle" fill="#10634e">2</text>
+<rect x="95" y="78.7943573021457" width="19" height="77.2056426978543" fill="#10634e"/>
+<text x="104" y="179" text-anchor="middle" fill="#10634e">3</text>
+<rect x="121" y="59.4929466276821" width="19" height="96.5070533723179" fill="#10634e"/>
+<text x="130" y="179" text-anchor="middle" fill="#10634e">4</text>
+<rect x="147" y="59.4929466276821" width="19" height="96.5070533723179" fill="#b94c19"/>
+<text x="156" y="179" text-anchor="middle" fill="#10634e">5</text>
+<rect x="173" y="75.57745552306842" width="19" height="80.42254447693158" fill="#10634e"/>
+<text x="182" y="179" text-anchor="middle" fill="#10634e">6</text>
+<rect x="199" y="98.5553253736203" width="19" height="57.444674626379694" fill="#10634e"/>
+<text x="208" y="179" text-anchor="middle" fill="#10634e">7</text>
+<rect x="225" y="120.09707835851269" width="19" height="35.90292164148731" fill="#10634e"/>
+<text x="234" y="179" text-anchor="middle" fill="#10634e">8</text>
+<rect x="251" y="136.05393242139593" width="19" height="19.94606757860406" fill="#10634e"/>
+<text x="260" y="179" text-anchor="middle" fill="#10634e">9</text>
+<rect x="277" y="146.02696621069796" width="19" height="9.97303378930203" fill="#10634e"/>
+<text x="286" y="179" text-anchor="middle" fill="#10634e">10</text>
+<rect x="303" y="151.46680282304453" width="19" height="4.533197176955468" fill="#10634e"/>
+<text x="312" y="179" text-anchor="middle" fill="#10634e">11</text>
+<rect x="329" y="154.11116784293523" width="19" height="1.8888321570647786" fill="#10634e"/>
+<text x="338" y="179" text-anchor="middle" fill="#10634e">12</text>
+</svg>

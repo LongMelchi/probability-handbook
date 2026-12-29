@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 254" role="img" aria-label="横轴识别时间，纵轴等待时间，单位毫秒" style="font:14px monospace;background:#faf8f2">
+<polygon points="80,225 284,225 80,21" fill="#deebe3" stroke="#10634e" stroke-width="1.6"/>
+<text x="303" y="230" text-anchor="middle" fill="#10634e">X</text>
+<text x="32" y="27" text-anchor="middle" fill="#10634e">Y</text>
+<text x="80" y="244" text-anchor="middle" fill="#10634e">0</text>
+<text x="59" y="230" text-anchor="middle" fill="#10634e">0</text>
+<text x="114" y="244" text-anchor="middle" fill="#10634e">1</text>
+<text x="59" y="196" text-anchor="middle" fill="#10634e">1</text>
+<text x="148" y="244" text-anchor="middle" fill="#10634e">2</text>
+<text x="59" y="162" text-anchor="middle" fill="#10634e">2</text>
+<text x="182" y="244" text-anchor="middle" fill="#10634e">3</text>
+<text x="59" y="128" text-anchor="middle" fill="#10634e">3</text>
+<text x="216" y="244" text-anchor="middle" fill="#10634e">4</text>
+<text x="59" y="94" text-anchor="middle" fill="#10634e">4</text>
+<text x="250" y="244" text-anchor="middle" fill="#10634e">5</text>
+<text x="59" y="60" text-anchor="middle" fill="#10634e">5</text>
+<text x="284" y="244" text-anchor="middle" fill="#10634e">6</text>
+<text x="59" y="26" text-anchor="middle" fill="#10634e">6</text>
+<polygon points="114,225 114,55 250,191 250,225" fill="#93bead" stroke="#10634e" stroke-width="1.6"/>
+<polygon points="114,225 114,157 216,157 250,191 250,225" fill="#f4cdac" stroke="#b94c19" stroke-width="1.6"/>
+</svg>
