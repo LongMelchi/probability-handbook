@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" width="780" role="img" aria-label="100 次总能耗超过 1040 mJ 的概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">100 次总能耗超过 1040 mJ 的概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">均匀</text><rect x="200" y="0" width="176.36770515282194" height="26" fill="#16765f"/><text x="620" y="21">2.26958 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">指数右偏</text><rect x="200" y="0" width="216.527147140294" height="26" fill="#16765f"/><text x="620" y="21">2.78637 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">偶发模块</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">5.08304 %</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">标准正态近似</text><rect x="200" y="0" width="176.78966720702573" height="26" fill="#16765f"/><text x="620" y="21">2.27501 %</text></g>
+
+</svg>

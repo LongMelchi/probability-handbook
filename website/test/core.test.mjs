@@ -30,6 +30,62 @@ import * as car from '../given-lab.mjs'
 import * as bi from '../bivariate-lab.mjs'
 import * as robot from '../robot-lab.mjs'
 import * as ll from '../convergence-lab.mjs'
+import * as clt from '../clt-lab.mjs'
+
+test('4.2 时钟误差的标准化与均匀和右尾',()=>{
+ near(clt.uniformTail(1,2),0)
+ near(clt.uniformTail(2,Math.sqrt(1.5)),.125)
+ near(clt.uniformTail(12,2),.0222755832130832)
+ for(const n of [1,2,12,48,400]){
+  near(clt.uniformTail(n,-1)+clt.uniformTail(n,1),1)
+  near(clt.uniformTail(n,0),.5)
+  const xs=clt.batch(n,0)
+  assert.equal(xs.length,5000)
+  near(xs[0],clt.jitter(n).at(-1)/Math.sqrt(3*n))
+ }
+})
+test('4.2 至少、超过、比例门槛与半格修正',()=>{
+ const p=clt.packet(100,.1,15)
+ near(p.exact,.07257296526)
+ near(p.raw,.04779035227)
+ near(p.adjusted,.06680720127)
+ near(p.exact-clt.packet(100,.1,16).exact,clt.packet(100,.1,15,15).exact)
+ assert.equal(clt.rateCut(101,15),16)
+ assert.equal(clt.rateCut(100,7),7)
+ for(const v of [0,1]){
+  const edge=clt.packet(100,v,5)
+  assert.equal(edge.exact,v)
+  assert.equal(edge.adjusted,null)
+ }
+ near(clt.packet(1000,.998,996).exact,1-clt.packet(1000,.002,5).exact)
+ near(clt.packet(1000,.5,500).exact,.512612509)
+})
+test('4.2 稀有事件和补发容量边界',()=>{
+ const p=clt.packet(100,.02,5)
+ near(p.exact,.05083044537)
+ near(p.poisson,.05265301734)
+ near(p.adjusted,.03707276555)
+ near(clt.packet(1000,.002,5).exact,.05247238979)
+ near(clt.packet(100,.02,6).exact,.01548364064)
+ assert.ok(clt.packet(100,.1,15).poisson>.08)
+})
+test('4.2 反求预算和样本量时复算模型风险',()=>{
+ near(clt.energy(100,800),1)
+ near(clt.energy(100,1033),.05479939989)
+ near(clt.energy(100,1034),.04997337764)
+ near(clt.quantile(.05),1.644853627)
+ assert.equal(clt.trials(.5,.05),48)
+ near(clt.energy(100,1020),.15827867006)
+ assert.ok(clt.energy(400,4500)<1e-12)
+ assert.ok(clt.energy(400,4000)>.48)
+})
+test('4.2 同方差三种总体与全批偏移',()=>{
+ const ref=[.02269579453,.02786373989,.05083044537]
+ for(let i=0;i<3;i++)near(clt.modelRisk(100,i,2),ref[i])
+ near(clt.modelRisk(100,2,0),clt.packet(100,.02,3).exact)
+ near(clt.meanVariance(100,true),1.04)
+ near(clt.meanVariance(100,false),.04)
+})
 
 test('4.1 固定容差、移动门槛与网格累计分布',()=>{
  for(const n of [1,4,16,64,200]){
@@ -905,7 +961,7 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   const index=catalog(src,topics,points)
   assert.equal(index.byId.size,207)
   assert.deepEqual(['主线','原理','应用','拓展'].map(l=>points.filter(p=>p.level===l).length),[132,23,22,30])
-  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[108,1,98])
+  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[117,1,89])
   assert.equal(index.byId.get('1.1.4').course.url,'#relation')
   assert.equal(index.byId.get('1.1.3').course.url,'#subset')
   assert.equal(index.byId.get('1.1.2').course.url,'#space')

@@ -5,6 +5,7 @@ import {givenModels} from './given-lab.mjs'
 import {bivariateModels} from './bivariate-lab.mjs'
 import {robotModels} from './robot-lab.mjs'
 import {convergenceModels} from './convergence-lab.mjs'
+import {cltModels} from './clt-lab.mjs'
 import {transformModels} from './transform-lab.mjs'
 import {featureModels} from './features-lab.mjs'
 import {commonModels} from './common-lab.mjs'
@@ -90,6 +91,7 @@ export function inferenceCourses({toggle,plot}){
   ...bivariateModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...robotModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...convergenceModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...cltModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...transformModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...featureModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...commonModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),

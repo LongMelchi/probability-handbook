@@ -45,7 +45,7 @@ await include('time-lab.mjs')
 await include('boundary.mjs')
 await include('sync.mjs')
 await include('conditional.mjs')
-for(const name of ['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs','features-lab.mjs','features-lessons.mjs','transform-lab.mjs','transform-lessons.mjs','joint-lab.mjs','joint-lessons.mjs','given-lab.mjs','given-lessons.mjs','bivariate-lab.mjs','bivariate-lessons.mjs','robot-lab.mjs','robot-lessons.mjs','convergence-lab.mjs','convergence-lessons.mjs'])await include(name)
+for(const name of ['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs','features-lab.mjs','features-lessons.mjs','transform-lab.mjs','transform-lessons.mjs','joint-lab.mjs','joint-lessons.mjs','given-lab.mjs','given-lessons.mjs','bivariate-lab.mjs','bivariate-lessons.mjs','robot-lab.mjs','robot-lessons.mjs','convergence-lab.mjs','convergence-lessons.mjs','clt-lab.mjs','clt-lessons.mjs'])await include(name)
 for(const lesson of series){
   for(const file of materialsFor(lesson,files)){
     await include('../docs/'+lesson.directory+'/'+lesson.title+'/'+file,lesson.key+'/'+file)
