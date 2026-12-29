@@ -24,6 +24,391 @@ import {conditionalParts} from '../conditional.mjs'
 import {series} from '../inference.mjs'
 import * as dist from '../distribution-lab.mjs'
 import * as common from '../common-lab.mjs'
+import * as tr from '../transform-lab.mjs'
+import * as joint from '../joint-lab.mjs'
+import * as car from '../given-lab.mjs'
+import * as bi from '../bivariate-lab.mjs'
+import * as robot from '../robot-lab.mjs'
+import * as ll from '../convergence-lab.mjs'
+
+test('4.1 固定容差、移动门槛与网格累计分布',()=>{
+ for(const n of [1,4,16,64,200]){
+   near(ll.tail(n,2/Math.sqrt(n)),.317310508)
+   for(let k=-n;k<n;k++)near(ll.gridCDF(k/n,n),(n+k+1)/(2*n))
+   near(ll.gridCDF(-2,n),0)
+   near(ll.gridCDF(1,n),1)
+ }
+})
+test('4.1 交替路面均值的方差与十帧一组的频率方差',()=>{
+ for(let n=1;n<=100;n++){
+   near(ll.roadVariance(n),Array.from({length:n},(_,i)=>i%2?9:1).reduce((x,y)=>x+y)/(n*n))
+   near(ll.rateVar(10*n,.1,10),ll.rateVar(n,.1))
+ }
+ near(ll.bound(ll.roadVariance(100),1),.05)
+ near(ll.rateVar(15,.1,10),.05)
+ assert.equal(ll.misses(200,.1).reduce((a,b)=>a+b),20)
+})
+test('4.1 帕累托尾部的均值、有限日志与极端记录',()=>{
+ near(ll.waitMean(1.5),3)
+ assert.equal(ll.waitMean(1),Infinity)
+ near(ll.limitedMean(1,10),1+Math.log(10))
+ near(ll.limitedMean(1.5,100),2.8)
+ const xs=ll.delays(500,1.5,16)
+ near(xs[447],1446.9590045761859)
+ near(ll.running(xs).at(-1),5.9388989973)
+})
+test('4.1 样本量反推同时核对本次达标、前一次不达标',()=>{
+ assert.deepEqual(ll.plan(.5,.05),{safe:320,exact:62})
+ for(let i=1;i<=15;i++)for(let j=1;j<=20;j++){
+   const e=i/10,d=j/100,{safe,exact}=ll.plan(e,d)
+   assert.ok(4/(safe*e**2)<=d+1e-12)
+   assert.ok(4/((safe-1)*e**2)>d+1e-12)
+   assert.ok(ll.tail(exact,e)<=d&&ll.tail(exact-1,e)>d)
+ }
+})
+test('4.1 相同单时刻概率、不同路径性质与标定误差',()=>{
+ for(const n of [2,10,50,200]){
+   const y=ll.jumps(n,true)
+   assert.ok(y.slice(1).every((v,i)=>v<=y[i]))
+   near(ll.laterJump(n,true),1/(n+1))
+   near(ll.laterJump(n,false),.5)
+ }
+ near(ll.gyroMSE(100),.0436)
+ near(ll.gyroMSE(100,0,25),.018)
+})
+
+test('3.4 平均功率与边缘乘积的差',()=>{
+ for(const p of [0,.25,.5,1])for(const r of [0,.5,1]){
+   const s=robot.drive(p,r)
+   near(s.watts-s.product,s.cov)
+ }
+ near(robot.drive().watts,16.5)
+})
+
+test('3.4 同一批轮误差的中心化、变号与里程航向',()=>{
+ for(const c of [0,1,2,4]){
+   for(const k of [-1,1,2]){
+     const m=robot.moments(robot.wheels(c,3,k))
+     near(m.cov,k*c*c)
+     near(m.xy-m.x*m.y,m.cov)
+   }
+   const m=robot.moments(robot.wheels(c).map(([x,y])=>[(x+y)/2,y-x]))
+   near(m.xx,c*c+.5)
+   near(m.yy,2)
+ }
+ near(robot.mixVar(.5,-.5,5,5,4),.5)
+})
+
+test('3.4 相关系数的定义条件和零相关反例',()=>{
+ const {moments,speed,heading}=robot
+ near(moments(speed()).rho,Math.sqrt(8/9))
+ near(moments(speed(1.2,5,0)).rho,1)
+ near(moments(speed(-1,0,0)).rho,-1)
+ assert.equal(moments(speed(0,2,0)).rho,null)
+ near(moments(heading()).rho,0)
+ assert.equal(heading().filter(([,y])=>y>20).length,2)
+ assert.ok(moments(heading(10,false)).rho<1)
+})
+
+test('3.4 双站条件方差等于最优校正后的方差',()=>{
+ for(const r of [-.9,0,.8,.9]){
+   const model=robot.reference(r,2)
+   near(model.mean,3*r)
+   near(robot.reference(r,2,model.slope).residual,model.conditional)
+   near(model.residual,model.conditional+4*(1-model.slope)**2)
+ }
+})
+
+test('3.4 三轴协方差二次型和方向投影',()=>{
+ for(const z of [-3,-1,0,3])for(const [x,y,t] of [[0,0,0],[1,2,-1],[3,-1,-4]]){
+   near(robot.projected(robot.imu(z),[x,y,t]),x*x+4*y*y+t*t+(2*x+y+t*z)**2)
+ }
+ near(robot.projected(robot.imu(),[Math.SQRT1_2,Math.SQRT1_2,0]),7)
+ near(robot.projected(robot.imu(),[-Math.SQRT1_2,Math.SQRT1_2,0]),3)
+})
+
+test('3.4 融合权重、固定偏差与共用参考下限',()=>{
+ for(const g of [1,3,5])for(const o of [1,2,5]){
+   const {optimum,minimum}=robot.fusion(.5,g,o,2)
+   near(robot.fusion(optimum,g,o,2).variance,minimum)
+   for(let i=0;i<=100;i++)assert.ok(robot.fusion(i/100,g,o,2).variance>=minimum-1e-10)
+ }
+ near(robot.fusion(.1,3,1,2,1).mse,5.9)
+ near(robot.repeated(9,2),5)
+})
+
+test('3.3 合并帧长按反像汇总，独立重配改变尾概率',()=>{
+ const sum=a=>a.reduce((x,y)=>x+y,0)
+ for(const independent of [true,false])near(sum(bi.frames(independent)),1)
+ near(sum(bi.frames().slice(3)),.3)
+ near(sum(bi.frames(true).slice(3)),.2375)
+})
+
+test('3.3 时延累计函数与反函数在拐点及各段一致',()=>{
+ for(let i=0;i<=100;i++)near(bi.waiting(bi.deadline(i/100)),i/100)
+ for(const [t,p] of [[-1,0],[2,.25],[3,.5],[4,.75],[5,.9375],[7,1]])near(bi.waiting(t),p)
+ const [first,last]=bi.completion(10,3)
+ near(first,1-Math.exp(-3))
+ near(last,(1-Math.exp(-1))**3)
+ const [a,b]=bi.completion(10,3,true)
+ near(a,b)
+})
+
+test('3.3 三角密度、双侧容差和固定种子仿真',()=>{
+ for(const d of [.1,.5,1,2])for(const p of [0,.5,.75,.99,1])
+   near(bi.coverage(bi.tolerance(p,d),d),p)
+ near(bi.triangular(-.4,2),.4)
+ near(bi.coverage(.5),.75)
+ const pairs=bi.draws(2000)
+ assert.equal(pairs.filter(([x,y])=>Math.abs(x-y)<=.5).length,1486)
+ assert.equal(pairs.filter(([x,y])=>Math.abs(x+y)<=.5).length,1502)
+ for(let n=0;n<=50;n++){
+   near(bi.rounding(n/100,2).bias,0)
+   near(bi.rounding(n/100,2).mse,.25)
+   near(bi.rounding(n/100,1).mse,n/100*(1-n/100))
+ }
+})
+
+test('3.3 功率、电阻及跨零比值与电流方向的数值积分一致',()=>{
+ const clip=x=>Math.min(1,Math.max(x,0))
+ const integral=f=>{
+   let s=0
+   for(let i=0;i<5000;i++)s+=f((i+.5)/5000)
+   return s/5000
+ }
+ for(const t of [-8,-5,0,1,2,3,4,5,6,7,8,10,11,12,14]){
+   near(bi.powerCDF(t),integral(i=>clip((t/(1+i)-4)/2)))
+   near(bi.ratioCDF(t),integral(i=>clip((t*(1+i)-4)/2)))
+   near(bi.signedCDF(t),integral(i=>(clip((t*i-4)/2)+1-clip((-t*i-4)/2))/2))
+ }
+})
+
+test('3.3 极坐标的象限、面积与幅度尾概率',()=>{
+ assert.equal(bi.polar(0,0).angle,null)
+ near(bi.polar(-1,1).angle,3*Math.PI/4)
+ near(bi.polar(3,4).r,5)
+ near(bi.ringArea(2,1,Math.PI/3),5*Math.PI/6)
+ near(bi.rayTail(2,1),Math.exp(-2))
+})
+
+test('3.3 同参数合并与异参数反例',()=>{
+ near(bi.detections(.5,.5)[2],6/16)
+ near(bi.detections(.2,.8)[2],.5136)
+ let p=0
+ for(let i=0;i<=5;i++)p+=bi.poisson(i,2)*bi.poisson(5-i,3)
+ near(p,bi.poisson(5,5))
+})
+
+test('3.2 编码器按行、列归一化并区分零分子和零分母',()=>{
+ for(const k of [9,10,11])for(const reverse of [false,true]){
+   const {n,p}=car.encoder(k,reverse)
+   near(p.reduce((a,b)=>a+b),1)
+   p.forEach((v,i)=>near(v*n,reverse?car.counts[k-9][i]:car.counts[i][k-9]))
+ }
+ near(car.encoder(10).p[1],4/7)
+ near(car.encoder(10,true).p[1],2/3)
+ near(car.encoder(9).p[2],0)
+ assert.equal(car.encoder(12),null)
+})
+
+test('3.2 时延截线和条件带与数值积分一致',()=>{
+ assert.equal(car.givenCDF(6,1),null)
+ assert.equal(car.windowStats(2,2,1),null)
+ near(car.givenCDF(3,2),2/3)
+ near(car.windowStats(1,5,2).p,5/8)
+ for(const w of [.1,1,2,3])for(const t of [-1,0,1,2,3,5,6,9]){
+   const {hit,area,p}=car.windowStats(3-w,3+w,t)
+   const dx=2*w/6000
+   let integral=0,total=0
+   for(let i=0;i<6000;i++){
+     const h=3+w-(i+.5)*dx
+     integral+=Math.min(h,Math.max(t,0))*dx
+     total+=h*dx
+   }
+   near(area,total)
+   near(hit,integral,1e-6)
+   near(p,integral/total,1e-6)
+ }
+})
+
+test('3.2 路面混合与组内组间分解覆盖单一工况',()=>{
+ for(const p of [0,.25,.5,.9,1])for(const gap of [0,6,8])for(const spread of [0,2,4]){
+   const s=car.stops(p,gap,spread)
+   near(s.mean,8+p*gap)
+   near(s.between,p*(1-p)*gap**2)
+   near(s.within,1-p+p*spread**2)
+   near(s.variance,s.between+s.within)
+ }
+ near(car.stops().variance,8.5)
+})
+
+test('3.2 条件均值的平方损失最小，整批误差按组大小加权',()=>{
+ const {mean,errors}=car.estimates()
+ near(mean,10.125)
+ near(errors[0],39/64)
+ near(errors[1],10/32)
+ near(errors[2],617/2240)
+ for(const k of [9,10,11]){
+   const m=car.encoder(k)
+   for(const a of [9,10,10.1,11])near(m.loss(a),m.variance+(m.mean-a)**2)
+ }
+})
+
+test('3.1 同步采样的四角差与直接计数一致，重配保留两路边缘',()=>{
+ const {records,mass,rows,columns,productLaw,rectangle}=joint
+ assert.deepEqual(records[9],[1,1])
+ for(let a=-1;a<=2;a++)for(let b=a;b<=2;b++)
+ for(let c=-1;c<=2;c++)for(let d=c;d<=2;d++){
+   near(rectangle(a,b,c,d),records.filter(([x,y])=>a<x&&x<=b&&c<y&&y<=d).length/20)
+ }
+ const independent=productLaw(mass)
+ for(const margin of [rows,columns])margin(mass).forEach((p,i)=>near(margin(independent)[i],p))
+ near(mass[2][2],.2)
+ near(independent[2][2],.09)
+ near(mass.reduce((s,r,i)=>s+r[i],0),.65)
+})
+
+test('3.1 双任务的横截线、竖截线与边缘分布函数一致',()=>{
+ const {taskPDF,taskX,taskY,taskFX,taskFY}=joint
+ const integrate=(f,t)=>{
+   let acc=0
+   for(let i=0;i<2000;i++)acc+=f((i+.5)*t/2000)
+   return acc*t/2000
+ }
+ for(const y of [0,.5,1,1.5,2,3,4]){
+   near(integrate(x=>taskPDF(x,y),Math.min(3,4-y)),taskY(y))
+   near(integrate(taskY,y),taskFY(y),1e-6)
+ }
+ for(const x of [0,1,2,3]){
+   near(integrate(y=>taskPDF(x,y),4-x),taskX(x))
+   near(integrate(taskX,x),taskFX(x))
+ }
+ near(taskPDF(3.1,0),0)
+ near(taskPDF(2.1,2),0)
+ near(taskFX(2),16/27)
+ near((1-taskFX(2))*(1-taskFY(2)),44/729)
+})
+
+test('3.1 等宽激光条带与 MATLAB 同种子仿真一致',()=>{
+ const {spotFX,spots}=joint
+ ;[7,5,3,1].forEach((n,i)=>near(spotFX(i+1)-spotFX(i),n/16))
+ const points=spots(2000,42)
+ assert.ok(points.every(([x,y])=>x>=0&&y>=0&&x+y<=4))
+ assert.deepEqual([100,500,2000].map(n=>points.slice(0,n).filter(([x])=>x<=1).length),[43,208,850])
+})
+
+test('3.1 共模模型的方差和协方差，异或模型的两两独立',()=>{
+ const {gaussianPair,within,logicLaw,pairLaw}=joint
+ for(const r of [-.9,0,.8,.9]){
+   const a=gaussianPair(1,0,r)[1],b=gaussianPair(0,1,r)[1]
+   near(a*a+b*b,4)
+   near(a,2*r)
+ }
+ near(within(1),.68268949)
+ for(const linked of [true,false]){
+   const law=logicLaw(linked)
+   for(const [i,j] of [[0,1],[0,2],[1,2]])assert.deepEqual(pairLaw(law,i,j),[[.25,.25],[.25,.25]])
+   near(law[0].p,linked ? .25 : .125)
+   near(law[7].p,linked?0:.125)
+ }
+})
+
+test('2.4 量化和截顶的多对一映射守恒',()=>{
+ const codes=tr.pushMass(dist.volts,dist.volts.map(()=>.1),dist.code)
+ assert.deepEqual(codes.map(([k])=>k),[0,1,2,3])
+ codes.forEach(([,p],i)=>near(p,dist.masses[i]))
+ const capped=tr.pushMass([0,1,2,3],dist.masses,k=>Math.min(k,2))
+ assert.deepEqual(capped,[[0,.2],[1,.3],[2,.5]])
+})
+test('2.4 往返时间的量程、饱和跳点与反向周期',()=>{
+ for(const [d,p] of [[2,0],[3,0],[6,.5],[7,2/3],[9,1],[12,1]])near(tr.distanceCDF(d),p)
+ near(tr.distanceCDF(7,7)-tr.distanceCDF(7),1/3)
+ near(tr.distanceCDF(6,7),.5)
+ near(tr.rpmCDF(2000),0)
+ near(tr.rpmCDF(6000),1)
+ near(tr.rpmCDF(3000),.5)
+ for(let j=2;j<=5;j++){
+   const a=j*1000,b=a+1000
+   let area=0
+   for(let i=0;i<1000;i++)area+=tr.rpmPDF(a+i+.5)
+   near(area,tr.rpmCDF(b)-tr.rpmCDF(a))
+   near(area,(60000/a-60000/b)/20)
+ }
+})
+test('2.4 正弦电压四条分支与绝对值分布',()=>{
+ for(const d of [30,150,210,330])near(tr.voltageAt(d)**2/10,2.5)
+ near(tr.powerCDF(2.5),1/3)
+ near(tr.powerCDF(7.5),2/3)
+ near(tr.powerCDF(-1),0)
+ near(tr.powerCDF(10),1)
+ for(let j=0;j<=100;j++)near(tr.rectifiedCDF(Math.sqrt(j)),tr.powerCDF(j/10))
+})
+test('2.4 广义逆在跳点选首个可行值，采样与 MATLAB 对齐',()=>{
+ assert.deepEqual([.5,.51,.8,.81].map(tr.discreteQuantile),[2,4,4,10])
+ for(let j=1;j<100;j++){
+   const u=j/100
+   near(tr.delayCDF(tr.delayQuantile(u)),u)
+   for(const [t,F] of tr.delaySteps)assert.equal(tr.discreteQuantile(u)<=t,u<=F)
+ }
+ near(tr.delayCDF(2),0)
+ near(tr.delayQuantile(.95),13.982929094)
+ const samples=tr.delays(5000,42)
+ assert.ok(samples.every(x=>x>2&&Number.isFinite(x)))
+ assert.deepEqual(samples.slice(0,50),tr.delays(50,42))
+ assert.deepEqual([50,500,5000].map(n=>samples.slice(0,n).filter(v=>v<=10).length),[43,429,4299])
+})
+import {dutyStats,expect,heat,ripple,moments,markov,chebyshev,normalTail,countLaw,loss,slotRisk} from '../features-lab.mjs'
+
+test('2.3 电流均值、非线性功率与有效值',()=>{
+ const s=dutyStats(.25)
+ near(s.m,3)
+ near(s.raw2,21)
+ near(expect([1,9],[.75,.25],x=>heat(x,100)),2.1)
+ near(heat(s.m,100),.9)
+ for(let j=0;j<=100;j++){
+   const p=j/100,{m,raw2,v}=dutyStats(p)
+   near(raw2-m*m,v)
+   near(v,64*p*(1-p))
+ }
+})
+test('2.3 偏移、正负增益与两种中心矩计算式',()=>{
+ for(let g=-3;g<=3;g++){
+  const r=ripple(20*g,5)
+  near(r.m,5)
+  near(r.sd,Math.abs(g)*Math.sqrt(200))
+ }
+ for(const base of [1,3,7]){
+  const s=dutyStats(.25,base)
+  near(s.central3,48)
+  near(s.raw3-3*s.m*s.raw2+2*s.m**3,s.central3)
+ }
+ near(dutyStats(.75).central3,-48)
+})
+test('2.3 非负量上界、端点与切比雪夫取等分布',()=>{
+ near(slotRisk(18).actual,.25)
+ near(slotRisk(18).bound,.55)
+ near(slotRisk(3.3).actual,1)
+ near(slotRisk(29.7).actual,.25)
+ near(slotRisk(30).actual,0)
+ near(normalTail(3),.002699796)
+ for(let k=1;k<=5;k++){
+   const q=1/(2*k*k),v=moments([-10*k,0,10*k],[q,1-2*q,q])
+   near(v.sd,10)
+   near(chebyshev(v.sd,10*k),2*q)
+   near(markov(v.v,(10*k)**2),2*q)
+   assert.ok(normalTail(k)<=2*q)
+ }
+})
+test('2.3 相关性不改变总期望，校准和平均消除不同误差',()=>{
+ for(const p of [0,.25,.5,1])for(const linked of [false,true]){
+   const r=moments([0,1,2,3,4,5,6,7,8],countLaw(8,p,linked))
+   near(r.m,8*p)
+   near(r.v,(linked?64:8)*p*(1-p))
+ }
+ near(loss(-4,3).rmse,5)
+ near(loss(4,3,4).mse,18.25)
+ near(loss(0,3,4).mse,2.25)
+})
 
 test('2.2 固定成功数与固定轮数相互校验',()=>{
  const {bin,finish,atLeast}=common
@@ -520,7 +905,7 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   const index=catalog(src,topics,points)
   assert.equal(index.byId.size,207)
   assert.deepEqual(['主线','原理','应用','拓展'].map(l=>points.filter(p=>p.level===l).length),[132,23,22,30])
-  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[55,6,146])
+  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[108,1,98])
   assert.equal(index.byId.get('1.1.4').course.url,'#relation')
   assert.equal(index.byId.get('1.1.3').course.url,'#subset')
   assert.equal(index.byId.get('1.1.2').course.url,'#space')

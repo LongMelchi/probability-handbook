@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 252" role="img" aria-label="第一项时延不超过 2 ms" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="18" text-anchor="middle" fill="#10634e">第一项时延不超过 2 ms</text>
+<polyline points="90,222 90,38 228,176 228,222 90,222" stroke="#10634e" stroke-width="2" fill="#dcece2"/>
+<path d="M90 222v-179.4h4.6V222Z" fill="#10634e" opacity="0"/>
+<path d="M94.6 222v-174.79999999999998h4.6V222Z" fill="#10634e" opacity="0.011764705882352941"/>
+<path d="M99.2 222v-170.20000000000002h4.6V222Z" fill="#10634e" opacity="0.023529411764705882"/>
+<path d="M103.8 222v-165.6h4.6V222Z" fill="#10634e" opacity="0.03529411764705882"/>
+<path d="M108.4 222v-161h4.6V222Z" fill="#10634e" opacity="0.047058823529411764"/>
+<path d="M113 222v-156.4h4.6V222Z" fill="#10634e" opacity="0.058823529411764705"/>
+<path d="M117.6 222v-151.79999999999998h4.6V222Z" fill="#10634e" opacity="0.07058823529411765"/>
+<path d="M122.19999999999999 222v-147.20000000000002h4.6V222Z" fill="#10634e" opacity="0.08235294117647059"/>
+<path d="M126.80000000000001 222v-142.6h4.6V222Z" fill="#10634e" opacity="0.09411764705882353"/>
+<path d="M131.4 222v-138h4.6V222Z" fill="#10634e" opacity="0.10588235294117647"/>
+<path d="M136 222v-133.4h4.6V222Z" fill="#10634e" opacity="0.11764705882352941"/>
+<path d="M140.6 222v-128.79999999999998h4.6V222Z" fill="#10634e" opacity="0.12941176470588237"/>
+<path d="M145.2 222v-124.2h4.6V222Z" fill="#10634e" opacity="0.1411764705882353"/>
+<path d="M149.8 222v-119.60000000000001h4.6V222Z" fill="#10634e" opacity="0.15294117647058825"/>
+<path d="M154.39999999999998 222v-115h4.6V222Z" fill="#10634e" opacity="0.16470588235294117"/>
+<path d="M159 222v-110.39999999999999h4.6V222Z" fill="#10634e" opacity="0.17647058823529413"/>
+<path d="M163.60000000000002 222v-105.8h4.6V222Z" fill="#10634e" opacity="0.18823529411764706"/>
+<path d="M168.2 222v-101.2h4.6V222Z" fill="#10634e" opacity="0.2"/>
+<path d="M172.8 222v-96.60000000000001h4.6V222Z" fill="#10634e" opacity="0.21176470588235294"/>
+<path d="M177.39999999999998 222v-92h4.6V222Z" fill="#10634e" opacity="0.2235294117647059"/>
+<path d="M182 222v-87.39999999999999h4.6V222Z" fill="#10634e" opacity="0.23529411764705882"/>
+<path d="M186.60000000000002 222v-82.8h4.6V222Z" fill="#10634e" opacity="0.24705882352941178"/>
+<path d="M191.2 222v-78.2h4.6V222Z" fill="#10634e" opacity="0.25882352941176473"/>
+<path d="M195.8 222v-73.60000000000001h4.6V222Z" fill="#10634e" opacity="0.27058823529411763"/>
+<path d="M200.39999999999998 222v-69h4.6V222Z" fill="#10634e" opacity="0.2823529411764706"/>
+<path d="M205 222v-64.39999999999999h4.6V222Z" fill="#10634e" opacity="0.29411764705882354"/>
+<path d="M209.60000000000002 222v-59.79999999999999h4.6V222Z" fill="#10634e" opacity="0.3058823529411765"/>
+<path d="M214.2 222v-55.20000000000001h4.6V222Z" fill="#10634e" opacity="0.3176470588235294"/>
+<path d="M218.79999999999998 222v-50.6h4.6V222Z" fill="#10634e" opacity="0.32941176470588235"/>
+<path d="M223.4 222v-46h4.6V222Z" fill="#10634e" opacity="0.3411764705882353"/>
+<text x="90" y="242" text-anchor="middle" fill="#10634e">0</text>
+<text x="73" y="226" text-anchor="middle" fill="#10634e">0</text>
+<text x="136" y="242" text-anchor="middle" fill="#10634e">1</text>
+<text x="73" y="180" text-anchor="middle" fill="#10634e">1</text>
+<text x="182" y="242" text-anchor="middle" fill="#10634e">2</text>
+<text x="73" y="134" text-anchor="middle" fill="#10634e">2</text>
+<text x="228" y="242" text-anchor="middle" fill="#10634e">3</text>
+<text x="73" y="88" text-anchor="middle" fill="#10634e">3</text>
+<text x="274" y="242" text-anchor="middle" fill="#10634e">4</text>
+<text x="73" y="42" text-anchor="middle" fill="#10634e">4</text>
+<path d="M90 222L274 222" stroke="#889e91" stroke-width="2"/>
+<path d="M90 222L90 38" stroke="#889e91" stroke-width="2"/>
+<text x="295" y="226" text-anchor="middle" fill="#10634e">X</text>
+<text x="73" y="25" text-anchor="middle" fill="#10634e">Y</text>
+<polyline points="90,222 90,38 182,130 182,222 90,222" stroke="#b94c19" stroke-width="2" fill="#f4d6bd"/>
+</svg>

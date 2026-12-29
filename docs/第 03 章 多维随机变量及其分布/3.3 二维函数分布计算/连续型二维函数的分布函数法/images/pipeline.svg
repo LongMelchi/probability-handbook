@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 251" role="img" aria-label="总等待 ≤ 3 ms" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="17" text-anchor="middle" fill="#10634e">总等待 ≤ 3 ms</text>
+<rect x="80" y="39" width="196" height="184" fill="#c7e3d6"/>
+<polyline points="80,223 80,85 80,85 276,177 276,223 80,223" stroke="#b94c19" stroke-width="2" fill="#f5ceb0"/>
+<text x="80" y="242" text-anchor="middle" fill="#10634e">0</text>
+<text x="276" y="242" text-anchor="middle" fill="#10634e">2</text>
+<text x="53" y="45" text-anchor="middle" fill="#10634e">4</text>
+<text x="53" y="224" text-anchor="middle" fill="#10634e">0</text>
+<text x="316" y="223" text-anchor="middle" fill="#10634e">X</text>
+<text x="51" y="21" text-anchor="middle" fill="#10634e">Y</text>
+</svg>

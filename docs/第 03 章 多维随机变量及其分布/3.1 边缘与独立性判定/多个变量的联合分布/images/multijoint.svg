@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 205" role="img" aria-label="异或约束仅允许四种状态" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="24" text-anchor="middle" fill="#10634e">异或输出 · 每个输入占 1/4</text>
+<text x="60" y="54" text-anchor="middle" fill="#10634e">A</text>
+<text x="140" y="54" text-anchor="middle" fill="#10634e">B</text>
+<text x="220" y="54" text-anchor="middle" fill="#10634e">C</text>
+<text x="300" y="54" text-anchor="middle" fill="#10634e">概率</text>
+<text x="60" y="82" text-anchor="middle" fill="#10634e">0</text>
+<text x="140" y="82" text-anchor="middle" fill="#10634e">0</text>
+<text x="220" y="82" text-anchor="middle" fill="#b94c19">0</text>
+<text x="300" y="82" text-anchor="middle" fill="#10634e">1/4</text>
+<text x="60" y="113" text-anchor="middle" fill="#10634e">0</text>
+<text x="140" y="113" text-anchor="middle" fill="#10634e">1</text>
+<text x="220" y="113" text-anchor="middle" fill="#b94c19">1</text>
+<text x="300" y="113" text-anchor="middle" fill="#10634e">1/4</text>
+<text x="60" y="144" text-anchor="middle" fill="#10634e">1</text>
+<text x="140" y="144" text-anchor="middle" fill="#10634e">0</text>
+<text x="220" y="144" text-anchor="middle" fill="#b94c19">1</text>
+<text x="300" y="144" text-anchor="middle" fill="#10634e">1/4</text>
+<text x="60" y="175" text-anchor="middle" fill="#10634e">1</text>
+<text x="140" y="175" text-anchor="middle" fill="#10634e">1</text>
+<text x="220" y="175" text-anchor="middle" fill="#b94c19">0</text>
+<text x="300" y="175" text-anchor="middle" fill="#10634e">1/4</text>
+</svg>

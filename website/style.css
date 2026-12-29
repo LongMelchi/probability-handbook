@@ -113,6 +113,16 @@ article strong{font-weight:500;color:var(--green)}
 .single h2,.single h3{margin:32px 0 16px}
 .doc table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}
 .doc td,.doc th{padding:8px;border-bottom:1px solid var(--rule);text-align:left}
+.doc .momentTable td:not(:first-child){white-space:nowrap}
+@media(max-width:700px){
+  .doc .momentTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .doc .momentTable tbody,.doc .momentTable tr,.doc .momentTable td{display:block}
+  .doc .momentTable tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  .doc .momentTable td{padding:3px 0;border:0}
+  .doc .momentTable td:first-child{font-weight:600;color:var(--green)}
+  .doc .momentTable td:not(:first-child){overflow-x:auto}
+  .doc .momentTable td:not(:first-child)::before{content:attr(data-label);display:inline-block;min-width:3em;color:var(--green);font-size:14px}
+}
 pre,code{font:14px/1.8 var(--mono);background:var(--light);border-radius:6px}
 pre{overflow:auto;padding:20px}
 .katex-display{overflow:auto hidden;padding:6px 0}

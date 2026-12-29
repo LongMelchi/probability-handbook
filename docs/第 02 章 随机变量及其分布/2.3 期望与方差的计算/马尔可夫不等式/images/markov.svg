@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="预算门槛 18 mJ · 平均能耗 9.9 mJ">
+<title>预算门槛 18 mJ · 平均能耗 9.9 mJ</title>
+<rect width="720" height="400" rx="16" fill="#faf8f2"/>
+<g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20">
+<text x="360" y="42" fill="#10634e">预算门槛 18 mJ · 平均能耗 9.9 mJ</text>
+<path d="M80 90V290H664" fill="none" stroke="#96afa5" stroke-width="2"/>
+<text x="50" y="296" fill="#10634e">0</text>
+<text x="46" y="108" fill="#10634e">60</text>
+<text x="360" y="370" fill="#10634e">单窗能耗达到或超过门槛的概率</text>
+<rect x="118.66666666666669" y="212.91666666666669" width="116" height="77.08333333333333" rx="3" fill="#10634e"/>
+<text x="176.66666666666669" y="326" fill="#10634e">两档精确值</text>
+<text x="176.66666666666669" y="200.91666666666669" fill="#10634e">25 %</text>
+<rect x="312" y="120.41666666666666" width="116" height="169.58333333333334" rx="3" fill="#10634e"/>
+<text x="370" y="326" fill="#10634e">均值上界</text>
+<text x="370" y="108.41666666666666" fill="#10634e">55 %</text>
+<rect x="505.33333333333337" y="151.55833333333334" width="116" height="138.44166666666666" rx="3" fill="#b94c19"/>
+<text x="563.3333333333334" y="326" fill="#b94c19">扣除基线后</text>
+<text x="563.3333333333334" y="139.55833333333334" fill="#b94c19">44.9 %</text>
+</g></svg>

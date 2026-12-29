@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 251" role="img" aria-label="两路量化误差 · ms" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="17" text-anchor="middle" fill="#10634e">两路量化误差 · ms</text>
+<rect x="80" y="39" width="196" height="184" fill="#c7e3d6"/>
+<polyline points="80,223 178,223 276,131 276,39 178,39 80,131 80,223" stroke="#b94c19" stroke-width="2" fill="#f5ceb0"/>
+<text x="80" y="242" text-anchor="middle" fill="#10634e">-0.5</text>
+<text x="276" y="242" text-anchor="middle" fill="#10634e">0.5</text>
+<text x="53" y="45" text-anchor="middle" fill="#10634e">0.5</text>
+<text x="53" y="224" text-anchor="middle" fill="#10634e">-0.5</text>
+<text x="316" y="223" text-anchor="middle" fill="#10634e">E₁</text>
+<text x="51" y="21" text-anchor="middle" fill="#10634e">E₂</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 218" role="img" aria-label="每根竖线代表一次跳点" style="font:14px monospace;background:#faf8f2">
+<text x="182" y="18" text-anchor="middle" fill="#10634e">每根竖线代表一次跳点</text>
+<path d="M60 186L310 186" stroke="#89a697" stroke-width="2"/>
+<path d="M60 186L60 46" stroke="#89a697" stroke-width="2"/>
+<text x="60" y="207" text-anchor="middle" fill="#10634e">1</text>
+<text x="310" y="207" text-anchor="middle" fill="#10634e">40</text>
+<text x="31" y="191" text-anchor="middle" fill="#10634e">0</text>
+<text x="31" y="51" text-anchor="middle" fill="#10634e">1</text>
+<path d="M60 186L60 46" stroke="#10634e" stroke-width="2"/>
+<path d="M66.41025641025641 186L66.41025641025641 46" stroke="#10634e" stroke-width="2"/>
+<path d="M72.82051282051282 186L72.82051282051282 46" stroke="#10634e" stroke-width="2"/>
+<path d="M117.6923076923077 186L117.6923076923077 46" stroke="#10634e" stroke-width="2"/>
+<path d="M194.6153846153846 186L194.6153846153846 46" stroke="#b94c19" stroke-width="2"/>
+<path d="M284.35897435897436 186L284.35897435897436 46" stroke="#b94c19" stroke-width="2"/>
+</svg>

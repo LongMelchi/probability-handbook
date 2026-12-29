@@ -129,6 +129,15 @@ export async function readDoc(n,topic,parts){
  const source=(await res.text()).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g,s=>'MATHPLACE'+(math.push(s)-1)+'END')
  const holder=document.createElement('div')
  holder.innerHTML=marked.parse(source).replace(/MATHPLACE(\d+)END/g,(_,i)=>math[i].replaceAll('&','&amp;').replaceAll('<','&lt;'))
+ if(url==='#features'){
+   for(const table of holder.querySelectorAll('table')){
+     table.classList.add('momentTable')
+     const headers=table.tHead.rows[0].cells
+     for(const row of table.tBodies[0].rows){
+       for(const cell of row.cells)cell.dataset.label=headers[cell.cellIndex].textContent
+     }
+   }
+ }
  for(const el of holder.querySelectorAll('img, a')){
    const attr=el.matches('img')?'src':'href'
    const path=decodeURIComponent(el.getAttribute(attr)).replace(/^\.\//,'')

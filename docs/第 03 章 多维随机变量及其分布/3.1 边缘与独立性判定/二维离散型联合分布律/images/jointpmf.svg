@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" viewBox="0 0 364 205" role="img" aria-label="列为 X，行从下到上为 Y，右边与下方是边缘合计" style="font:14px monospace;background:#faf8f2">
+<text x="38" y="24" text-anchor="middle" fill="#10634e">Y ↑</text>
+<text x="297" y="24" text-anchor="middle" fill="#10634e">行和</text>
+<text x="34" y="178" text-anchor="middle" fill="#10634e">列和</text>
+<text x="35" y="200" text-anchor="middle" fill="#10634e">X →</text>
+<text x="82" y="24" text-anchor="middle" fill="#10634e">0</text>
+<text x="36" y="137" text-anchor="middle" fill="#10634e">0</text>
+<text x="82" y="178" text-anchor="middle" fill="#10634e">25%</text>
+<text x="298" y="137" text-anchor="middle" fill="#10634e">30%</text>
+<text x="154" y="24" text-anchor="middle" fill="#10634e">1</text>
+<text x="36" y="94" text-anchor="middle" fill="#10634e">1</text>
+<text x="154" y="178" text-anchor="middle" fill="#10634e">45%</text>
+<text x="298" y="94" text-anchor="middle" fill="#10634e">40%</text>
+<text x="226" y="24" text-anchor="middle" fill="#10634e">2</text>
+<text x="36" y="51" text-anchor="middle" fill="#10634e">2</text>
+<text x="226" y="178" text-anchor="middle" fill="#10634e">30%</text>
+<text x="298" y="51" text-anchor="middle" fill="#10634e">30%</text>
+<rect x="48" y="113" width="68" height="38" fill="#f5d2b5" rx="3"/>
+<text x="82" y="137" text-anchor="middle" fill="#b94c19">20%</text>
+<rect x="120" y="113" width="68" height="38" fill="#d4e7dc" rx="3"/>
+<text x="154" y="137" text-anchor="middle" fill="#10634e">10%</text>
+<rect x="192" y="113" width="68" height="38" fill="#e3e5dc" rx="3"/>
+<text x="226" y="137" text-anchor="middle" fill="#10634e">0%</text>
+<rect x="48" y="70" width="68" height="38" fill="#d4e7dc" rx="3"/>
+<text x="82" y="94" text-anchor="middle" fill="#10634e">5%</text>
+<rect x="120" y="70" width="68" height="38" fill="#f5d2b5" rx="3"/>
+<text x="154" y="94" text-anchor="middle" fill="#b94c19">25%</text>
+<rect x="192" y="70" width="68" height="38" fill="#d4e7dc" rx="3"/>
+<text x="226" y="94" text-anchor="middle" fill="#10634e">10%</text>
+<rect x="48" y="27" width="68" height="38" fill="#e3e5dc" rx="3"/>
+<text x="82" y="51" text-anchor="middle" fill="#10634e">0%</text>
+<rect x="120" y="27" width="68" height="38" fill="#d4e7dc" rx="3"/>
+<text x="154" y="51" text-anchor="middle" fill="#10634e">10%</text>
+<rect x="192" y="27" width="68" height="38" fill="#f5d2b5" rx="3"/>
+<text x="226" y="51" text-anchor="middle" fill="#b94c19">20%</text>
+<text x="298" y="178" text-anchor="middle" fill="#b94c19">100%</text>
+</svg>
