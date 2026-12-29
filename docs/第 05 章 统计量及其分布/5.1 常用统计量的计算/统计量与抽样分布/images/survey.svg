@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 212" width="780" role="img" aria-label="每批 30 位乘客时，两个统计量的理论期望" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">每批 30 位乘客时，两个统计量的理论期望</text>
+<g transform="translate(0 73)"><text x="26" y="21">样本均值</text><rect x="200" y="0" width="201.50005597223776" height="26" fill="#16765f"/><text x="615" y="21">3 分钟</text></g>
+<g transform="translate(0 134)"><text x="26" y="21">样本最大值</text><rect x="200" y="0" width="390" height="26" fill="#bc521e"/><text x="615" y="21">5.80645 分钟</text></g>
+</svg>

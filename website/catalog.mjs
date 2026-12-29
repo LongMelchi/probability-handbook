@@ -222,11 +222,7 @@ export const cases=[
 ]
 export const levels=['主线','原理','应用','拓展']
 // Section numbers inside existing lessons where the individual concepts appear.
-const coverage={
-  '#normal':{
-    '5.1.4':2
-  }
-}
+const coverage={}
 export function catalog(source,entries=topics,points=[]){
   const chapters=[], rows=entries.map(x=>({...x,kind:'课程'}))
   const byId=new Map()

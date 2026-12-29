@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 334" width="780" role="img" aria-label="等权抽班次与均匀抽到站时刻的区别" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">等权抽班次与均匀抽到站时刻的区别</text>
+<g transform="translate(0 73)"><text x="26" y="21">等间隔 · 抽班次</text><rect x="200" y="0" width="286.7647058823529" height="26" fill="#16765f"/><text x="615" y="21">2.5 分钟</text></g>
+<g transform="translate(0 134)"><text x="26" y="21">等间隔 · 抽时刻</text><rect x="200" y="0" width="286.7647058823529" height="26" fill="#16765f"/><text x="615" y="21">2.5 分钟</text></g>
+<g transform="translate(0 195)"><text x="26" y="21">交替 · 抽班次</text><rect x="200" y="0" width="286.7647058823529" height="26" fill="#16765f"/><text x="615" y="21">2.5 分钟</text></g>
+<g transform="translate(0 256)"><text x="26" y="21">交替 · 抽时刻</text><rect x="200" y="0" width="390" height="26" fill="#bc521e"/><text x="615" y="21">3.4 分钟</text></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" role="img" aria-label="B 区十分钟雨量的经验分布函数" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">B 区十分钟雨量的经验分布函数</text>
+<path stroke="#99aca5" stroke-width="2" fill="none" d="M70 70V295H731M150 70V295"/>
+<path stroke="#11634d" stroke-width="4" fill="none" d="M70 295H150 M150 225H310 M310 120H630 M630 85H726"/>
+<g stroke="#11634d" stroke-width="3"><path stroke-dasharray="3 5" stroke-width="1" d="M150 295V225"/><circle cx="150" cy="295" r="6" fill="#faf8f2"/><circle cx="150" cy="225" r="6" fill="#11634d"/><path stroke-dasharray="3 5" stroke-width="1" d="M310 225V120"/><circle cx="310" cy="225" r="6" fill="#faf8f2"/><circle cx="310" cy="120" r="6" fill="#11634d"/><path stroke-dasharray="3 5" stroke-width="1" d="M630 120V85"/><circle cx="630" cy="120" r="6" fill="#faf8f2"/><circle cx="630" cy="85" r="6" fill="#11634d"/></g>
+<g text-anchor="middle"><text x="150" y="323">0</text><text x="310" y="323">2</text><text x="630" y="323">6</text><text x="390" y="358">十分钟雨量 mm · 实心点为函数值</text><text x="38" y="230">2/6</text><text x="38" y="125">5/6</text><text x="38" y="90">1</text></g>
+</svg>

@@ -16,7 +16,7 @@ const inferenceFiles=new Map(series.flatMap(lesson=>materialsFor(lesson,readings
   [lesson.key+'/'+file,join(root,'../docs/',lesson.directory,lesson.title,file)])))
 function resolvePath(key){
   if(inferenceFiles.has(key))return inferenceFiles.get(key)
-  if(['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs','features-lab.mjs','features-lessons.mjs','transform-lab.mjs','transform-lessons.mjs','joint-lab.mjs','joint-lessons.mjs','given-lab.mjs','given-lessons.mjs','bivariate-lab.mjs','bivariate-lessons.mjs','robot-lab.mjs','robot-lessons.mjs','convergence-lab.mjs','convergence-lessons.mjs','clt-lab.mjs','clt-lessons.mjs'].includes(key))return join(root,key)
+  if(['inference.mjs','inference-lessons.mjs','inference-lab.mjs','independence-lab.mjs','independence-lessons.mjs','distribution-lab.mjs','distribution-lessons.mjs','common-lab.mjs','common-lessons.mjs','features-lab.mjs','features-lessons.mjs','transform-lab.mjs','transform-lessons.mjs','joint-lab.mjs','joint-lessons.mjs','given-lab.mjs','given-lessons.mjs','bivariate-lab.mjs','bivariate-lessons.mjs','robot-lab.mjs','robot-lessons.mjs','convergence-lab.mjs','convergence-lessons.mjs','clt-lab.mjs','clt-lessons.mjs','sampling-lab.mjs','sampling-lessons.mjs'].includes(key))return join(root,key)
   if(['relation.mjs','relation-lab.mjs'].includes(key))return join(root,key)
   if(['operation.mjs','operation-lab.mjs'].includes(key))return join(root,key)
   if(['laws.mjs','laws-lab.mjs'].includes(key))return join(root,key)

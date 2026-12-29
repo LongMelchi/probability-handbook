@@ -31,6 +31,57 @@ import * as bi from '../bivariate-lab.mjs'
 import * as robot from '../robot-lab.mjs'
 import * as ll from '../convergence-lab.mjs'
 import * as clt from '../clt-lab.mjs'
+import * as sam from '../sampling-lab.mjs'
+
+test('5.1 调查范围、同行乘客与联合密度',()=>{
+ for(const [i,m] of [3.6,2.25,2.4].entries())near(sam.target(i),m)
+ near(sam.windowRisk(6,2,5),1/243)
+ near(sam.windowRisk(6,2,1),1/3)
+ near(sam.windowRisk(6,7,5),1)
+ assert.equal(sam.density([1,2,3,4,5],4),0)
+ near(sam.density([0,2,3,4,6],6),1/7776)
+ const pair=sam.poll(0,20,41,true)
+ assert.ok(pair.every((x,i)=>x===pair[i-i%2]))
+})
+test('5.1 同量降雨的样本矩与两个分母',()=>{
+ for(const [i,x] of sam.rains.entries()){
+  const s=sam.describe(x)
+  near(s.mean,2);near(s.ss,24);near(s.variance,4.8)
+  assert.deepEqual(s.raw.slice(0,2),[2,8])
+  assert.deepEqual(s.central,[0,4,i?8:0,i?48:16])
+  assert.deepEqual(sam.describe(x.map(t=>t+3)).central,s.central)
+ }
+ assert.equal(sam.describe([3]).variance,null)
+ near(sam.describe([2,2,2]).variance,0)
+})
+test('5.1 重复值、经验分布边界与中位数',()=>{
+ const [a,b]=sam.rains
+ assert.deepEqual(sam.ecdf(b,2),{less:2,equal:3,le:5,above:1})
+ assert.equal(sam.ecdf(a,4).above,0)
+ assert.equal(sam.ecdf(b,-1).above,6)
+ near(sam.describe([0,2,4,6]).median,3)
+ near(sam.describe([4,0,1]).median,1)
+ assert.equal(sam.ecdf(sam.logRain(180),8).le,180)
+})
+test('5.1 多场峰值的独立性与极端事件',()=>{
+ near(sam.peakCDF(4),.7)
+ near(sam.extremes(4,3).max,.343)
+ near(sam.extremes(4,3).min,.973)
+ near(sam.extremes(4,3,true).max,.7)
+ near(sam.extremes(4,3,true).min,.7)
+})
+test('5.1 按时间与按班次抽样及重复调查',()=>{
+ near(sam.schedule(0).mean,2.5)
+ near(sam.schedule(1).mean,3.4)
+ near(sam.schedule(1,true).mean,2.5)
+ near(sam.schedule(1).variance,52/3-3.4**2)
+ for(const mode of [0,1]){
+  const {sample,means}=sam.repeat(mode,30,41)
+  assert.equal(means.length,5000)
+  near(sam.describe(sample).mean,means[0])
+  assert.ok(Math.abs(sam.describe(means).mean-sam.schedule(mode).mean)<.03)
+ }
+})
 
 test('4.2 时钟误差的标准化与均匀和右尾',()=>{
  near(clt.uniformTail(1,2),0)
@@ -961,7 +1012,7 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   const index=catalog(src,topics,points)
   assert.equal(index.byId.size,207)
   assert.deepEqual(['主线','原理','应用','拓展'].map(l=>points.filter(p=>p.level===l).length),[132,23,22,30])
-  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[117,1,89])
+  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[125,0,82])
   assert.equal(index.byId.get('1.1.4').course.url,'#relation')
   assert.equal(index.byId.get('1.1.3').course.url,'#subset')
   assert.equal(index.byId.get('1.1.2').course.url,'#space')
