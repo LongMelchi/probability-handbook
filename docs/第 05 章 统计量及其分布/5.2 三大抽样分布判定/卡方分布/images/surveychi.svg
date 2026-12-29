@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img" aria-label="每轴标准差 1 m，半径 2 m 的理论覆盖率">
+<rect width="680" height="264" rx="16" fill="#f5f3ea"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#194a3d">
+<text x="28" y="43" font-weight="bold">每轴标准差 1 m，半径 2 m 的理论覆盖率</text>
+<g transform="translate(0 78)"><text x="28" y="18">一维区间</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="322.62100000000004" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">95.45%</text></g>
+<g transform="translate(0 136)"><text x="28" y="18">二维圆</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="292.2686" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">86.47%</text></g>
+<g transform="translate(0 194)"><text x="28" y="18">三维球</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="249.613" height="21" rx="4" fill="#bf531e"/>
+<text x="649" text-anchor="end" y="18">73.85%</text></g>
+</g></svg>

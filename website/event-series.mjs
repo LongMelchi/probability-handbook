@@ -205,11 +205,30 @@ export const eventLab=key=>(el,start,reading)=>{
  function draw(){
    const q=saved[n-1]
    for(const input of el.querySelectorAll('[data-field]')){
-     input.value=q[input.dataset.field]
+     const field=input.dataset.field
+     const derived=sliders[n-1].find(s=>s[0]===field)?.[4]
+     const fixed=typeof derived==='function'?derived(q):null
+     input.disabled=fixed!=null
+     input.value=fixed??q[field]
      input.nextElementSibling.value=input.value
    }
    find('.seriesResult').innerHTML=render(q,n)
  }
+ let drag
+ el.onpointerdown=e=>{
+  if(e.button!==0||!e.target.closest('[data-orbit]'))return
+  const {az,el:tilt}=saved[n-1]
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,az,tilt,n}
+  el.setPointerCapture(e.pointerId)
+ }
+ el.onpointermove=e=>{
+  if(drag?.id!==e.pointerId||drag.n!==n)return
+  const q=saved[n-1]
+  q.az=((drag.az+Math.round(e.clientX-drag.x))%360+360)%360
+  q.el=Math.max(-80,Math.min(80,drag.tilt+Math.round(e.clientY-drag.y)))
+  draw()
+ }
+ el.onlostpointercapture=()=>{drag=null}
  el.oninput=e=>{
    const field=e.target.dataset.field
    if(field){saved[n-1][field]=+e.target.value;draw()}
