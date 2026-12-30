@@ -9,6 +9,7 @@ import {cltModels} from './clt-lab.mjs'
 import {samplingModels} from './sampling-lab.mjs'
 import {surveyingModels} from './surveying-lab.mjs'
 import {machiningModels} from './machining-lab.mjs'
+import {mleModels} from './mle-lab.mjs'
 import {momentModels} from './moment-lab.mjs'
 import {transformModels} from './transform-lab.mjs'
 import {featureModels} from './features-lab.mjs'
@@ -99,6 +100,7 @@ export function inferenceCourses({toggle,plot}){
   ...samplingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...surveyingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...machiningModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...mleModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...momentModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...transformModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...featureModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),

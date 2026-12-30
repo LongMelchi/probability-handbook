@@ -636,6 +636,7 @@ try {
    await page.click('#part9 a[href="#'+key+'"]')
    await see('.'+key+'View')
    assert.equal(await page.locator('article section').count(),9)
+   if(id.startsWith('6.2.'))assert.doesNotMatch(await page.locator('article').first().textContent(),/\$/)
    assert.equal(await page.locator('.katex-error').count(),0)
    for(let i=1;i<=3;i++){
      await go('#'+key+'lab/'+i,'.labTabs')
@@ -656,8 +657,8 @@ try {
    await page.click('[data-id="'+id+'"] .pointCourse')
    await see('.'+key+'View')
  }
- await page.click('#part9 a[href="#book/6.2.1"]')
- await see('[data-id="6.2.1"] .pointInfo')
+ await page.click('#part9 a[href="#book/6.3.1"]')
+ await see('[data-id="6.3.1"] .pointInfo')
  await go('#voltidentifylab/3','.voltidentifyView [data-series="id:2"]')
  for(let i=2;i<=4;i++)await seriesClick('id:'+i)
  await seriesClick('size:0')
@@ -776,9 +777,9 @@ try {
  await go('#book','.chapters')
  assert.equal(await page.locator('.part').count(),28)
  assert.equal(await page.locator('.bookPoint').count(),207)
- assert.equal(await page.locator('.pointCourse').count(),144)
+ assert.equal(await page.locator('.pointCourse').count(),151)
  const resources=await page.locator('.resources .entry').evaluateAll(links=>links.map(a=>a.href))
- assert.equal(resources.length,876)
+ assert.equal(resources.length,918)
  assert.equal(new Set(resources).size,resources.length)
  await snap('handbook')
  for(const [level,count] of [['主线',132],['原理',23],['应用',22],['拓展',30],['',207]]){
