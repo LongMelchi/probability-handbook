@@ -20,6 +20,9 @@ for(const file of ['index.html','style.css','mark.svg','app.mjs','lesson.mjs','a
 }
 await include('../概率统计知识目录.md','syllabus.md')
 await include('handbook.mjs')
+await include('atlas.mjs')
+await include('atlas-formulas.mjs')
+await include('atlas.css')
 await include('relation.mjs')
 await include('relation-lab.mjs')
 await include('operation.mjs')
