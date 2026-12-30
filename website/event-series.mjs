@@ -233,7 +233,27 @@ export const eventLab=key=>(el,start,reading)=>{
    const field=e.target.dataset.field
    if(field){saved[n-1][field]=+e.target.value;draw()}
  }
+ let timer,active
+ function stopPlayback(){
+   clearInterval(timer)
+   if(active)active.playing=false
+   active=null
+ }
+ function play(q){
+   if(q.playing){stopPlayback();return}
+   if(q.count>=10000)q.count=1
+   active=q
+   q.playing=true
+   timer=setInterval(()=>{
+     q.count=Math.min(10000,q.count+(q.count<20?1:q.count<100?5:q.count<1000?50:500))
+     if(q.count===10000)stopPlayback()
+     const focused=document.activeElement?.dataset.series
+     draw()
+     if(focused)find('[data-series="'+focused+'"]')?.focus({preventScroll:true})
+   },260)
+ }
  function build(){
+   stopPlayback()
    const big=el.classList.contains('big')
    el.innerHTML=`<div class="tools">${reading?`<div class="segments"><button data-series="follow" class="${linked?'on':''}">跟随正文</button><button data-series="free" class="${linked?'':'on'}">自由探索</button></div>`:`<small>${title}</small>`}
    <button data-series="big">${big?close+'收起':expand+'放大'}</button></div>
@@ -262,6 +282,9 @@ export const eventLab=key=>(el,start,reading)=>{
    const q=saved[n-1]
    switch(cmd){
      case 'big':return zoom()
+     case 'play':play(q);break
+     case 'finish':stopPlayback();q.count=10000;break
+     case 'step':stopPlayback();q.count=q.count>=10000?1:q.count+1;break
      case 'free':linked=false;return build()
      case 'follow':linked=true;n=pending;return build()
      case 'reset':saved[n-1]=defaults()[n-1];return build()
@@ -274,5 +297,5 @@ export const eventLab=key=>(el,start,reading)=>{
    find('[data-series="'+cmd+'"]')?.focus({preventScroll:true})
  }
  build()
- return {choose,follow(i){pending=i;if(linked&&i!==n&&!el.classList.contains('big')){n=i;build()}},destroy(){window.removeEventListener('keydown',escape)}}
+ return {choose,follow(i){pending=i;if(linked&&i!==n&&!el.classList.contains('big')){n=i;build()}},destroy(){stopPlayback();window.removeEventListener('keydown',escape)}}
 }
