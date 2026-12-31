@@ -636,7 +636,7 @@ try {
    await page.click('#part9 a[href="#'+key+'"]')
    await see('.'+key+'View')
    assert.equal(await page.locator('article section').count(),9)
-   if(id.startsWith('6.2.')||id.startsWith('6.3.'))assert.doesNotMatch(await page.locator('article').first().textContent(),/\$/)
+   if(/^6\.[234]\./.test(id))assert.doesNotMatch(await page.locator('article').first().textContent(),/\$/)
    assert.equal(await page.locator('.katex-error').count(),0)
    for(let i=1;i<=3;i++){
      await go('#'+key+'lab/'+i,'.labTabs')
@@ -644,7 +644,11 @@ try {
      const before=await seriesText()
      const choice=page.locator('.seriesResult button[aria-pressed=false]').first()
      if(await choice.count())await choice.click()
-     else await page.locator('.spaceRange input').first().press('Home')
+     else {
+       const slider=page.locator('.spaceRange input').first()
+       const atMin=await slider.evaluate(el=>el.value===el.min)
+       await slider.press(atMin?'End':'Home')
+     }
      assert.notEqual(await seriesText(),before,key+' / '+i)
      await seriesClick('reset')
      assert.equal(await seriesText(),before)
@@ -657,8 +661,8 @@ try {
    await page.click('[data-id="'+id+'"] .pointCourse')
    await see('.'+key+'View')
  }
- await page.click('#part9 a[href="#book/6.4.1"]')
- await see('[data-id="6.4.1"] .pointInfo')
+ await page.click('#part9 a[href="#book/7.1.1"]')
+ await see('[data-id="7.1.1"] .pointInfo')
  await go('#voltidentifylab/3','.voltidentifyView [data-series="id:2"]')
  for(let i=2;i<=4;i++)await seriesClick('id:'+i)
  await seriesClick('size:0')
@@ -777,9 +781,9 @@ try {
  await go('#book','.chapters')
  assert.equal(await page.locator('.part').count(),28)
  assert.equal(await page.locator('.bookPoint').count(),207)
- assert.equal(await page.locator('.pointCourse').count(),157)
+ assert.equal(await page.locator('.pointCourse').count(),166)
  const resources=await page.locator('.resources .entry').evaluateAll(links=>links.map(a=>a.href))
- assert.equal(resources.length,954)
+ assert.equal(resources.length,1008)
  assert.equal(new Set(resources).size,resources.length)
  await snap('handbook')
  for(const [level,count] of [['主线',132],['原理',23],['应用',22],['拓展',30],['',207]]){

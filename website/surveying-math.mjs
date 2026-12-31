@@ -1,8 +1,16 @@
 import {samples} from './math.mjs'
 
-// All shape parameters here are positive multiples of one half (integer df).
+// Cache half-integer shapes. Welch intervals also require fractional degrees of freedom.
 const logs=[0,.5*Math.log(Math.PI),0]
 function lg(x){
+ if(!Number.isInteger(2*x)){
+  // Recurrence to x >= 12, then Stirling through x^-9.
+  let offset=0
+  while(x<12){offset-=Math.log(x);x++}
+  const u=1/(x*x)
+  return offset+(x-.5)*Math.log(x)-x+.5*Math.log(2*Math.PI)+
+    (1/12+u*(-1/360+u*(1/1260+u*(-1/1680+u/1188))))/x
+ }
  const i=2*x
  for(let j=logs.length;j<=i;j++)logs.push(logs[j-2]+Math.log((j-2)/2))
  return logs[i]
@@ -29,7 +37,7 @@ export function chiCDF(x,n){
 }
 
 // Regularized incomplete beta, evaluating the shorter tail by continued fraction.
-function beta(x,a,b){
+export function beta(x,a,b){
  if(x<=0||x>=1)return clamp(x)
  if(x>(a+1)/(a+b+2))return 1-betaCore(1-x,b,a)
  return betaCore(x,a,b)
