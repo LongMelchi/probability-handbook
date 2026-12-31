@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 261" width="780" role="img" aria-label="100 包中至少丢 15 包的概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">100 包中至少丢 15 包的概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">二项精确值</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">7.2573 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">直接正态近似</text><rect x="200" y="0" width="260.11119837956267" height="26" fill="#16765f"/><text x="620" y="21">4.779 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">修正正态近似</text><rect x="200" y="0" width="363.6168409739159" height="26" fill="#16765f"/><text x="620" y="21">6.6807 %</text></g>
+
+</svg>

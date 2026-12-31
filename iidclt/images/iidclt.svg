@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 375" width="780" role="img" aria-label="累计迟到超过两个标准差的概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">累计迟到超过两个标准差的概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">1 周期</text><rect x="200" y="0" width="0" height="26" fill="#16765f"/><text x="620" y="21">0 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">2 周期</text><rect x="200" y="0" width="292.3299677803614" height="26" fill="#16765f"/><text x="620" y="21">1.68368 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">12 周期</text><rect x="200" y="0" width="386.76146478477017" height="26" fill="#16765f"/><text x="620" y="21">2.22756 %</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">48 周期</text><rect x="200" y="0" width="393.0206680410196" height="26" fill="#16765f"/><text x="620" y="21">2.26361 %</text></g>
+<g transform="translate(0 298)"><text x="26" y="21">标准正态</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">2.27501 %</text></g>
+
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" width="780" role="img" aria-label="平均丢 2 包时，至少丢 5 包的概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">平均丢 2 包时，至少丢 5 包的概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">20 包</text><rect x="200" y="0" width="323.8890471578068" height="26" fill="#16765f"/><text x="620" y="21">4.3174 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">100 包</text><rect x="200" y="0" width="381.3239511518812" height="26" fill="#16765f"/><text x="620" y="21">5.083 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">1000 包</text><rect x="200" y="0" width="393.64214764590815" height="26" fill="#16765f"/><text x="620" y="21">5.2472 %</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">泊松极限</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">5.2653 %</text></g>
+
+</svg>

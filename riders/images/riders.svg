@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 273" width="780" role="img" aria-label="调查范围决定平均候车时间的目标" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">调查范围决定平均候车时间的目标</text>
+<g transform="translate(0 73)"><text x="26" y="21">全天全线</text><rect x="200" y="0" width="390" height="26" fill="#16765f"/><text x="615" y="21">3.6 分钟</text></g>
+<g transform="translate(0 134)"><text x="26" y="21">仅早高峰</text><rect x="200" y="0" width="243.75" height="26" fill="#16765f"/><text x="615" y="21">2.25 分钟</text></g>
+<g transform="translate(0 195)"><text x="26" y="21">仅枢纽站</text><rect x="200" y="0" width="260" height="26" fill="#bc521e"/><text x="615" y="21">2.4 分钟</text></g>
+</svg>

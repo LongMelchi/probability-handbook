@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" width="780" role="img" aria-label="固定容差与一个标准误的上侧概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">固定容差与一个标准误的上侧概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">16 次 · 固定</text><rect x="200" y="0" width="390.5935226913034" height="26" fill="#16765f"/><text x="620" y="21">15.6513 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">16 次 · 移动</text><rect x="200" y="0" width="390.5935226913034" height="26" fill="#16765f"/><text x="620" y="21">15.6513 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">100 次 · 固定</text><rect x="200" y="0" width="23.40646277736676" height="26" fill="#16765f"/><text x="620" y="21">0.93791 %</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">100 次 · 移动</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">15.82787 %</text></g>
+
+</svg>

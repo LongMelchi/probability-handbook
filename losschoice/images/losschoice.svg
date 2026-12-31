@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" width="780" role="img" aria-label="4 个补发名额的溢出概率" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">4 个补发名额的溢出概率</text>
+<g transform="translate(0 70)"><text x="26" y="21">二项精确值</text><rect x="200" y="0" width="381.3239511518812" height="26" fill="#bc521e"/><text x="620" y="21">5.083 %</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">直接正态近似</text><rect x="200" y="0" width="120.49626801891631" height="26" fill="#16765f"/><text x="620" y="21">1.6062 %</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">修正正态近似</text><rect x="200" y="0" width="278.11967029419026" height="26" fill="#16765f"/><text x="620" y="21">3.7073 %</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">泊松近似</text><rect x="200" y="0" width="395" height="26" fill="#bc521e"/><text x="620" y="21">5.2653 %</text></g>
+<path d="M575.0973353844985 54v228" stroke="#883512" stroke-width="3" stroke-dasharray="6 4"/><text x="575.0973353844985" y="301" text-anchor="middle">5% 验收线</text>
+</svg>

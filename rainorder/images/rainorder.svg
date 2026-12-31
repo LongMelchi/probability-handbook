@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 334" width="780" role="img" aria-label="三场独立降雨的峰值与 4 mm 门槛" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">三场独立降雨的峰值与 4 mm 门槛</text>
+<g transform="translate(0 73)"><text x="26" y="21">单场不超过</text><rect x="200" y="0" width="280.57553956834533" height="26" fill="#16765f"/><text x="615" y="21">70 %</text></g>
+<g transform="translate(0 134)"><text x="26" y="21">三场都不超过</text><rect x="200" y="0" width="137.4820143884892" height="26" fill="#16765f"/><text x="615" y="21">34.3 %</text></g>
+<g transform="translate(0 195)"><text x="26" y="21">至少一场不超过</text><rect x="200" y="0" width="390" height="26" fill="#16765f"/><text x="615" y="21">97.3 %</text></g>
+<g transform="translate(0 256)"><text x="26" y="21">至少一场超过</text><rect x="200" y="0" width="263.34018499486126" height="26" fill="#bc521e"/><text x="615" y="21">65.7 %</text></g>
+</svg>

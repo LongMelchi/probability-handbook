@@ -203,6 +203,14 @@ async function route(){
   mast(labRoutes.has(key)?'lab':course||doc?'book':nav[key]?key:'home')
   let html
   if(key==='book') html=handbook(index,item)
+  else if(key==='map' && (id || new URLSearchParams(location.search).get('atlas')==='1')){
+    const {mountAtlas}=await import('./atlas.js')
+    if(version!==current)return
+    cleanup=mountAtlas(root,{index,courses,cases,renderMath},id)
+    document.title='知识地图 · 概率手册'
+    window.scrollTo(0,0)
+    return
+  }
   else if(key==='map')html=map()
   else if(key==='cases'){
     if(id==='recheck')html=recheckCase()

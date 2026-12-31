@@ -5,6 +5,13 @@ import {givenModels} from './given-lab.js'
 import {bivariateModels} from './bivariate-lab.js'
 import {robotModels} from './robot-lab.js'
 import {convergenceModels} from './convergence-lab.js'
+import {cltModels} from './clt-lab.js'
+import {samplingModels} from './sampling-lab.js'
+import {surveyingModels} from './surveying-lab.js'
+import {machiningModels} from './machining-lab.js'
+import {criteriaModels} from './criteria-lab.js'
+import {mleModels} from './mle-lab.js'
+import {momentModels} from './moment-lab.js'
 import {transformModels} from './transform-lab.js'
 import {featureModels} from './features-lab.js'
 import {commonModels} from './common-lab.js'
@@ -90,6 +97,13 @@ export function inferenceCourses({toggle,plot}){
   ...bivariateModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...robotModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...convergenceModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...cltModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...samplingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...surveyingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...machiningModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...criteriaModels({toggle,table,outcome,svg,line,label,green,orange}),
+  ...mleModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...momentModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...transformModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...featureModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...commonModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),

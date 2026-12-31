@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img" aria-label="绝对值超过 2 的双尾概率">
+<rect width="680" height="264" rx="16" fill="#f5f3ea"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#194a3d">
+<text x="28" y="43" font-weight="bold">绝对值超过 2 的双尾概率</text>
+<g transform="translate(0 78)"><text x="28" y="18">标准正态</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="96.11874999999999" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">4.55%</text></g>
+<g transform="translate(0 136)"><text x="28" y="18">t(10)</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="155.0575" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">7.34%</text></g>
+<g transform="translate(0 194)"><text x="28" y="18">t(3)</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="294.27125" height="21" rx="4" fill="#bf531e"/>
+<text x="649" text-anchor="end" y="18">13.93%</text></g>
+</g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 206" role="img" aria-label="自由度 4 与 8，超过 1 的概率">
+<rect width="680" height="206" rx="16" fill="#f5f3ea"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#194a3d">
+<text x="28" y="43" font-weight="bold">自由度 4 与 8，超过 1 的概率</text>
+<g transform="translate(0 78)"><text x="28" y="18">原始比 U / V</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="126.75" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">18.75%</text></g>
+<g transform="translate(0 136)"><text x="28" y="18">归一化比 F</text>
+<rect x="202" width="338" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="311.56840000000005" height="21" rx="4" fill="#bf531e"/>
+<text x="649" text-anchor="end" y="18">46.09%</text></g>
+</g></svg>

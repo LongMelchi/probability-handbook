@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" width="780" role="img" aria-label="12 周期与 48 周期的累计误差和平均误差标准差" style="font:20px sans-serif;fill:#115746;background:#faf8f2">
+<text x="28" y="39" font-size="24" font-weight="bold">12 周期与 48 周期的累计误差和平均误差标准差</text>
+<g transform="translate(0 70)"><text x="26" y="21">12 周期 · 总量</text><rect x="200" y="0" width="197.5" height="26" fill="#16765f"/><text x="620" y="21">6 μs</text></g>
+<g transform="translate(0 127)"><text x="26" y="21">48 周期 · 总量</text><rect x="200" y="0" width="395" height="26" fill="#16765f"/><text x="620" y="21">12 μs</text></g>
+<g transform="translate(0 184)"><text x="26" y="21">12 周期 · 均值</text><rect x="200" y="0" width="16.458333333333332" height="26" fill="#16765f"/><text x="620" y="21">0.5 μs</text></g>
+<g transform="translate(0 241)"><text x="26" y="21">48 周期 · 均值</text><rect x="200" y="0" width="8.229166666666666" height="26" fill="#16765f"/><text x="620" y="21">0.25 μs</text></g>
+
+</svg>

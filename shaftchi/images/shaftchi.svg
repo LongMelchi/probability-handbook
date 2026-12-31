@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img" aria-label="独立正态样本中，样本方差的相对标准差">
+<rect width="680" height="264" rx="16" fill="#f5f3ea"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#194a3d">
+<text x="28" y="43" font-weight="bold">独立正态样本中，样本方差的相对标准差</text>
+<g transform="translate(0 78)"><text x="28" y="18">抽 5 件</text>
+<rect x="202" width="320" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="282.84" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">70.71%</text></g>
+<g transform="translate(0 136)"><text x="28" y="18">抽 10 件</text>
+<rect x="202" width="320" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="188.56" height="21" rx="4" fill="#126753"/>
+<text x="649" text-anchor="end" y="18">47.14%</text></g>
+<g transform="translate(0 194)"><text x="28" y="18">抽 33 件</text>
+<rect x="202" width="320" height="21" rx="4" fill="#e2e6db"/>
+<rect x="202" width="100" height="21" rx="4" fill="#bf531e"/>
+<text x="649" text-anchor="end" y="18">25%</text></g>
+</g></svg>
