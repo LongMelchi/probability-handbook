@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build-pages.mjs",
     "start": "node server.mjs",
-    "test": "node --test test/core.test.mjs test/events.test.mjs test/models.test.mjs test/surveying.test.mjs test/machining.test.mjs test/moment.test.mjs test/mle.test.mjs test/criteria.test.mjs test/interval.test.mjs",
+    "test": "node --test test/core.test.mjs test/events.test.mjs test/models.test.mjs test/surveying.test.mjs test/machining.test.mjs test/moment.test.mjs test/mle.test.mjs test/criteria.test.mjs test/interval.test.mjs test/testing.test.mjs",
     "browser": "node test/browser.mjs && node test/atlas.mjs",
     "vendor": "node vendor.mjs"
   },

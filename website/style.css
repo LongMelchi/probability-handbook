@@ -83,7 +83,7 @@ dialog::backdrop{background:#16291f5c}
 #results p{padding:22px}
 .trail{color:var(--mute);font-size:14px;margin:30px 0 18px}
 .reading,.labGrid{display:grid;align-items:start;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:5%;padding-bottom:80px}
-.reading h1{margin:0 0 16px}
+.reading h1{margin:0 0 16px;text-wrap:balance}
 .toc,article details{border-block:1px solid var(--rule);padding:12px 0;color:var(--green);font-size:16px}
 .lessonGuide{font-size:15px;color:var(--mute);line-height:1.8}
 .lessonGuide p{margin:0 0 6px}
