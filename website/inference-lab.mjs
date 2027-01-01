@@ -9,6 +9,7 @@ import {cltModels} from './clt-lab.mjs'
 import {samplingModels} from './sampling-lab.mjs'
 import {surveyingModels} from './surveying-lab.mjs'
 import {machiningModels} from './machining-lab.mjs'
+import {gofModels} from './gof-lab.mjs'
 import {radioModels} from './radio-lab.mjs'
 import {imuModels} from './imu-lab.mjs'
 import {testingModels} from './testing-lab.mjs'
@@ -105,6 +106,7 @@ export function inferenceCourses({toggle,plot}){
   ...samplingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...surveyingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...machiningModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...gofModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...radioModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...imuModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...testingModels({toggle,table,outcome,svg,line,label,green,orange,pct}),

@@ -11,6 +11,7 @@ import {cltChapters} from './clt-lessons.mjs'
 import {samplingChapters} from './sampling-lessons.mjs'
 import {surveyingChapters} from './surveying-lessons.mjs'
 import {machiningChapters} from './machining-lessons.mjs'
+import {gofChapters} from './gof-lessons.mjs'
 import {radioChapters} from './radio-lessons.mjs'
 import {imuChapters} from './imu-lessons.mjs'
 import {testingChapters} from './testing-lessons.mjs'
@@ -38,6 +39,7 @@ const chapters={
  ...samplingChapters,
  ...surveyingChapters,
  ...machiningChapters,
+ ...gofChapters,
  ...radioChapters,
  ...imuChapters,
  ...testingChapters,
@@ -213,7 +215,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
    let extra=''
    if(j===5)extra=`<a href="#cases/${key}">查看工程案例 ↗</a>　`
    if(j===7)extra=scripts.map(s=>`<a class="download" href="${key}/matlab/${s}" download>↓　${s}</a>`).join('')
-   if(j===8)extra=`<a href="${next?.url||'#book/7.4.1'}">下一知识点 · ${next?.title||'分类计数与期望频数'} ↗</a>　`
+   if(j===8)extra=next?`<a href="${next.url}">下一知识点 · ${next.title} ↗</a>　`:'<a href="#map/7.4.5">全书回顾 · 返回知识地图 ↗</a>　'
    if(n)extra+=`<a href="#${key}doc/${n}">阅读《${files[n-1].slice(3,-3)}》 ↗</a>`
    return [heading,lab,body+extra]
  })
@@ -223,7 +225,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
 export function caseStudy(key){
  const {caseTitle,title}=series.find(c=>c.key===key)
  const [name,lab,analysis]=chapters[key][9]
- const sections=(distributionChapters[key]||commonChapters[key]||featureChapters[key]||transformChapters[key]||jointChapters[key]||givenChapters[key]||bivariateChapters[key]||robotChapters[key]||convergenceChapters[key]||cltChapters[key]||samplingChapters[key]||surveyingChapters[key]||machiningChapters[key]||momentChapters[key]||mleChapters[key]||criteriaChapters[key]||intervalChapters[key]||testingChapters[key]||imuChapters[key]||radioChapters[key])?[1,3,5]:[5]
+ const sections=(distributionChapters[key]||commonChapters[key]||featureChapters[key]||transformChapters[key]||jointChapters[key]||givenChapters[key]||bivariateChapters[key]||robotChapters[key]||convergenceChapters[key]||cltChapters[key]||samplingChapters[key]||surveyingChapters[key]||machiningChapters[key]||momentChapters[key]||mleChapters[key]||criteriaChapters[key]||intervalChapters[key]||testingChapters[key]||imuChapters[key]||radioChapters[key]||gofChapters[key])?[1,3,5]:[5]
  return `<article class="wrap single"><a href="#cases">← 工程案例</a>
  <h1>${caseTitle}</h1><small>模拟数据 · ${title}</small>
  ${chapters[key][0][2]}
