@@ -6,13 +6,16 @@ export const lens=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')
 export const expand=icon('<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>')
 export const rows=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 // Perspective drawing of parallel Gaussian sections. All lines share the same projection.
-export function surface(){
+export function surface(k=1){
+
  const project=(x,t,h=0)=>[243+x*64+132*t,312+x*6-93*t-h].map(v=>v.toFixed(2)).join(',')
  const pt=(x,t)=>project(x,t,211*Math.exp(-.5*x*x))
  const curve=t=>'M'+rows(145,i=>pt(i/20-3.6,t)+' ')
  const line=(x,t,y,u)=>`M${project(x,t)}L${project(y,u)}`
  const section=t=>curve(t)+'L'+project(3.6,t)+' '+project(-3.6,t)+'Z'
- return `<svg class="surface" viewBox="-20 0 660 382" role="img" aria-label="平行排列的正态密度曲线，橙色标记均值与一个标准差的位置">
+ const band='M'+[project(-k,0),rows(k*40+1,i=>pt(i/20-k,0)+' '),project(k,0),'Z'].join(' ')
+ const width=k===1?'σ':k+'σ'
+ return `<svg class="surface" viewBox="-20 0 660 382" role="img" aria-label="平行排列的正态密度曲线，橙色标记均值和两侧 ${k} 个标准差的位置">
  <defs><pattern id="engrave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V5" stroke="#10634e" opacity=".43" stroke-width="1.6"/></pattern></defs>
  <g fill="none" stroke="#10634e" stroke-width=".8">
  <g opacity=".27">${rows(17,i=>`<path d="${line(i/2-4,-.12,i/2-4,1.08)}"/>`)}
@@ -21,16 +24,16 @@ export function surface(){
  ${rows(26,i=>`<path d="${section(1-i/26)}" fill="#edf3e9" fill-opacity=".085" stroke-width="1.1" opacity=".86"/>`)}
  ${rows(55,i=>`<path d="M${pt((i-27)/8,0)}L${pt((i-27)/8,1)}" opacity=".55"/>`)}
  <path d="${section(0)}" fill="#faf8f2" fill-opacity=".93"/>
- <path d="${section(0)}" fill="url(#engrave)"/>
+ <path d="${band}" fill="#deebe0"/><path d="${band}" fill="url(#engrave)"/>
  <path d="${curve(0)}" stroke-width="2.5"/>
  <path d="${line(-3.8,0,3.95,0)}" stroke-width="1.3"/>
- <path d="M${pt(0,0)}V312M${pt(1,0)}V318M${pt(-1,0)}V306" stroke="#bc541b" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <path d="M${pt(0,0)}V312M${pt(k,0)}V${312+6*k}M${pt(-k,0)}V${312-6*k}" stroke="#bc541b" stroke-width="1.5" stroke-dasharray="4 4"/>
  <path d="M${pt(0,0)} 163 54H103" stroke="#10634e"/>
  <circle cx="103" cy="54" r="2.2" fill="#10634e"/>
- ${[0,1,-1].map(x=>`<circle cx="${243+x*64}" cy="${312+x*6-211*Math.exp(-.5*x*x)}" r="5" stroke="#faf8f2" stroke-width="1.4" fill="#bc541b"/>`).join('')}
+ ${[0,k,-k].map(x=>`<circle cx="${243+x*64}" cy="${312+x*6-211*Math.exp(-.5*x*x)}" r="5" stroke="#faf8f2" stroke-width="1.4" fill="#bc541b"/>`).join('')}
  </g>
  <g font-size="19" fill="#10634e" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
- <text x="78" y="60">f (x)</text><text x="167" y="338">μ − σ</text><text x="243" y="345">μ</text><text x="319" y="352">μ + σ</text><text x="511" y="342">x</text></g>
+ <text x="78" y="60">f (x)</text><text x="${243-k*72}" y="${345-6*k}">μ − ${width}</text><text x="243" y="345">μ</text><text x="${243+k*72}" y="${345+6*k}">μ + ${width}</text><text x="519" y="342">x</text></g>
  </svg>`
 }
 export function diagram(i){

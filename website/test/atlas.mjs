@@ -8,7 +8,7 @@ const browser=await chromium.launch({executablePath,headless:true})
 try{
  server.listen(0,'127.0.0.1')
  await once(server,'listening')
- const base='http://127.0.0.1:'+server.address().port+'/?atlas=1#map/'
+ const base='http://127.0.0.1:'+server.address().port+'/#map/'
  const p=await browser.newPage({viewport:{width:1440,height:900}})
  const errors=[]
  p.on('pageerror',err=>errors.push(err.message))

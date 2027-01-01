@@ -139,3 +139,29 @@
  .at-tools small{max-width:122px;font-size:11px}
  .at-node.at-groupnode strong{font-size:17px}
 }
+.atlas{--faded:#53685d}
+.at-steps,.at-mobileLink a{display:flex;align-items:center;justify-content:space-between}
+.at-steps{margin:0 0 12px;gap:8px}
+.at-steps button{font-size:13px;color:var(--green);padding:6px 0}
+.at-steps button:hover{color:var(--orange);text-decoration:underline}
+.at-detail h2:focus{outline:none}
+.at-detail h2{margin-bottom:6px}
+.at-tabs button{min-height:36px}
+.at-mobileLink{display:none}
+.at-context{line-height:1.5}
+.at-nav .at-row{min-height:39px}
+.at-detail a:not(.primary){min-height:32px}
+.at-detail .primary{font-weight:500}
+.at-node.focus{box-shadow:0 0 0 4px #10634e1a}
+.at-state select{min-height:36px}
+.at-search:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.at-stage button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:940px){
+ .at-mobileLink{display:block;order:4;margin:6px 10px 10px}
+ .at-mobileLink a{gap:8px;padding:9px 12px;color:white;background:var(--green);border-radius:7px}
+ .at-panel{min-height:480px;height:clamp(480px,64dvh,640px)}
+ .at-progress button,.at-steps button{min-height:36px}
+ .at-steps button{font-size:15px}
+ .at-tabs{flex-wrap:wrap}
+ .at-context{gap:5px}
+}

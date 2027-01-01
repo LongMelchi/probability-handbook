@@ -11,7 +11,7 @@ const root=fileURLToPath(new URL('.',import.meta.url))
 const materials=join(root,'../docs/第 02 章 随机变量及其分布/2.2 常见概率分布计算/正态分布')
 const events=join(root,'../docs/第 01 章 随机事件与概率/1.1 事件关系概率计算/随机事件与事件关系')
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.m':'text/plain','.md':'text/plain'}
-const files=new Set('index.html mark.svg style.css app.mjs handbook.mjs atlas.mjs atlas-formulas.mjs atlas.css lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs events.mjs event-model.mjs'.split(' '))
+const files=new Set('index.html mark.svg style.css app.mjs study.mjs handbook.mjs atlas.mjs atlas-formulas.mjs atlas.css lesson.mjs art.mjs math.mjs catalog.mjs lab.mjs plots.mjs events.mjs event-model.mjs'.split(' '))
 const inferenceFiles=new Map(series.flatMap(lesson=>materialsFor(lesson,readings).map(file=>
   [lesson.key+'/'+file,join(root,'../docs/',lesson.directory,lesson.title,file)])))
 function resolvePath(key){

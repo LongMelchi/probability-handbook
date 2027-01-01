@@ -1,8 +1,7 @@
+import {readProgress,updateProgress,states,exampleCourse} from './study.mjs'
 import {relations} from './atlas-formulas.mjs'
 import {arrow,lens,icon} from './art.mjs'
 
-const storageKey='probability-handbook.atlas.v1'
-const states=['未学习','学习中','需复习','已掌握']
 const num=id=>String(id).padStart(2,'0')
 const partOf=id=>id.split('.').slice(0,2).join('.')
 const chapterOf=id=>id.split('.')[0]
@@ -21,25 +20,11 @@ const symbols={
 const glyph=k=>icon(symbols[k],17)
 const views=['局部关系','本章','全书']
 const mark=s=>`<span class="at-status st${s}" title="${states[s]}" aria-label="${states[s]}">${['','◐','!','✓'][s]}</span>`
-// The original foundation courses and cases use different route names.
-const earlyKeys='trial space subset relation operation laws frequency axioms properties inclusion continuity quality counting arrange classical replacement geometry montecarlo boundary sync conditional'.split(' ')
-const earlyCases='recheck clock alarm threshold rework alarmrule samplingrate faultcodes thresholdband multialert retrywindow repairledger compatibility roles biascheck reinspection moonbase stardust portal catcam washer'.split(' ')
 export function mapData(index){
  const points=[...index.byId.values()]
  const next=new Map(points.map(p=>[p.id,[]]))
  for(const p of points)for(const before of p.pre)next.get(before).push(p.id)
  return {points,next}
-}
-function readProgress(byId){
- const data={marks:{},last:'',saved:true}
- try{
-  const raw=JSON.parse(localStorage.getItem(storageKey)||'{}')
-  if(byId.has(raw.last))data.last=raw.last
-  for(const [id,s] of Object.entries(raw.marks||{})){
-   if(byId.has(id)&&Number.isInteger(s)&&states[s])data.marks[id]=s
-  }
- }catch{data.saved=false}
- return data
 }
 export function mountAtlas(root,{index,courses,cases,renderMath},initial){
  const {points,next}=mapData(index)
@@ -47,8 +32,8 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
  const progress=readProgress(byId)
  const state=id=>progress.marks[id]||0
  const list=ids=>ids.map(id=>byId.get(id))
- let current=byId.get(initial)||byId.get(progress.last)||byId.get('6.1.3')||points[0]
- let view=0,filter=-1,zoom=1,panX=0,panY=0,baseW,baseH,drag
+ let current=byId.get(initial)||byId.get(progress.last)||points[0]
+ let view=initial||progress.last?0:2,filter=-1,zoom=1,panX=0,panY=0,baseW,baseH,drag
  const get=sel=>root.querySelector(sel)
  const activePart=()=>parts.find(p=>p.id===partOf(current.id))
  const activeChapter=()=>chapters.find(c=>c.id===chapterOf(current.id))
@@ -69,6 +54,7 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
    <section class="at-panel" aria-label="关系图">
     <div class="at-tabs">${views.map((v,i)=>`<button data-view="${i}">${glyph(['graph','tree','book'][i])}${v}</button>`).join('')}</div>
     <div class="at-context"></div>
+    <div class="at-mobileLink"></div>
     <div class="at-viewport" tabindex="0" role="region" aria-label="知识关系图，可拖动或用方向键平移"><div class="at-stage"></div></div>
     <div class="at-tools"><small>拖动画布 · 点击节点查看</small><div>
     <button data-action="minus" aria-label="缩小">${glyph('minus')}</button>
@@ -81,11 +67,13 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
  </div>`
  const viewport=get('.at-viewport'),stage=get('.at-stage'),input=get('.at-search input')
  const mapStyles=get('link')
- function save(){
-  try{
-   localStorage.setItem(storageKey,JSON.stringify({marks:progress.marks,last:current.id}))
-   progress.saved=true
-  }catch{progress.saved=false}
+ function save(mark){
+  const change=updateProgress(byId,current.id,mark)
+  if(change.saved)Object.assign(progress,change)
+  else{
+   progress.saved=false
+   if(mark!=null)progress.marks[current.id]=mark
+  }
  }
  function drawProgress(){
   const count=s=>points.filter(p=>state(p.id)===s).length
@@ -124,12 +112,14 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
  }
  function detail(){
   const p=current,key=p.course?.url.slice(1).split('/')[0],course=courses.get(key)
-  const caseKey=key==='normal'?'temperature':earlyCases[earlyKeys.indexOf(key)]||key
-  const related=cases.filter(x=>x.url==='#cases/'+caseKey||(key==='normal'&&x.url==='#cases/noise'))
+  const related=cases.filter(x=>exampleCourse(x.url)===key)
+  const i=points.indexOf(p)
+  const step=(target,name)=>target?`<button data-point="${target.id}" title="${target.title}">${name}　${target.id}</button>`:'<span></span>'
   const links=(label,ids)=>ids.length?`<div class="at-links"><h3>${label} · ${ids.length}</h3>${list(ids).map(x=>`<button data-point="${x.id}">${x.id}　${x.title}</button>`).join('')}</div>`:''
   const node=get('.at-detail')
-  node.innerHTML=`<div class="at-kicker">${p.id}　/　${p.level}　/　${p.status==='待建'?'待建设':p.status}</div>
-   <h2>${p.title}</h2>
+  node.innerHTML=`<div class="at-kicker">${p.id}　/　${p.level}　/　${activePart().title}</div>
+   <h2 tabindex="-1">${p.title}</h2>
+   <div class="at-steps">${step(points[i-1],"← 上一课")}${step(points[i+1],"下一课 →")}</div>
    <label class="at-state">学习状态<select aria-label="学习状态">${states.map((v,i)=>`<option value="${i}" ${state(p.id)===i?'selected':''}>${v}</option>`).join('')}</select></label>
    <small class="at-feedback" role="status">${progress.saved?'进度仅保存在本机浏览器':'浏览器存储不可用，进度仅在本页有效'}</small>
    <h3>学习目标</h3><p>${p.goal}</p>
@@ -218,6 +208,7 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
   const c=activeChapter(),s=activePart()
   get('.at-context').innerHTML=`<span>${view===2?'全书':num(c.id)+' '+c.title}${!view?'　/　'+s.id+' '+s.title:''}</span>
    <div><span class="pre">前置${!view?' '+current.pre.length:''}</span><span class="focus">当前</span><span class="post">后续${!view?' '+next.get(current.id).length:''}</span></div>`
+  get('.at-mobileLink').innerHTML=`<a href="${current.course.url}">${current.id}　${current.title} ${arrow}</a>`
   const {lines,nodes,mid}=view?overview():localGraph()
   stage.style.width=baseW+'px'
   stage.style.height=baseH+'px'
@@ -235,7 +226,7 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
   panY=clamp(panY,baseH*zoom-viewport.clientHeight)
   stage.style.transform=`translate(-50%,-50%) translate(${panX}px,${panY}px) scale(${zoom})`
   get('[data-action=reset]').textContent=Math.round(zoom*100)+'%'
-  get('.at-tools small').textContent=baseH*zoom>viewport.clientHeight+1||baseW*zoom>viewport.clientWidth+1?'拖动查看 · 右侧可缩放':'拖动画布 · 点击节点查看'
+  get('.at-tools small').textContent=baseH*zoom>viewport.clientHeight+1||baseW*zoom>viewport.clientWidth+1?'拖动查看 · 右侧可缩放':view?'选择节点逐级展开':'点击节点查看关联'
  }
  function menu(open){
   get('.at-nav').classList.toggle('at-open',open)
@@ -245,11 +236,12 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
  }
  function select(p,scope=0){
   current=p;view=scope
+  input.value=''
   opened=new Set(parent())
-  input.value='';filter=-1
   save()
   history.replaceState(null,'','#map/'+current.id)
   drawProgress();drawNav(true);drawGraph();detail()
+  if(innerWidth>940)get('.at-detail h2').focus({preventScroll:true})
   if(innerWidth<=940&&scope===0)menu(false)
   if(innerWidth<=940)get('.at-panel').scrollIntoView({block:'start'})
  }
@@ -290,6 +282,7 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
   }else if(status!=null){
    filter=filter===+status?-1:+status
    applyFilter()
+   get('[data-filter="'+status+'"]').focus({preventScroll:true})
   }else if(scope!=null){view=+scope;drawGraph()}
   else if(action==='locate'||action==='all'){
    input.value='';filter=-1;opened=new Set(parent())
@@ -304,13 +297,18 @@ export function mountAtlas(root,{index,courses,cases,renderMath},initial){
   }
  }
  input.onfocus=()=>{if(innerWidth<=940){menu(true);drawNav(true)}}
+ input.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Enter'){
+   const hit=get('.at-row')
+   if(hit){e.preventDefault();hit.click()}
+  }else if(e.key==='Escape')get('[data-action=all]')?.click()
+ }
  input.oninput=()=>{menu(true);drawNav();get('.at-list').scrollTop=0}
  atlas.onchange=e=>{
   if(!e.target.matches('.at-state select'))return
   const s=+e.target.value
-  if(s)progress.marks[current.id]=s
-  else delete progress.marks[current.id]
-  save()
+  save(s)
   drawProgress();drawNav();drawGraph(false)
   get('.at-feedback').textContent=progress.saved?'已保存至本机 · '+states[s]:'存储不可用，进度仅在本页有效'
  }
