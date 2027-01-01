@@ -9,6 +9,11 @@ import {cltModels} from './clt-lab.js'
 import {samplingModels} from './sampling-lab.js'
 import {surveyingModels} from './surveying-lab.js'
 import {machiningModels} from './machining-lab.js'
+import {gofModels} from './gof-lab.js'
+import {radioModels} from './radio-lab.js'
+import {imuModels} from './imu-lab.js'
+import {testingModels} from './testing-lab.js'
+import {intervalModels} from './interval-lab.js'
 import {criteriaModels} from './criteria-lab.js'
 import {mleModels} from './mle-lab.js'
 import {momentModels} from './moment-lab.js'
@@ -101,6 +106,11 @@ export function inferenceCourses({toggle,plot}){
   ...samplingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...surveyingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...machiningModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...gofModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
+  ...radioModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
+  ...imuModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
+  ...testingModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
+  ...intervalModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...criteriaModels({toggle,table,outcome,svg,line,label,green,orange}),
   ...mleModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...momentModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),

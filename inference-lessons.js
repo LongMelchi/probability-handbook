@@ -11,6 +11,11 @@ import {cltChapters} from './clt-lessons.js'
 import {samplingChapters} from './sampling-lessons.js'
 import {surveyingChapters} from './surveying-lessons.js'
 import {machiningChapters} from './machining-lessons.js'
+import {gofChapters} from './gof-lessons.js'
+import {radioChapters} from './radio-lessons.js'
+import {imuChapters} from './imu-lessons.js'
+import {testingChapters} from './testing-lessons.js'
+import {intervalChapters} from './interval-lessons.js'
 import {criteriaChapters} from './criteria-lessons.js'
 import {mleChapters} from './mle-lessons.js'
 import {momentChapters} from './moment-lessons.js'
@@ -34,6 +39,11 @@ const chapters={
  ...samplingChapters,
  ...surveyingChapters,
  ...machiningChapters,
+ ...gofChapters,
+ ...radioChapters,
+ ...imuChapters,
+ ...testingChapters,
+ ...intervalChapters,
  ...criteriaChapters,
  ...mleChapters,
  ...momentChapters,
@@ -205,7 +215,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
    let extra=''
    if(j===5)extra=`<a href="#cases/${key}">查看工程案例 ↗</a>　`
    if(j===7)extra=scripts.map(s=>`<a class="download" href="${key}/matlab/${s}" download>↓　${s}</a>`).join('')
-   if(j===8)extra=`<a href="${next?.url||'#book/6.4.1'}">下一知识点 · ${next?.title||'置信水平与枢轴量'} ↗</a>　`
+   if(j===8)extra=next?`<a href="${next.url}">下一知识点 · ${next.title} ↗</a>　`:'<a href="#map/7.4.5">全书回顾 · 返回知识地图 ↗</a>　'
    if(n)extra+=`<a href="#${key}doc/${n}">阅读《${files[n-1].slice(3,-3)}》 ↗</a>`
    return [heading,lab,body+extra]
  })
@@ -215,7 +225,7 @@ export const lessons=Object.fromEntries(series.map(({key,scripts})=>{
 export function caseStudy(key){
  const {caseTitle,title}=series.find(c=>c.key===key)
  const [name,lab,analysis]=chapters[key][9]
- const sections=(distributionChapters[key]||commonChapters[key]||featureChapters[key]||transformChapters[key]||jointChapters[key]||givenChapters[key]||bivariateChapters[key]||robotChapters[key]||convergenceChapters[key]||cltChapters[key]||samplingChapters[key]||surveyingChapters[key]||machiningChapters[key]||momentChapters[key]||mleChapters[key]||criteriaChapters[key])?[1,3,5]:[5]
+ const sections=(distributionChapters[key]||commonChapters[key]||featureChapters[key]||transformChapters[key]||jointChapters[key]||givenChapters[key]||bivariateChapters[key]||robotChapters[key]||convergenceChapters[key]||cltChapters[key]||samplingChapters[key]||surveyingChapters[key]||machiningChapters[key]||momentChapters[key]||mleChapters[key]||criteriaChapters[key]||intervalChapters[key]||testingChapters[key]||imuChapters[key]||radioChapters[key]||gofChapters[key])?[1,3,5]:[5]
  return `<article class="wrap single"><a href="#cases">← 工程案例</a>
  <h1>${caseTitle}</h1><small>模拟数据 · ${title}</small>
  ${chapters[key][0][2]}

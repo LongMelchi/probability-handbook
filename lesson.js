@@ -1,3 +1,4 @@
+import {readProgress,updateProgress,options} from './study.js'
 import {num,files,scripts,topics} from './catalog.js'
 import {arrow} from './art.js'
 
@@ -50,7 +51,7 @@ export const normalParts=[
  ${downloads()}<p>对比前请先核对单位和参数。网页与 MATLAB 可能产生不同的随机序列。以理论概率和反复试验的趋势为比较依据。</p>${docsLink(5)}`],
  ['从一个分布通向统计推断',5,String.raw`<p>回看本节，用密度描述局部，用分布函数描述累计概率，用标准化对齐不同的尺度。</p>
  <p>大数定律解释样本频率为何趋于概率。中心极限定理研究适当条件下标准化的和如何趋近正态分布。参数估计进一步追问，当 $\mu$ 和 $\sigma$ 未知时，如何从观测中估计它们？</p>
- <a href="#distlinks">下一知识点 · 常见概率分布之间的联系 ↗</a>　${docsLink(6)}　<a href="#map">打开知识地图 ↗</a>`]
+ <a href="#distlinks">下一知识点 · 常见概率分布之间的联系 ↗</a>　${docsLink(6)}　<a href="#map/2.2.8">打开知识地图 ↗</a>`]
 ]
 export const modules=['问题引入','实验观察','数学建模','交互探索','原理推导','应用分析','考研专题','MATLAB 实验','知识关联']
 
@@ -66,19 +67,33 @@ export function lessonPage(topic,parts,index){
  const toc=parts.map(([title],i)=>`<a href="${topic.url}/${i+1}"><small>${num(i+1)}　${modules[i]}</small><span>${title}</span></a>`).join('')
  const body=parts.map(([title,lab,html],i)=>`<section id="part${i+1}" data-lab="${lab}"><h2><b>${num(i+1)}</b>${title}</h2>${html}</section>`).join('')
  return `<div class="wrap lesson">
- <div class="trail"><a href="${back}">知识手册</a>　/　${section.id} ${section.title}</div>
+ <div class="lessonBar"><div class="trail"><a href="${back}">知识手册</a>　/　${section.id} ${section.title}</div>
+ ${topic.point?`<div class="lessonTools"><a href="#map/${topic.point}">知识地图 ↗</a>
+ <label>学习状态<select aria-label="学习状态">${options(readProgress(index.byId).marks[topic.point]||0)}</select></label>
+ <small role="status"></small></div>`:''}</div>
  <div class="reading"><article><h1 class="${topic.title.length>6?'longHeading':''}">${topic.title}</h1>
- <div class="lessonGuide"><p>${point.goal}</p>
+ <div class="lessonGuide"><small>${topic.point||topic.section}　·　${point.level||"综合课"}</small><p>${point.goal}</p>
  ${prerequisites.length?`<div>前置知识　${prerequisites.join(' · ')}</div>`:''}</div>
  <details class="toc"><summary>本节目录 · ${num(parts.length)}</summary>${toc}</details>
  ${body}
  <div class="pager">
  ${prev?`<a href="${prev.url}">← ${prev.title}</a>`:''}
  <a href="${back}">返回目录</a>
- ${next?`<a href="${next.url}">${next.title} →</a>`:`<a href="#map">知识地图 →</a>`}
- </div></article><aside></aside></div></div>`
+ ${next?`<a href="${next.url}">${next.title} →</a>`:`<a href="#map/${topic.point}">知识地图 →</a>`}
+ </div></article><div class="lessonDock"><button class="dockSwitch" aria-controls="lessonLab" aria-expanded="false">展开随堂实验 ↑</button><aside id="lessonLab"></aside></div></div></div>`
 }
-export function bindLesson(id,mount,start){
+export function bindLesson(id,mount,start,index,topic){
+ const state=document.querySelector('.lessonTools select')
+ if(state)state.onchange=()=>{
+   const data=updateProgress(index.byId,topic.point,+state.value)
+   document.querySelector('.lessonTools small').textContent=data.saved?'已存至本机':'未能保存'
+ }
+ const dock=document.querySelector('.dockSwitch')
+ const setDock=open=>{
+   dock.setAttribute('aria-expanded',open)
+   dock.textContent=open?'收起随堂实验 ↓':'展开随堂实验 ↑'
+ }
+ dock.onclick=()=>setDock(dock.getAttribute('aria-expanded')!=='true')
  const parts=[...document.querySelectorAll('article section')]
  const anchors=[...document.querySelectorAll('article [data-lab]')]
  const lab=mount(document.querySelector('aside'),start,true)
@@ -97,7 +112,7 @@ export function bindLesson(id,mount,start){
    const a=e.target.closest('a')
    if(a){e.preventDefault();history.replaceState(null,'',a.hash);jump(+a.hash.split('/')[1])}
  }
- document.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>lab.choose(+btn.dataset.switch))
+ document.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>{setDock(true);lab.choose(+btn.dataset.switch)})
  if(id)jump(id)
  window.addEventListener('scroll',follow)
  document.fonts.ready.then(()=>{if(parts[0].isConnected){if(id)jump(id);else follow()}})

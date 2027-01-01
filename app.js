@@ -1,3 +1,4 @@
+import {recentLesson,rememberLesson,exampleCourse} from './study.js'
 import {catalog,topics,num,labs,trialLabs,spaceLabs,subsetLabs,relationLabs,operationLabs,lawsLabs,frequencyLabs,axiomsLabs,propertiesLabs,inclusionLabs,continuityLabs,qualityLabs,countingLabs,arrangeLabs,classicalLabs,replacementLabs,geometryLabs,montecarloLabs,boundaryLabs,syncLabs,conditionalLabs,eventLabs,modelLabs,cases} from './catalog.js'
 import {relationParts,thresholdCase} from './relation.js'
 import {operationParts,inspectionCase} from './operation.js'
@@ -82,12 +83,12 @@ for(const topic of topics){
 }
 const routes=[
  ['book','沿章节梳理概念、公式与推导。'],
- ['cases','从产品质检、测温与噪声中发现规律。'],
- ['lab','调节参数，观察图形与概率的变化。']
+ ['cases','从设备故障到链路交付，练习建模。'],
+ ['lab','调节参数，对照理论值与模拟结果。']
 ]
 function mast(active){
   header.innerHTML=`<div class="wrap bar"><a href="#home" class="brand"><img src="mark.svg" width="43" alt="">概率手册</a>
-  <nav>${Object.entries(nav).map(([key,title])=>`<a href="#${key}" ${key===active?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+  <nav aria-label="主导航">${Object.entries(nav).map(([key,title])=>`<a href="#${key}" ${key===active?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
   <button class="search">${lens}搜索 <kbd>Ctrl K</kbd></button></div>`
   header.querySelector('button').onclick=openSearch
 }
@@ -98,7 +99,15 @@ function openSearch(){
   search.querySelector('button').onclick=()=>search.close()
   search.onclick=e=>{if(e.target===search||e.target.closest('a'))search.close()}
   input.oninput=()=>{
-    results.innerHTML=index.search(input.value).map(x=>item(x,x.kind)).join('')||'<p>没有匹配的内容，试试“正态分布”。</p>'
+    const found=input.value.trim()?index.search(input.value):index.chapters.map(c=>({...c,url:'#book/'+c.id,kind:'第 '+c.id+' 章'}))
+    results.innerHTML=found.map(x=>item(x,x.kind)).join('')||'<p>没有匹配的内容，试试“正态分布”。</p>'
+  }
+  search.onkeydown=e=>{
+    if(e.isComposing||!['ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    const hits=[input,...results.querySelectorAll('a')]
+    const i=hits.indexOf(document.activeElement)
+    hits[(i+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length].focus()
   }
   input.onkeydown=e=>{
     if(e.key!=='Enter'||e.isComposing)return
@@ -116,16 +125,58 @@ document.addEventListener('keydown',e=>{
   }
 })
 function home(){
+  const recent=recentLesson(topics)
+  const checks=[
+    ['100 块板中，6 块虚焊，4 块短路，2 块两项都有。至少一项异常的有几块？','8 块。直接相加会把同时有两种缺陷的板算两次，按容斥公式得到 6 + 4 − 2 = 8。','#inclusion'],
+    ['测温误差服从均值为零、标准差为 0.5 ℃ 的正态分布。误差在 ±1 ℃ 内的概率有多大？','约 95.45%。容差等于两个标准差，切换首页曲线到 ±2σ 就能看到对应面积。','#normal'],
+    ['两个误差的方差都为 1，相关系数为 0.8。取平均后，方差能降到 0.5 吗？','只能降到 0.9。两路误差带有共同波动，平均值的方差为 (1 + 1 + 2 × 0.8) / 4。','#wheelmix'],
+    ['一台静止的陀螺仪有固定零偏 0.2 °/s，随机噪声独立同分布、均值为零且方差有限。多次取平均能消除零偏吗？','不能。平均读数依概率收敛到 0.2 °/s。增加样本量能抑制独立噪声，零偏仍需校准。','#imubias'],
+    ['独立同分布的测量值标准差为 6 mV。把样本量从 9 增至 36，均值的标准误变多少？','从 2 mV 降至 1 mV。标准误等于总体标准差除以样本量的平方根，样本量增至四倍，标准误减半。','#shaftmean'],
+    ['按同一规则反复构造 95% 置信区间，100 次中一定有 95 次覆盖真值吗？','不一定。95% 描述区间构造方法在模型成立时的长期覆盖率。有限次试验的覆盖次数仍有波动。','#cipivot'],
+    ['旧方案发一万包丢 200 个，新方案独立发一万包丢 180 个。在 5% 水平下，足以断定新方案改善了吗？','在各包独立、丢包概率稳定且事先指定右侧检验时，近似 p 值为 0.150，证据不足。每万包少丢 20 个是这次的观测差异。','#radiodiff']
+  ]
+  const chapters=[
+    ['抽检中的两种缺陷能同时发生吗？','从事件与集合出发，辨认条件概率与独立性。'],
+    ['同一杯水，为什么温度读数会变？','用分布、期望与方差描述一个随机量。'],
+    ['两个传感器的误差会一起变化吗？','从联合分布理解条件分布、相关性与估计。'],
+    ['重复测量多少次，平均值才会稳定？','比较大数定律与中心极限定理的不同作用。'],
+    ['换一批样本，统计量会变多少？','从抽样分布理解标准误和自由度。'],
+    ['只看到部分数据，怎样估计未知参数？','比较矩估计、最大似然估计与置信区间。'],
+    ['新方案少丢了几个包，足以说明改善吗？','从误报和漏报出发，设计检验并解释证据。']
+  ]
   return `<div class="wrap home"><section class="hero"><div class="pitch">
     <div class="eyebrow">Probability &amp; Statistics</div>
     <h1>概率论与数理统计</h1>
-    <p>从一次抽检出发，通过交互实验与数学推导，<br class="wide">理解随机现象背后的规律。</p>
-    <a class="primary" href="#trial">开始学习 ${arrow}</a>
-  </div><figure>${surface()}</figure></section>
+    <p>从工程问题出发，用仿真观察随机现象，<br class="wide">再用数学推导解释实验结果。</p>
+    <div class="heroActions"><a class="primary" href="#trial">从第一课开始 ${arrow}</a>
+    <a class="mapLink" href="#map">打开知识地图 ${up}</a></div>
+    <div class="homeMeta">${index.chapters.length} 章　/　${index.parts.length} 节　/　${index.byId.size} 个知识点</div>
+  </div><figure><div class="bellPlot">${surface()}</div>
+  <figcaption><div role="group" aria-label="选择正态分布覆盖范围">${[1,2,3].map(k=>`<button data-sigma="${k}" aria-pressed="${k===1}">±${k}σ</button>`).join('')}</div>
+  <span>区间概率 <output aria-live="polite">68.27%</output></span></figcaption></figure></section>
+  ${recent?`<a class="resume" href="${recent.url}"><small>继续学习</small><strong>${recent.point||recent.section}　${recent.title}</strong>${arrow}</a>`:''}
   <section class="paths" aria-label="学习路径">${routes.map(([key,desc],i)=>`<a href="#${key}">
     <div class="routeArt"><span>${num(i+1)}</span>${diagram(i)}</div>
     <h2>${nav[key]} ${up}</h2><p>${desc}</p></a>`).join('')}</section>
-  <a class="featured" href="#normal"><span>本期专题</span><strong>正态分布</strong><small>第 2 章　/　2.2 常见概率分布计算</small>${arrow}</a></div>`
+  <section class="studyIndex"><div class="eyebrow">Study guide</div><h2>从问题走进七章</h2>
+  ${index.chapters.map((c,i)=>`<details><summary><b>${num(c.id)}</b><strong>${c.title}</strong>
+    <span>${chapters[i][0]}<small>${chapters[i][1]}</small></span></summary>
+    <div class="check"><small>章前自测</small><p>${checks[i][0]}</p>
+    <details><summary>查看解答</summary><p>${checks[i][1]}</p></details>
+    <div><a href="${checks[i][2]}">学习相关知识 ${arrow}</a><a href="#book/${c.id}">本章目录 ${up}</a></div></div>
+  </details>`).join('')}</section>
+  <a class="featured" href="#normal"><span>实验导读</span><strong>正态分布</strong><small>为什么均值两侧一个标准差内的概率约为 68%？</small>${arrow}</a></div>`
+}
+function wireBell(){
+  const fig=root.querySelector('.hero figure')
+  fig.onclick=e=>{
+    const button=e.target.closest('[data-sigma]')
+    if(!button)return
+    const k=+button.dataset.sigma
+    for(const b of fig.querySelectorAll('button'))b.setAttribute('aria-pressed',b===button)
+    fig.querySelector('.bellPlot').innerHTML=surface(k)
+    fig.querySelector('output').value=['68.27%','95.45%','99.73%'][k-1]
+  }
 }
 function title(en,cn,desc){
   return `<div class="pageTitle"><div class="eyebrow">${en}</div><h1>${cn}</h1><p>${desc}</p></div>`
@@ -134,65 +185,69 @@ function item(x,tag){
   const label=`<small>${tag}</small><span>${x.title}${x.desc?`<em>${x.desc}</em>`:''}</span>`
   return x.url?`<a class="entry" href="${x.url}">${label}${arrow}</a>`:`<div class="entry muted">${label}<small>待建设</small></div>`
 }
-function map(){
- return `<div class="wrap page">${title('Knowledge map','知识地图','从随机事件出发，从事件的概率走到计数、等待时间与寿命模型。')}
- <div class="mapGrid"><div class="tree">${index.chapters.map(c=>`<a href="#book/${c.id}"><b>${num(c.id)}</b>${c.title}${up}</a>`).join('')}</div>
- <section class="network"><small>第 1 章 · 概率基础</small>
- <a class="primary" href="#trial">随机试验 ${arrow}</a>
- <p>相关实验　<a href="#triallab/1">候选编号</a> · <a href="#triallab/3">重复频率</a></p>
- <i>↓</i><a class="primary" href="#space">样本空间与样本点 ${arrow}</a>
- <p>相关实验　<a href="#spacelab/1">编号与状态</a> · <a href="#spacelab/2">有序与无序</a></p>
- <i>↓</i><a class="primary" href="#subset">随机事件的概念 ${arrow}</a>
- <p>相关实验　<a href="#subsetlab/1">圈选事件</a> · <a href="#subsetlab/2">判断发生</a></p>
- <i>↓</i><a class="primary" href="#relation">事件之间的关系 ${arrow}</a>
- <p>相关实验　<a href="#relationlab/1">维恩图</a> · <a href="#relationlab/3">寻找反例</a></p>
- <i>↓</i><a class="primary" href="#operation">事件的运算 ${arrow}</a>
- <p>相关实验　<a href="#operationlab/1">圈选事件</a> · <a href="#operationlab/3">语句翻译</a></p>
- <i>↓</i><a class="primary" href="#laws">事件的运算律 ${arrow}</a>
- <p>相关实验　<a href="#lawslab/1">取补对照</a> · <a href="#lawslab/3">化简练习</a></p>
- <i>↓</i><a class="primary" href="#frequency">频率与概率 ${arrow}</a>
- <p>相关实验　<a href="#frequencylab/1">逐次抽检</a> · <a href="#frequencylab/3">条件改变之后</a></p>
- <i>↓</i><a class="primary" href="#axioms">概率的公理化定义 ${arrow}</a>
- <p>相关实验　<a href="#axiomslab/1">概率分配</a> · <a href="#axiomslab/3">无限次等待</a></p>
- <i>↓</i><a class="primary" href="#properties">概率的基本性质 ${arrow}</a>
- <p>相关实验　<a href="#propertieslab/1">事件与补集</a> · <a href="#propertieslab/3">差集的方向</a></p>
- <i>↓</i><a class="primary" href="#inclusion">概率加法公式与容斥原理 ${arrow}</a>
- <p>相关实验　<a href="#inclusionlab/1">两次计入</a> · <a href="#inclusionlab/3">交集可行域</a></p>
- <i>↓</i><a class="primary" href="#continuity">事件列与概率连续性 ${arrow}</a>
- <p>相关实验　<a href="#continuitylab/1">延长观察期</a> · <a href="#continuitylab/3">交替的事件</a></p>
- <i>↓</i><a class="primary" href="#quality">多项质检中的计数 ${arrow}</a>
- <p>相关实验　<a href="#qualitylab/1">逐件核对</a> · <a href="#qualitylab/3">同概率对照</a></p>
- <i>↓</i>
- <a class="primary" href="#events">随机事件与事件关系 ${arrow}</a>
- <p>相关实验　<a href="#eventlab/2">事件运算</a> · <a href="#eventlab/3">加法公式</a></p>
- <i>↓</i><a class="primary" href="#counting">分类与分步计数原理 ${arrow}</a>
- <p>相关实验　<a href="#countinglab/1">加法与乘法</a> · <a href="#countinglab/3">重计与漏计</a></p>
- <i>↓</i><a class="primary" href="#arrange">排列与组合 ${arrow}</a>
- <p>相关实验　<a href="#arrangelab/1">顺序与选组</a> · <a href="#arrangelab/3">能否重复</a></p>
- <i>↓</i><a class="primary" href="#classical">古典概型 ${arrow}</a>
- <p>相关实验　<a href="#classicallab/1">等可能的编号</a> · <a href="#classicallab/3">改变抽样权重</a></p>
- <i>↓</i><a class="primary" href="#replacement">放回与不放回抽样 ${arrow}</a>
- <p>相关实验　<a href="#replacementlab/1">两次抽检</a> · <a href="#replacementlab/2">合并次序</a></p>
- <i>↓</i><a class="primary" href="#geometry">几何概型 ${arrow}</a>
- <p>相关实验　<a href="#geometrylab/1">月球空投</a> · <a href="#geometrylab/3">意面三角形</a></p>
- <i>↓</i><a class="primary" href="#montecarlo">蒙特卡洛方法 ${arrow}</a>
- <p>相关实验　<a href="#montecarlolab/1">同一片星空</a> · <a href="#montecarlolab/3">流星雨偏差</a></p>
- <i>↓</i><a class="primary" href="#boundary">零概率事件与边界 ${arrow}</a>
- <p>相关实验　<a href="#boundarylab/1">企鹅传送门</a> · <a href="#boundarylab/3">月面压线</a></p>
- <i>↓</i><a class="primary" href="#sync">两路信号的时间配对 ${arrow}</a>
- <p>相关实验　<a href="#synclab/1">猫咪合照机</a> · <a href="#synclab/3">整秒配对</a></p>
- <i>↓</i><a class="primary" href="#models">古典概型与几何概型 ${arrow}</a>
- <p>相关实验　<a href="#modellab/1">枚举组合</a> · <a href="#modellab/3">时间差与面积</a></p>
- <i>↓</i><a class="primary" href="#conditional">条件概率 ${arrow}</a>
- <p>相关实验　<a href="#conditionallab/1">播放记录筛选</a> · <a href="#conditionallab/3">洗衣机偏载报警</a></p>
- ${topics.slice(topics.findIndex(t=>t.url==='#product')).map(({url,title,point,section})=>{
-   const group=point===section+'.1'?`<i>↓</i><small>${section} ${index.parts.find(p=>p.id===section).title}</small>`:''
-   const {labs}=courses.get(url.slice(1))
-   const links=url==='#normal'?`相关知识　<a href="#normal/5">标准化变换</a> · <a href="#lab/6">3σ 原则</a>`:
-     `相关实验　<a href="${labs[0].url}">${labs[0].title}</a> · <a href="${labs[2].url}">${labs[2].title}</a>`
-   return `${group}<i>↓</i><a class="primary" href="${url}">${title} ${arrow}</a><p>${links}</p>`
- }).join('')}
- <i>↓</i><small>后续知识</small><div><a href="#book/4.2.2">中心极限定理</a>　 /　<a href="#book/5.1.3">抽样分布</a>　 /　<a href="#book/6">参数估计</a></div></section></div></div>`
+const caseRows=cases.map(c=>{
+  const t=courses.get(exampleCourse(c.url)).topic
+  return {...c,topic:t,chapter:t.section.split('.')[0]}
+})
+function caseIndex(){
+  return `<div class="wrap page caseIndex">${title('Case studies','工程案例','从工程问题选择模型，再用模拟数据验证判断。')}
+   <div class="browseTools"><label>${lens}<input type="search" placeholder="试试丢包、测量、最大似然" aria-label="搜索案例或知识点"></label>
+   <select aria-label="按章节筛选案例"><option value="">全部章节</option>${index.chapters.map(c=>`<option value="${c.id}">${num(c.id)}　${c.title}</option>`).join('')}</select>
+   <output aria-live="polite"></output></div>
+   <div class="caseList"></div><div class="casePages" role="navigation" aria-label="案例分页"></div></div>`
+}
+function bindCases(){
+ const input=root.querySelector('.browseTools input'),chapter=root.querySelector('.browseTools select')
+ let page=history.state?.page||1
+ const limit=12
+ const draw=()=>{
+  const q=input.value.trim().toLowerCase()
+  const hits=caseRows.filter(c=>(!chapter.value||chapter.value===c.chapter)&&
+    [c.title,c.words,c.desc,c.topic.title,c.topic.point,c.topic.section].join(' ').toLowerCase().includes(q))
+  const list=root.querySelector('.caseList')
+  const total=Math.ceil(hits.length/limit)
+  page=Math.max(1,Math.min(page,total))
+  const pages=root.querySelector('.casePages')
+  pages.innerHTML=total>1?`<button data-turn="-1" ${page===1?'disabled':''}>← 上一页</button>
+   <label>第 <select aria-label="跳至案例页">${Array.from({length:total},(_,i)=>`<option ${page===i+1?'selected':''}>${i+1}</option>`).join('')}</select> / ${total} 页</label>
+   <button data-turn="1" ${page===total?'disabled':''}>下一页 →</button>`:''
+  const turn=n=>{
+   page=n;draw()
+   root.querySelector('.browseTools').scrollIntoView({block:'start'})
+   list.querySelector('a')?.focus({preventScroll:true})
+  }
+  pages.onclick=e=>{if(e.target.dataset.turn)turn(page+Number(e.target.dataset.turn))}
+  pages.onchange=e=>turn(+e.target.value)
+  list.innerHTML=hits.slice((page-1)*limit,page*limit).map(c=>`<a class="entry" href="${c.url}">
+    <small>${c.topic.point||c.topic.section}　${c.topic.title}</small>
+    <span>${c.title}<em>${c.desc}</em></span>${arrow}</a>`).join('')||'<p>没有匹配的案例。试试其他关键词，或选“全部章节”。</p>'
+  root.querySelector('.browseTools output').value=hits.length+' 个案例'
+  history.replaceState({query:input.value,chapter:chapter.value,page},'')
+ }
+ input.value=history.state?.query||''
+ chapter.value=history.state?.chapter||''
+ input.oninput=chapter.onchange=()=>{page=1;draw()}
+ draw()
+}
+const labsByCourse=new Map([...courses].map(([key,c])=>[key,c.labs[0].url.slice(1).split('/')[0]]))
+function labIndex(key,group){
+ const topic=topics.find(t=>labsByCourse.get(t.url.slice(1))===key)
+ const current=index.parts.find(p=>p.id===topic.section)
+ const options=ts=>ts.map(t=>`<option value="${labsByCourse.get(t.url.slice(1))}" ${t===topic?'selected':''}>${t.point||'综合'}　${t.title}</option>`).join('')
+ return `<div class="wrap page labPage">${title('Experiments','交互实验室','')}
+   <div class="labTabs" role="navigation" aria-label="切换实验课程">
+   <label>章节<select aria-label="选择实验章节">${index.chapters.map(c=>`<optgroup label="${c.title}">${c.parts.map(s=>`<option value="${s.id}" ${s===current?'selected':''}>${s.id}　${s.title}</option>`).join('')}</optgroup>`).join('')}</select></label>
+   <label>课程<select aria-label="选择实验课程">${options(current.topics)}</select></label>
+   <a href="${topic.url}">阅读课程 ${up}</a></div>
+   <div class="labGrid"><div class="labList"><h2>${topic.title}</h2><small>本课 ${group.length} 个实验</small>${group.map((l,i)=>item(l,num(i+1))).join('')}</div><aside></aside></div></div>`
+}
+function bindLabIndex(){
+ const [section,course]=root.querySelectorAll('.labTabs select')
+ section.onchange=()=>{
+  const t=index.parts.find(p=>p.id===section.value).topics[0]
+  location.hash=labsByCourse.get(t.url.slice(1))
+ }
+ course.onchange=()=>{location.hash=course.value}
 }
 let cleanup=()=>{},version=0
 async function route(){
@@ -203,7 +258,7 @@ async function route(){
   mast(labRoutes.has(key)?'lab':course||doc?'book':nav[key]?key:'home')
   let html
   if(key==='book') html=handbook(index,item)
-  else if(key==='map' && (id || new URLSearchParams(location.search).get('atlas')==='1')){
+  else if(key==='map'){
     const {mountAtlas}=await import('./atlas.js')
     if(version!==current)return
     cleanup=mountAtlas(root,{index,courses,cases,renderMath},id)
@@ -211,7 +266,6 @@ async function route(){
     window.scrollTo(0,0)
     return
   }
-  else if(key==='map')html=map()
   else if(key==='cases'){
     if(id==='recheck')html=recheckCase()
     else if(id==='clock')html=clockCase()
@@ -238,13 +292,10 @@ async function route(){
     else if(id==='inspection')html=inspection()
     else if(id==='pairing')html=pairingCase()
     else if(cases.some(c=>c.url===location.hash))html=casePage(id)
-    else html=`<div class="wrap page">${title('Case studies','工程案例','从一个具体问题出发，找到合适的概率模型。')}
-      ${cases.map((c,i)=>item(c,num(i+1))).join('')}</div>`
+    else html=caseIndex()
   }else if(labRoutes.has(key)){
     const [group]=labRoutes.get(key)
-    html=`<div class="wrap page labPage">${title('Experiments','交互实验室','')}
-    <div class="labTabs" role="navigation" aria-label="切换实验课程">${[...labRoutes].map(([route,[,,label]],i)=>`<a href="#${route}" ${key===route?'class="active" aria-current="page"':''}>${num(i+1)}　${label}</a>`).join('')}</div>
-    <div class="labGrid"><div class="labList">${group.map((l,i)=>item(l,num(i+1))).join('')}</div><aside></aside></div></div>`
+    html=labIndex(key,group)
   }else if(course)html=lessonPage(course.topic,course.parts,index)
   else if(doc)html=await readDoc(+id,doc.topic,doc.parts)
   else html=home()
@@ -255,15 +306,26 @@ async function route(){
   window.scrollTo(0,0)
   if(labRoutes.has(key)){
     const [group,mount]=labRoutes.get(key)
-    const tabs=root.querySelector('.labTabs'),active=tabs.querySelector('.active')
-    tabs.scrollTop=active.getBoundingClientRect().top-tabs.getBoundingClientRect().top-(tabs.clientHeight-active.offsetHeight)/2
+    bindLabIndex()
     const n=group[+id-1]?+id:1
-    root.querySelectorAll('.entry')[n-1].classList.add('chosen')
+    const active=root.querySelectorAll('.labList .entry')[n-1]
+    active.classList.add('chosen')
+    active.setAttribute('aria-current','page')
     cleanup=mount(root.querySelector('aside'),n,false).destroy
     if(innerWidth<900&&id)root.querySelector('aside').scrollIntoView()
   }
-  if(course)cleanup=bindLesson(+id,course.mount,course.parts[0][1])
+  if(root.querySelector('.hero'))wireBell()
+  if(root.querySelector('.caseIndex'))bindCases()
+  if(course){
+    rememberLesson(index.byId,course.topic)
+    cleanup=bindLesson(+id,course.mount,course.parts[0][1],index,course.topic)
+  }
   if(key==='book')bindHandbook(root,index,id)
+}
+document.querySelector('.skip').onclick=e=>{
+  e.preventDefault()
+  root.focus({preventScroll:true})
+  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
 document.addEventListener('click',event=>{
