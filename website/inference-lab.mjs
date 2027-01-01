@@ -9,6 +9,7 @@ import {cltModels} from './clt-lab.mjs'
 import {samplingModels} from './sampling-lab.mjs'
 import {surveyingModels} from './surveying-lab.mjs'
 import {machiningModels} from './machining-lab.mjs'
+import {imuModels} from './imu-lab.mjs'
 import {testingModels} from './testing-lab.mjs'
 import {intervalModels} from './interval-lab.mjs'
 import {criteriaModels} from './criteria-lab.mjs'
@@ -103,6 +104,7 @@ export function inferenceCourses({toggle,plot}){
   ...samplingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...surveyingModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
   ...machiningModels({toggle,plot,pct,table,outcome,svg,line,label,green,orange}),
+  ...imuModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...testingModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...intervalModels({toggle,table,outcome,svg,line,label,green,orange,pct}),
   ...criteriaModels({toggle,table,outcome,svg,line,label,green,orange}),

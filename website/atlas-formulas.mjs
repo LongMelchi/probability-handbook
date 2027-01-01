@@ -178,7 +178,7 @@ export const relations={
  '7.2.1':String.raw`Q=(n-1)S^2/\sigma_0^2`,
  '7.2.2':String.raw`F=S_1^2/S_2^2`,
  '7.2.3':String.raw`\alpha_L+\alpha_R=\alpha`,
- '7.2.4':String.raw`H_0:\sigma^2=\sigma_0^2`,
+ '7.2.4':String.raw`H_0:\sigma^2\le \sigma_0^2`,
  '7.3.1':String.raw`Z=\sqrt n(\bar X-\mu_0)/S`,
  '7.3.2':String.raw`Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}`,
  '7.3.3':String.raw`H_0:p_1=p_2`,
