@@ -1012,7 +1012,7 @@ test('完整目录、前置关系、课程和搜索入口',async()=>{
   const index=catalog(src,topics,points)
   assert.equal(index.byId.size,207)
   assert.deepEqual(['主线','原理','应用','拓展'].map(l=>points.filter(p=>p.level===l).length),[132,23,22,30])
-  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[179,0,28])
+  assert.deepEqual(['独立课','涉及','待建'].map(s=>points.filter(p=>p.status===s).length),[184,0,23])
   assert.equal(index.byId.get('1.1.4').course.url,'#relation')
   assert.equal(index.byId.get('1.1.3').course.url,'#subset')
   assert.equal(index.byId.get('1.1.2').course.url,'#space')
